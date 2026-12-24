@@ -1,0 +1,104 @@
+{
+  "registry_version": "1.0",
+  "generated_utc": "2026-12-24T09:33:31+00:00",
+  "decision": "C. Adopt V2.1 with documented limitations",
+  "recommended_application_dataset": "v2.1",
+  "recommended_ml_dataset": "v2.1",
+  "recommended_simulation_dataset": "v2.1",
+  "simulation_engine": {
+    "module": "scripts/generation/queue_model_v2.py",
+    "config": "config/data_pipeline_v2_1.yaml"
+  },
+  "archival_versions": {
+    "v1": "Phase 1 baseline (gridlock deletion rule, no junction delay); kept byte-identical for comparison",
+    "v2": "Phase 1.5 corrected engine, fixed 240 s signal plan; kept unchanged as the V2.1 reference"
+  },
+  "dataset_paths": {
+    "v1": {
+      "synthetic": "datasets/synthetic",
+      "validation": "datasets/validation",
+      "samples": "datasets/samples"
+    },
+    "v2": {
+      "synthetic": "datasets/synthetic/v2",
+      "validation": "datasets/validation/v2",
+      "samples": "datasets/samples/v2"
+    },
+    "v2.1": {
+      "synthetic": "datasets/synthetic/v2_1",
+      "validation": "datasets/validation/v2_1",
+      "samples": "datasets/samples/v2_1"
+    },
+    "shared": {
+      "road_network": "datasets/processed",
+      "supplementary": "datasets/supplementary",
+      "derived": "datasets/derived",
+      "scenarios": "datasets/scenarios",
+      "calibration": "datasets/calibration"
+    }
+  },
+  "configuration_paths": {
+    "v1": "config/data_pipeline.yaml",
+    "v2": "config/data_pipeline_v2.yaml",
+    "v2.1": "config/data_pipeline_v2_1.yaml"
+  },
+  "manifest_paths": {
+    "v1": "datasets/validation/dataset_manifest.json",
+    "v2": "datasets/synthetic/v2/dataset_manifest.json",
+    "v2.1": "datasets/synthetic/v2_1/dataset_manifest.json",
+    "complete": "datasets/manifests/complete_dataset_manifest.json",
+    "dhatrax": "datasets/manifests/dhatrax_manifest.json",
+    "operational_features": "datasets/manifests/operational_features.json",
+    "simulator_features": "datasets/manifests/simulator_features.json"
+  },
+  "schema_versions": {
+    "v1": "historical_traffic v1 (35 columns)",
+    "v2": "historical_traffic v2 (49 columns; data_dictionary.json)",
+    "v2.1": "historical_traffic v2 schema + signal_parameters.parquet; data_source = synthetic_queue_model_v2_1"
+  },
+  "known_limitations": [
+    "All traffic is simulated; calibration uses 3 DhaTraX approaches on 3 days (no independent holdout; leave-one-site-out sensitivity only).",
+    "Approach flow on comparable edges is ~15 % of the DhaTraX whole-approach flow (11-18 % per site). The cause is demand, not capacity: the approaches have 2-6 lanes (median 3) and the synthetic OD demand routes ~10 % of network inflow through them (docs/audits/traffic_flow_audit.md).",
+    "Night time-of-day signal plans and all signal timings are assumptions; 51 of 73 controlled approaches are inferred signals.",
+    "Demand shape is assumed; demand level is a calibration parameter (65,000 trips/day), not a trip count.",
+    "Daytime peak versus midday variation remains weak on most edges.",
+    "Emergency evaluation supports a passive probe only; priority effects on other traffic need an active simulation.",
+    "Signal-cycle aliasing: 5-min aggregates contain a periodic red-time component and signal phases repeat daily, so synthetic short-horizon prediction accuracy is optimistic (docs/ml/ml_dataset_readiness.md section 4).",
+    "Edge travel time (Little's law) is within ~1 % of vehicle cohort times in steady state but +14 % / -6 % while queues grow / recover.",
+    "Only 1 of 25 OSM turn-restriction relations maps to the simulated network (16 unresolved); 6 generator candidate paths use a prohibited turn (flagged).",
+    "Synthetic ML accuracy does not establish real-world prediction accuracy."
+  ],
+  "selection_reason": {
+    "summary": "V2.1 keeps every V2 correction and the V2 daytime calibration, and fixes the night-time behaviour of signal-controlled approaches with time-of-day plans, without new failures in conservation, determinism or validation.",
+    "evidence": {
+      "calibration_score": {
+        "v2": 3.158484632774538,
+        "v2.1": 3.157409446151006
+      },
+      "ctrl_ratio_median_night_01_04": {
+        "v2": 0.1742333471775055,
+        "v2.1": 0.3589666485786438
+      },
+      "network_speed_night_01_04": {
+        "v2": 19.50248411683651,
+        "v2.1": 25.13696350776621
+      },
+      "trip_completion_rate": {
+        "v2": 0.9994337855589417,
+        "v2.1": 0.9994551678052924
+      },
+      "deleted_by_gridlock_rule": {
+        "v1": 2216.67673640754,
+        "v2": 0.0,
+        "v2.1": 0.0
+      }
+    },
+    "not_promoted_for_version_number": "the decision rests on the measured night-time correction and unchanged daytime calibration",
+    "full_report": "docs/final_calibration_report.md, docs/dataset_v1_v2_v2_1_comparison.md"
+  },
+  "validation_summary": {
+    "v2": "47/47 checks passed (datasets/validation/v2); leakage checks 11/12 passed, 1 handled by exclusion, 0 failed",
+    "v2.1": "47/47 checks passed (datasets/validation/v2_1); leakage checks 11/12 passed, 1 handled by exclusion, 0 failed",
+    "v1": "Phase 1 validation report: datasets/validation/validation_report.json (unchanged)"
+  }
+}

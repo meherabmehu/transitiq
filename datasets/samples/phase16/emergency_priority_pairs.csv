@@ -1,0 +1,11 @@
+pair_id,emergency_request_id,scenario_id,origin_node,destination_node,hospital_id,request_timestamp,traffic_scenario,reference_mode,comparison_mode,identical_traffic_state,network_reachability,evaluation_type
+EPP001,ER00008,S17,1502706294,5456204296,H030,2026-09-29 15:42:00+06:00,complete_closure,normal_routing,emergency_aware_routing,True,unreachable,passive_probe_feasible
+EPP002,ER00008,S17,1502706294,5456204296,H030,2026-09-29 15:42:00+06:00,complete_closure,normal_routing,signal_priority_corridor_hypothetical,True,unreachable,requires_active_simulation (future)
+EPP003,ER00176,S17,10013710136,318321884,H237,2026-09-30 14:41:00+06:00,complete_closure,normal_routing,emergency_aware_routing,True,reachable_with_detour,passive_probe_feasible
+EPP004,ER00176,S17,10013710136,318321884,H237,2026-09-30 14:41:00+06:00,complete_closure,normal_routing,signal_priority_corridor_hypothetical,True,reachable_with_detour,requires_active_simulation (future)
+EPP005,ER00189,S17,13304556769,642577048,H031,2026-09-26 12:12:00+06:00,complete_closure,normal_routing,emergency_aware_routing,True,unreachable,passive_probe_feasible
+EPP006,ER00189,S17,13304556769,642577048,H031,2026-09-26 12:12:00+06:00,complete_closure,normal_routing,signal_priority_corridor_hypothetical,True,unreachable,requires_active_simulation (future)
+EPP007,ER00006,S17,123044750,1786611813,H034,2026-09-30 16:21:00+06:00,complete_closure,normal_routing,emergency_aware_routing,True,unreachable,passive_probe_feasible
+EPP008,ER00006,S17,123044750,1786611813,H034,2026-09-30 16:21:00+06:00,complete_closure,normal_routing,signal_priority_corridor_hypothetical,True,unreachable,requires_active_simulation (future)
+EPP009,ER00026,S17,10115869659,1551032369,H043,2026-09-29 17:57:00+06:00,complete_closure,normal_routing,emergency_aware_routing,True,unreachable,passive_probe_feasible
+EPP010,ER00026,S17,10115869659,1551032369,H043,2026-09-29 17:57:00+06:00,complete_closure,normal_routing,signal_priority_corridor_hypothetical,True,unreachable,requires_active_simulation (future)
