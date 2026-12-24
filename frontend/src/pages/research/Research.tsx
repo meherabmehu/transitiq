@@ -133,7 +133,7 @@ export default function Research() {
           ),
         }}
       />
-      <div ref={scrollRef} className="scroll-thin min-h-0 flex-1 overflow-y-auto">
+      <div ref={scrollRef} className="scroll-thin relative min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto grid max-w-[1180px] gap-6 px-4 py-5 lg:grid-cols-[180px_1fr] lg:px-6">
           <nav aria-label="Sections" className="hidden lg:block">
             <ol className="sticky top-4 grid gap-0.5 border-l border-line text-[12.5px]">
