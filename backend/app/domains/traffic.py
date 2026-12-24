@@ -62,6 +62,8 @@ class EdgeState(ProvisionalModel):
     quality: ObservationQuality
     estimate_kph: float | None = Field(default=None, ge=0)
     estimate_source: Literal["history", "neighbours", "persistence"] | None = None
+    observation_age_intervals: int | None = Field(default=None, ge=0)
+    capacity_multiplier: float | None = Field(default=None, ge=0, le=1)
 
 
 class TrafficSnapshot(Freshness):

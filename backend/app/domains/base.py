@@ -82,6 +82,14 @@ class Freshness(ProvisionalModel):
     as_of: DhakaDatetime
     data_age_s: int = Field(ge=0)
     stale: bool
+    time_basis: str | None = Field(
+        default=None,
+        description="'replay' = stored SYNTHETIC V2.1 history (not live Dhaka traffic); "
+        "'simulation' = interactive engine time.",
+    )
+    dataset_version: str | None = None
+    data_source: str | None = None
+    synthetic: bool = True
 
 
 def parse_road_ids(raw: str | None, limit: int = 1000) -> list[str] | None:

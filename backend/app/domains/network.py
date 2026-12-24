@@ -40,6 +40,13 @@ class RoadSegment(ProvisionalModel):
     length_m: float | None = Field(default=None, ge=0)
     oneway: bool | None = None
     in_sim_subnetwork: bool | None = None
+    sim_edge_index: int | None = None
+    control_type: str | None = None
+    is_junction_connector: bool | None = None
+    source_node: int | None = None
+    target_node: int | None = None
+    geometry: dict[str, Any] | None = None
+    criticality: dict[str, Any] | None = None
 
 
 class NetworkFeatureCollection(ProvisionalModel):

@@ -139,6 +139,23 @@ class Settings(BaseSettings):
     dataset_registry_path: Path = Path("datasets/dataset_registry.json")
     require_dataset_registry: bool = False
 
+    # Phase 2B data services
+    data_services_enabled: bool = Field(
+        default=True, description="Load the dataset context and register the Phase 2B services."
+    )
+    dataset_version: str | None = Field(
+        default=None, description="None = the registry's recommended_application_dataset."
+    )
+    replay_start: str | None = Field(
+        default="2026-09-28T08:00:00+06:00",
+        description="Start of the replay clock (a timestamp of the SYNTHETIC history).",
+    )
+    replay_speed: float = Field(default=1.0, ge=0, le=3600)
+    dataset_cache_days: int = Field(default=4, ge=1, le=30)
+    dataset_verify_checksums: bool = Field(
+        default=True, description="Verify SHA-256 of committed dataset files at startup."
+    )
+
     # Feature flags
     feature_test_events: bool = Field(
         default=True, description="Enable the admin-only infrastructure test-event endpoint."
