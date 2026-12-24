@@ -9,8 +9,10 @@ Hard constraints (never relaxed by a cost):
 
 * road direction (the OSM graph is directed; one-way rules are already applied),
 * OSM-mapped prohibited turn movements (``restriction_status = prohibited_osm``),
-* OSM ``access:no`` / ``access:permit`` edge rules mapped to the simulated network
-  (excluded as intermediate edges),
+* OSM access rules (``access:no`` / ``access:permit`` relations and non-through ``access``
+  tags of the processed network) on simulated edges: such a road may only be the first or
+  the last edge of a route (0 edges for V2.1: every OSM access rule lies outside the
+  subnetwork; docs/routing_restrictions_audit.md),
 * closed edges (excluded from the search, not penalised),
 * valid endpoints and continuous connectivity (checked by :meth:`RoutingGraph.validate`).
 
@@ -41,6 +43,11 @@ MAX_SNAP_M = 400.0
 #: Generous study-area bounding box (lon_min, lat_min, lon_max, lat_max); requests outside
 #: it are rejected before snapping.
 STUDY_BBOX = (90.33, 23.70, 90.46, 23.83)
+#: OSM ``access`` values that forbid through traffic for a motor vehicle. ``destination``
+#: allows a road only as the first or last edge of a trip, which is how every value in this
+#: set is enforced (never as an intermediate edge).
+NON_THROUGH_ACCESS = frozenset({"no", "permit", "private", "destination", "delivery", "customers", "agricultural",
+                                "forestry"})
 
 
 @dataclass(frozen=True)
@@ -94,9 +101,28 @@ class RoutingGraph:
             self.successors[a].append((b, r.movement_type == "u_turn"))
 
         tr = self.ctx.table("datasets/supplementary/turn_restrictions.parquet")
-        rules = tr[(tr.record_kind == "edge_rule") & (tr.mapping_status == "mapped_sim_network")
-                   & tr.restriction_type.isin(["access:no", "access:permit"])]
-        self.access_restricted = {idx[r] for r in rules["from_edge"].dropna() if r in idx}
+        # Access rules are matched by road id membership in the simulated network, not by the
+        # ``mapping_status`` label, so a relabelled or re-generated table cannot silently drop a
+        # rule that does fall on the subnetwork. The processed-network ``access`` tag is checked
+        # as a second, independent source. For V2.1 both give 0 edges: the 80 OSM access rules
+        # (26 access=no, 54 access=permit) all lie on edges outside the 517-edge subnetwork and
+        # none touches a subnetwork node (docs/routing_restrictions_audit.md).
+        rules = tr[(tr.record_kind == "edge_rule") & tr.restriction_type.astype(str).str.startswith("access:")]
+        from_rules = {idx[r] for r in rules["from_edge"].dropna() if r in idx}
+        tag = self.ctx.edges["access"].fillna("").astype(str).str.lower()
+        from_tags = {int(i) for i in np.flatnonzero(tag.isin(NON_THROUGH_ACCESS).to_numpy(bool))}
+        self.access_restricted = from_rules | from_tags
+        routable = self.ctx.edges["routable"].fillna(True).to_numpy(bool) if "routable" in self.ctx.edges else np.ones(self.n, bool)
+        #: edges the processed network marks as not routable: never used, not even as an endpoint
+        self.non_routable = frozenset(int(i) for i in np.flatnonzero(~routable))
+        self.access_audit = {
+            "osm_access_rules": int(len(rules)),
+            "osm_access_rules_on_sim_edges": len(from_rules),
+            "osm_access_rules_mapping_status": {str(k): int(v) for k, v in rules["mapping_status"].value_counts().items()},
+            "sim_edges_with_non_through_access_tag": len(from_tags),
+            "sim_edges_not_routable": len(self.non_routable),
+            "non_through_access_values": sorted(NON_THROUGH_ACCESS),
+        }
         self.turn_relations_mapped = int(((tr.record_kind == "turn_relation")
                                           & (tr.mapping_status == "mapped_sim_network")).sum())
         self.turn_relations_unresolved = int(((tr.record_kind == "turn_relation")
@@ -166,6 +192,8 @@ class RoutingGraph:
         """Edge-based Dijkstra from node ``o_node`` to node ``d_node`` (edge-simple path)."""
         if o_node == d_node:
             return None
+        if self.non_routable:
+            banned_edges = frozenset(banned_edges) | self.non_routable
         starts = start_edges if start_edges is not None else self.out_edges.get(o_node, [])
         wl = weight.tolist() if hasattr(weight, "tolist") else list(weight)
         tgt = self._tgt
@@ -180,8 +208,7 @@ class RoutingGraph:
             we = wl[e]
             if e in banned_edges or not isf(we) or tgt[e] in banned_nodes:
                 continue
-            if e in acc and tgt[e] != d_node:
-                continue
+            # an access-restricted road may be the FIRST edge (the trip starts on it), as in validate()
             if we < dist.get(e, inf):
                 dist[e] = we
                 prev[e] = -1
@@ -212,6 +239,72 @@ class RoutingGraph:
                     heapq.heappush(heap, (nc, b))
         return None
 
+    def one_to_many(self, o_node: int, weight: np.ndarray, *,
+                    banned_edges: set[int] | frozenset[int] = frozenset(),
+                    targets: set[int] | frozenset[int] | None = None) -> dict[int, Route]:
+        """Exact edge-based Dijkstra from ``o_node`` to every node (or every node in ``targets``).
+
+        Same state space, pruning and costs as :meth:`shortest` (turn-legal movements, U-turn
+        choice penalty, closures, access-restricted edges only as the first or the final edge,
+        no return to the origin node), so ``one_to_many(o, w)[d].cost == shortest(o, d, w).cost`` for every
+        reachable ``d``. One search replaces one :meth:`shortest` call per destination.
+        """
+        if self.non_routable:
+            banned_edges = frozenset(banned_edges) | self.non_routable
+        wl = weight.tolist() if hasattr(weight, "tolist") else list(weight)
+        tgt = self._tgt
+        isf = math.isfinite
+        acc = self.access_restricted
+        succ = self.successors
+        dist: dict[int, float] = {}
+        prev: dict[int, int] = {}
+        heap: list[tuple[float, int]] = []
+        inf = math.inf
+        for e in self.out_edges.get(o_node, []):
+            we = wl[e]
+            if e in banned_edges or not isf(we):
+                continue
+            if we < dist.get(e, inf):
+                dist[e] = we
+                prev[e] = -1
+                heapq.heappush(heap, (we, e))
+        best: dict[int, tuple[float, int]] = {}
+        remaining = None if targets is None else set(targets) - {o_node}
+        while heap:
+            c, a = heapq.heappop(heap)
+            if c > dist.get(a, inf):
+                continue
+            ta = tgt[a]
+            if ta != o_node and ta not in best:
+                best[ta] = (c, a)
+                if remaining is not None:
+                    remaining.discard(ta)
+                    if not remaining:
+                        break
+            if a in acc and prev[a] != -1:   # restricted road: only as the first or the last edge
+                continue
+            for b, uturn in succ[a]:
+                wb = wl[b]
+                if b in banned_edges or not isf(wb):
+                    continue
+                if tgt[b] == o_node:
+                    continue
+                nc = c + wb + (U_TURN_PENALTY_S if uturn else 0.0)
+                if nc < dist.get(b, inf):
+                    dist[b] = nc
+                    prev[b] = a
+                    heapq.heappush(heap, (nc, b))
+        out: dict[int, Route] = {}
+        for node, (c, last) in best.items():
+            if targets is not None and node not in targets:
+                continue
+            path = [last]
+            while prev[path[-1]] != -1:
+                path.append(prev[path[-1]])
+            path.reverse()
+            out[node] = Route(tuple(path), c)
+        return out
+
     def k_shortest(self, o_node: int, d_node: int, weight: np.ndarray, k: int, *,
                    banned_edges: frozenset[int] = frozenset(), max_candidates: int = 12) -> list[Route]:
         """Yen's algorithm on the edge graph: edge-simple, turn-legal, in increasing cost."""
@@ -241,7 +334,8 @@ class RoutingGraph:
                                          banned_nodes=b_nodes)
                 else:
                     starts = [b for b, _ in self.successors[root[-1]]
-                              if (root[-1], b) not in b_moves]
+                              if (root[-1], b) not in b_moves
+                              and (b not in self.access_restricted or int(self.target[b]) == d_node)]
                     if not starts:
                         continue
                     spur = self.shortest(spur_node, d_node, weight, banned_edges=b_edges,
@@ -290,6 +384,8 @@ class RoutingGraph:
         for e in edges:
             if e in closed:
                 problems.append(f"closed road {self.road_id[e]}")
+            if e in self.non_routable:
+                problems.append(f"road not routable in the processed network: {self.road_id[e]}")
         for e in edges[1:-1]:
             if e in self.access_restricted:
                 problems.append(f"access-restricted road used as a through road: {self.road_id[e]}")
@@ -313,6 +409,7 @@ class RoutingGraph:
             "movements_prohibited_osm": len(self.prohibited),
             "u_turn_movements": int(sum(1 for s in self.successors for _, u in s if u)),
             "access_restricted_edges": len(self.access_restricted),
+            "access_audit": self.access_audit,
             "turn_relations_mapped_to_sim": self.turn_relations_mapped,
             "turn_relations_unresolved": self.turn_relations_unresolved,
             "u_turn_policy": f"allowed with a {U_TURN_PENALTY_S:.0f} s choice penalty and flagged (no OSM U-turn data)",

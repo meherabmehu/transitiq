@@ -29,6 +29,7 @@ import math
 import threading
 import time
 import uuid
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -66,6 +67,16 @@ REROUTE_COOLDOWN_S = 300.0
 #: Travel-time formula bias measured in Phase 1.6 (docs/final_calibration_report.md):
 #: +14 % while queues grow, -6 % while they clear. Used as the structural ETA band.
 ETA_BIAS_LOW, ETA_BIAS_HIGH = 1 / 1.14, 1 / 0.94
+#: Ledger load weight of a recommendation that the client has not (yet) accepted. A
+#: planning assumption, not a measured adoption rate: half of the unconfirmed
+#: recommendations are expected to be followed. Accepted assignments weigh 1.0.
+DEFAULT_ADOPTION_PROBABILITY = 0.5
+LEDGER_MAX_ITEMS = 20_000        # hard bound on stored assignments (live + recent history)
+LEDGER_HISTORY_S = 3600.0        # released / expired entries stay queryable for 1 h
+LEDGER_PURGE_EVERY_S = 30.0      # history purge period (amortised)
+LEDGER_PASSED_SLACK_S = 300.0    # an edge keeps its load until ETA exit offset + 5 min
+REROUTE_MEMORY_MAX = 10_000      # bounded per-session cooldown memory
+CAND_CACHE_MAX = 5000            # candidate cache entries (LRU)
 
 
 def _cost_model(tff_s: np.ndarray, capacity_vph: np.ndarray):
@@ -101,77 +112,216 @@ class Assignment:
     created_wall: float
     expires_wall: float
     status: str = "recommended"
+    #: seconds after creation at which the vehicle is expected to leave each edge (from the
+    #: served time-dependent ETA); None = unknown, then the whole route counts until expiry
+    exit_offsets_s: tuple[float, ...] | None = None
+    closed_wall: float | None = None       # when it was released or expired
+    release_reason: str | None = None      # "client" | "superseded" | "expired" | "evicted"
+    accepted_wall: float | None = None
 
 
 class AssignmentLedger:
-    """Thread-safe record of recommended routes; load never goes negative."""
+    """Thread-safe record of recommended routes and the anticipated load they imply.
 
-    def __init__(self, n_edges: int) -> None:
+    Load weights (veh/h per edge, ``vehicles x 3600 / LEDGER_WINDOW_S``, never negative):
+
+    * ``recommended``: weighted by :attr:`adoption_probability` (default
+      :data:`DEFAULT_ADOPTION_PROBABILITY` = 0.5). A recommendation is not an adoption, so an
+      unconfirmed recommendation never counts as confirmed traffic;
+    * ``accepted`` (client confirmed via ``PATCH /routes/assignments/{id}``): weight 1.0;
+    * ``released`` / ``expired``: weight 0, dropped immediately at expiry time.
+
+    An edge the vehicle is expected to have left (served ETA offset plus
+    :data:`LEDGER_PASSED_SLACK_S`) no longer carries its load, so anticipated load does not
+    stay on the first edges of a route for the whole window.
+
+    Idempotency: one live assignment per request key (session, OD, strategy). A repeated
+    request supersedes the earlier entry (status ``released``, reason ``superseded``).
+
+    Memory: closed entries are kept for :data:`LEDGER_HISTORY_S` seconds (status lookups)
+    and purged at most every :data:`LEDGER_PURGE_EVERY_S` seconds; the total number of
+    entries never exceeds ``max_items`` (oldest unconfirmed recommendations are evicted
+    first, then the oldest accepted ones; evictions are counted in :meth:`stats`).
+    """
+
+    def __init__(self, n_edges: int, adoption_probability: float = None, max_items: int = None,
+                 history_s: float = None, clock: Callable[[], float] | None = None) -> None:
         self.n = n_edges
+        p = DEFAULT_ADOPTION_PROBABILITY if adoption_probability is None else float(adoption_probability)
+        if not 0.0 <= p <= 1.0:
+            raise ValueError("adoption_probability must be in [0, 1]")
+        self.adoption_probability = p
+        self.max_items = int(LEDGER_MAX_ITEMS if max_items is None else max_items)
+        self.history_s = float(LEDGER_HISTORY_S if history_s is None else history_s)
+        self._now = clock or time.time
         self._lock = threading.RLock()
         self._items: dict[str, Assignment] = {}
         self._by_key: dict[str, str] = {}
+        self._live: dict[str, Assignment] = {}
+        self._version = 0
+        self._load_cache: tuple[tuple, np.ndarray] | None = None
+        self._last_purge = -math.inf
+        self.counters = {"added": 0, "superseded": 0, "released": 0, "accepted": 0, "expired": 0,
+                         "evicted": 0, "purged": 0, "rejected_transitions": 0}
+
+    # ---- internal state transitions (lock held) -------------------------------------------
+    def _close(self, a: Assignment, status: str, reason: str, now: float) -> None:
+        a.status, a.release_reason, a.closed_wall = status, reason, now
+        self._live.pop(a.assignment_id, None)
+        if self._by_key.get(a.request_key) == a.assignment_id:
+            self._by_key.pop(a.request_key, None)
+        self._version += 1
 
     def _expire(self, now: float) -> None:
-        for aid in [a for a, x in self._items.items() if x.expires_wall <= now and x.status != "released"]:
-            self._items[aid].status = "expired"
-            self._by_key.pop(self._items[aid].request_key, None)
-        if len(self._items) > 20_000:
-            for aid in [a for a, x in self._items.items() if x.status in ("expired", "released")]:
+        for a in [x for x in self._live.values() if x.expires_wall <= now]:
+            self._close(a, "expired", "expired", now)
+            self.counters["expired"] += 1
+        if now - self._last_purge >= LEDGER_PURGE_EVERY_S or len(self._items) > self.max_items:
+            self._last_purge = now
+            old = [aid for aid, x in self._items.items()
+                   if x.status in ("expired", "released") and now - (x.closed_wall or now) > self.history_s]
+            for aid in old:
                 self._items.pop(aid, None)
+            self.counters["purged"] += len(old)
+        if len(self._items) > self.max_items:
+            closed = sorted((x for x in self._items.values() if x.assignment_id not in self._live),
+                            key=lambda x: x.closed_wall or x.created_wall)
+            for x in closed[: len(self._items) - self.max_items]:
+                self._items.pop(x.assignment_id, None)
+                self.counters["purged"] += 1
+        if len(self._items) > self.max_items:
+            live = sorted(self._live.values(), key=lambda x: (x.status == "accepted", x.created_wall))
+            for x in live[: len(self._items) - self.max_items]:
+                self._close(x, "expired", "evicted", now)
+                self._items.pop(x.assignment_id, None)
+                self.counters["evicted"] += 1
 
-    def load_vph(self) -> np.ndarray:
-        now = time.time()
+    def weight_of(self, a: Assignment) -> float:
+        if a.status == "accepted":
+            return 1.0
+        if a.status == "recommended":
+            return self.adoption_probability
+        return 0.0
+
+    # ---- public API -----------------------------------------------------------------------
+    def load_vph(self, now: float | None = None) -> np.ndarray:
+        now = self._now() if now is None else now
         with self._lock:
             self._expire(now)
+            key = (self._version, self.adoption_probability, int(now))
+            if self._load_cache is not None and self._load_cache[0] == key:
+                return self._load_cache[1].copy()
             load = np.zeros(self.n)
-            for a in self._items.values():
-                if a.status in ("recommended", "accepted"):
-                    np.add.at(load, list(a.edges), a.vehicles * 3600.0 / LEDGER_WINDOW_S)
-            return np.maximum(load, 0.0)
+            rate = 3600.0 / LEDGER_WINDOW_S
+            for a in self._live.values():
+                w = self.weight_of(a)
+                if w <= 0:
+                    continue
+                edges = a.edges
+                if a.exit_offsets_s is not None:
+                    age = now - a.created_wall - LEDGER_PASSED_SLACK_S
+                    edges = [e for e, t in zip(a.edges, a.exit_offsets_s) if t >= age]
+                if edges:
+                    np.add.at(load, list(edges), a.vehicles * w * rate)
+            load = np.maximum(load, 0.0)
+            self._load_cache = (key, load)
+            return load.copy()
 
     def find(self, request_key: str) -> Assignment | None:
         with self._lock:
-            self._expire(time.time())
+            self._expire(self._now())
             aid = self._by_key.get(request_key)
             return self._items.get(aid) if aid else None
 
-    def add(self, request_key: str, strategy: str, edges: tuple[int, ...], vehicles: float,
-            ttl_s: float) -> Assignment:
-        now = time.time()
+    def get(self, assignment_id: str) -> Assignment | None:
         with self._lock:
-            old = self.find(request_key)
-            if old is not None:            # idempotent: one live assignment per request key
-                old.status = "released"
-                self._by_key.pop(request_key, None)
-            a = Assignment(uuid.uuid4().hex[:16], request_key, strategy, edges, float(vehicles), now,
-                           now + max(60.0, min(ttl_s, 3 * 3600.0)))
+            self._expire(self._now())
+            return self._items.get(assignment_id)
+
+    def add(self, request_key: str, strategy: str, edges: tuple[int, ...], vehicles: float,
+            ttl_s: float, exit_offsets_s: tuple[float, ...] | list[float] | None = None) -> Assignment:
+        if not (math.isfinite(vehicles) and vehicles > 0):
+            raise AppError(422, "VALIDATION_ERROR", "vehicles must be a positive finite number",
+                           {"vehicles": vehicles})
+        if exit_offsets_s is not None and len(exit_offsets_s) != len(edges):
+            raise ValueError("exit_offsets_s must have one value per edge")
+        with self._lock:
+            now = self._now()
+            self._expire(now)
+            aid_old = self._by_key.get(request_key)
+            old = self._items.get(aid_old) if aid_old else None
+            if old is not None and old.assignment_id in self._live:   # one live assignment per key
+                self._close(old, "released", "superseded", now)
+                self.counters["superseded"] += 1
+            ttl = max(60.0, min(float(ttl_s) if math.isfinite(ttl_s) else LEDGER_WINDOW_S, 3 * 3600.0))
+            a = Assignment(uuid.uuid4().hex[:16], request_key, strategy, tuple(edges), float(vehicles), now,
+                           now + ttl, exit_offsets_s=None if exit_offsets_s is None
+                           else tuple(float(x) for x in exit_offsets_s))
             self._items[a.assignment_id] = a
+            self._live[a.assignment_id] = a
             self._by_key[request_key] = a.assignment_id
+            self._version += 1
+            self.counters["added"] += 1
+            self._expire(now)            # enforce the size bound
             return a
 
     def set_status(self, assignment_id: str, status: str) -> Assignment:
+        if status not in ("accepted", "released"):
+            raise AppError(422, "VALIDATION_ERROR", "status must be accepted or released", {"status": status})
         with self._lock:
+            now = self._now()
+            self._expire(now)
             a = self._items.get(assignment_id)
             if a is None:
                 raise AppError(404, "NOT_FOUND", "unknown assignment", {"assignment_id": assignment_id})
-            if a.status in ("expired", "released") and status != "released":
-                raise AppError(409, "CONFLICT", f"assignment is {a.status}", {"assignment_id": assignment_id})
-            a.status = status
-            if status == "released":
-                self._by_key.pop(a.request_key, None)
+            if a.status in ("expired", "released"):
+                if status == "released":          # releasing twice is a no-op
+                    return a
+                self.counters["rejected_transitions"] += 1
+                raise AppError(409, "CONFLICT", f"assignment is {a.status}",
+                               {"assignment_id": assignment_id, "reason": a.release_reason})
+            if status == "accepted":
+                if a.status != "accepted":
+                    a.status, a.accepted_wall = "accepted", now
+                    self._version += 1
+                    self.counters["accepted"] += 1
+            else:
+                self._close(a, "released", "client", now)
+                self.counters["released"] += 1
             return a
 
-    def report(self) -> dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         with self._lock:
-            self._expire(time.time())
+            self._expire(self._now())
             counts: dict[str, int] = {}
             for a in self._items.values():
                 counts[a.status] = counts.get(a.status, 0) + 1
+            rec = [a for a in self._live.values() if a.status == "recommended"]
+            acc = [a for a in self._live.values() if a.status == "accepted"]
+            return {
+                "assignments": counts, "live": len(self._live), "stored": len(self._items),
+                "max_items": self.max_items, "history_s": self.history_s,
+                "recommended_vehicles": round(sum(a.vehicles for a in rec), 2),
+                "accepted_vehicles": round(sum(a.vehicles for a in acc), 2),
+                "effective_vehicles": round(sum(a.vehicles * self.weight_of(a) for a in self._live.values()), 2),
+                "weights": {"recommended": self.adoption_probability, "accepted": 1.0, "released": 0.0,
+                            "expired": 0.0},
+                "counters": dict(self.counters),
+            }
+
+    def report(self) -> dict[str, Any]:
+        with self._lock:
+            st = self.stats()
             load = self.load_vph()
-            return {"assignments": counts, "edges_with_load": int((load > 0).sum()),
+            return {"assignments": st["assignments"], "edges_with_load": int((load > 0).sum()),
                     "total_anticipated_vph": round(float(load.sum()), 1),
-                    "window_s": LEDGER_WINDOW_S, "scope": "process-local (single worker)"}
+                    "window_s": LEDGER_WINDOW_S, "scope": "process-local (single worker)",
+                    "adoption_probability": self.adoption_probability,
+                    "load_weights": st["weights"], "live": st["live"], "stored": st["stored"],
+                    "max_items": st["max_items"], "recommended_vehicles": st["recommended_vehicles"],
+                    "accepted_vehicles": st["accepted_vehicles"], "effective_vehicles": st["effective_vehicles"],
+                    "counters": st["counters"],
+                    "passed_edge_slack_s": LEDGER_PASSED_SLACK_S}
 
 
 Predictor = Callable[[int, int], "tuple[np.ndarray, np.ndarray, np.ndarray, str] | None"]
@@ -188,9 +338,30 @@ class RoutingEngine:
     def __post_init__(self) -> None:
         self.ledger = AssignmentLedger(self.graph.n)
         self.cost_model, self.cost_model_name = _cost_model(self.graph.tff_s, self.graph.capacity_vph)
-        self._reroute_last: dict[str, float] = {}
+        #: last switch time per session; entries older than the cooldown carry no information
+        #: and are purged, and the memory is capped at REROUTE_MEMORY_MAX sessions
+        self._reroute_last: OrderedDict[str, float] = OrderedDict()
         self._lock = threading.Lock()
-        self._cand_cache: dict[tuple, list[tuple[int, ...]]] = {}
+        self._cand_cache: OrderedDict[tuple, list[tuple[int, ...]]] = OrderedDict()
+
+    def _remember_switch(self, key: str, now: float) -> None:
+        with self._lock:
+            self._reroute_last[key] = now
+            self._reroute_last.move_to_end(key)
+            self._purge_reroute(now)
+
+    def _purge_reroute(self, now: float) -> None:
+        d = self._reroute_last
+        while d:
+            k, t = next(iter(d.items()))
+            if now - t < REROUTE_COOLDOWN_S and len(d) <= REROUTE_MEMORY_MAX:
+                break
+            d.pop(k)
+
+    def last_switch(self, key: str, now: float) -> float | None:
+        with self._lock:
+            self._purge_reroute(now)
+            return self._reroute_last.get(key)
 
     # ---- inputs ---------------------------------------------------------------------------
     def interval_for(self, departure) -> int:
@@ -266,6 +437,7 @@ class RoutingEngine:
             horizons[h] = self.predicted_tt(interval, h, base)
         t = lo = hi = 0.0
         used = set()
+        exits: list[float] = []
         for e in edges:
             if t < 150:
                 p = l_ = u = base[e]
@@ -275,13 +447,15 @@ class RoutingEngine:
                 p, l_, u = (horizons[h][0][e], horizons[h][1][e], horizons[h][2][e])
                 used.add(f"+{h}min:{horizons[h][3]}")
             t, lo, hi = t + p, lo + l_, hi + u
+            exits.append(t)
         tff = float(self.graph.tff_s[list(edges)].sum())
         observed = float(np.mean([snap.tt_route_source[e] == "observed" for e in edges]))
         low, high = min(lo, t) * ETA_BIAS_LOW, max(hi, t) * ETA_BIAS_HIGH
         width = (high - low) / max(t, 1.0)
         reliability = "high" if observed > 0.95 and width < 0.3 else ("medium" if observed > 0.8 and width < 0.6 else "low")
         return {"eta_s": t, "eta_low_s": low, "eta_high_s": high, "eta_free_flow_s": tff,
-                "observed_share": observed, "reliability": reliability, "sources": sorted(used)}
+                "observed_share": observed, "reliability": reliability, "sources": sorted(used),
+                "edge_exit_s": exits}
 
     # ---- candidate generation -------------------------------------------------------------
     def candidates(self, o: int, d: int, interval: int, k: int, closed: frozenset[int]) -> list[tuple[int, ...]]:
@@ -290,13 +464,16 @@ class RoutingEngine:
         key = (o, d, interval, closed, k, snap.live_incidents.get("_key"))
         with self._lock:
             hit = self._cand_cache.get(key)
+            if hit is not None:
+                self._cand_cache.move_to_end(key)
         if hit is not None:
             return hit
         out = self._candidates(o, d, interval, k, closed)
         with self._lock:
-            if len(self._cand_cache) > 5000:
-                self._cand_cache.clear()
             self._cand_cache[key] = out
+            self._cand_cache.move_to_end(key)
+            while len(self._cand_cache) > CAND_CACHE_MAX:
+                self._cand_cache.popitem(last=False)
         return out
 
     def _candidates(self, o: int, d: int, interval: int, k: int, closed: frozenset[int]) -> list[tuple[int, ...]]:
@@ -383,7 +560,8 @@ class RoutingEngine:
         assignment = None
         if record and routes and strategy in COORDINATED:
             assignment = self.ledger.add(request_key or uuid.uuid4().hex, strategy, routes[0]["edges"],
-                                         vehicles, routes[0]["info"]["eta_s"] + LEDGER_WINDOW_S)
+                                         vehicles, routes[0]["info"]["eta_s"] + LEDGER_WINDOW_S,
+                                         exit_offsets_s=routes[0]["info"]["edge_exit_s"])
         return {"routes": routes, "recommended_index": 0 if routes else None,
                 "fairness_fallback": fairness_fallback, "reason": None, "meta": meta,
                 "assignment": assignment, "fastest_eta_s": eta_fast}
@@ -494,31 +672,65 @@ class RoutingServiceImpl:
                 "policy": g.coverage()}
 
     def reroute(self, road_ids: list[str], position_index: int, session_id: str | None,
-                strategy: str = "B") -> dict[str, Any]:
-        """Re-plan from the current edge; switch only with a clear gain and after a cooldown."""
+                strategy: str = "B", interval: int | None = None, now: float | None = None) -> dict[str, Any]:
+        """Re-plan from the edge the vehicle is on; switch only with a clear gain and after a cooldown.
+
+        The vehicle is already on ``road_ids[position_index]``, so every new route starts with
+        that edge (it cannot be left mid-way, even when it has just been closed); only the
+        rest of the route can change. Switching needs a gain of at least
+        ``REROUTE_MIN_GAIN`` x the current remaining ETA **and** ``REROUTE_MIN_GAIN_S``
+        seconds; a session that switched less than ``REROUTE_COOLDOWN_S`` ago keeps its
+        route unless that route is blocked (hysteresis against flip-flopping).
+        """
         eng = self.engine
+        if strategy not in STRATEGIES:
+            raise AppError(422, "VALIDATION_ERROR", "unknown strategy", {"strategy": strategy})
         unknown = [r for r in road_ids if r not in eng.ctx.sim_index]
         if unknown or not 0 <= position_index < len(road_ids):
             raise AppError(422, "VALIDATION_ERROR", "invalid route or position", {"unknown": unknown[:5]})
         edges = tuple(eng.ctx.sim_index[r] for r in road_ids)
         rest = edges[position_index:]
-        interval = eng.ctx.clock.current_interval()
+        problems = [p for p in eng.graph.validate(rest) if not p.startswith("closed road")]
+        if problems:
+            raise AppError(422, "VALIDATION_ERROR", "the remaining route is not a legal route",
+                           {"problems": problems[:5]})
+        interval = eng.ctx.clock.current_interval() if interval is None else int(interval)
         snap = eng.state.snapshot(interval)
         closed = frozenset(int(i) for i in np.flatnonzero(snap.closed))
-        cur_blocked = [eng.graph.road_id[e] for e in rest if e in closed]
-        cur = eng.eta(rest, interval)["eta_s"] if not cur_blocked else math.inf
-        o, d = int(eng.graph.source[rest[0]]), int(eng.graph.target[rest[-1]])
+        here = rest[0]
+        cur_blocked = [eng.graph.road_id[e] for e in rest[1:] if e in closed]
+        o, d = int(eng.graph.source[here]), int(eng.graph.target[rest[-1]])
         w, _ = eng.weights(strategy, interval)
-        cand = eng.graph.shortest(o, d, w, banned_edges=closed)
-        now = time.time()
+        w = w.copy()
+        here_closed = not math.isfinite(snap.tt_route[here])
+        if not math.isfinite(w[here]):     # the current edge is passable for a vehicle already on it
+            w[here] = float(eng.graph.tff_s[here])
+
+        def remaining_eta(route: tuple[int, ...]) -> float:
+            if not here_closed:
+                return float(eng.eta(route, interval)["eta_s"])
+            # closed current edge: free-flow time to its end, then the time-dependent ETA
+            rest_eta = eng.eta(route[1:], interval)["eta_s"] if len(route) > 1 else 0.0
+            return float(eng.graph.tff_s[here]) + float(rest_eta)
+
+        cur = remaining_eta(rest) if not cur_blocked else math.inf
+        if len(rest) == 1:
+            cand = None
+        else:
+            cand = eng.graph.shortest(o, d, w, banned_edges=closed - {here}, start_edges=[here])
+        if cand is not None and eng.graph.validate(cand.edges, o, d, closed - {here}):
+            cand = None                    # defensive: never propose an illegal route
+        now = time.time() if now is None else now
         key = session_id or "anonymous"
-        last = eng._reroute_last.get(key)
+        last = eng.last_switch(key, now)
         decision, reason = "keep", "current route remains acceptable"
-        new_eta = eng.eta(cand.edges, interval)["eta_s"] if cand else math.inf
-        if cand is None and cur_blocked:
+        new_eta = remaining_eta(cand.edges) if cand else math.inf
+        gain = cur - new_eta if (cand is not None and math.isfinite(cur)) else None
+        if len(rest) == 1:
+            reason = "vehicle is on the last edge of its route"
+        elif cand is None and cur_blocked:
             decision, reason = "no_route", "current route blocked and no legal alternative"
         elif cand is not None and cand.edges != rest:
-            gain = cur - new_eta
             if cur_blocked:
                 decision, reason = "switch", f"current route blocked at {cur_blocked[0]}"
             elif last is not None and now - last < REROUTE_COOLDOWN_S:
@@ -528,11 +740,14 @@ class RoutingServiceImpl:
             else:
                 reason = f"gain {gain:.0f} s below threshold (>= {REROUTE_MIN_GAIN:.0%} and >= {REROUTE_MIN_GAIN_S:.0f} s)"
         if decision == "switch":
-            eng._reroute_last[key] = now
+            eng._remember_switch(key, now)
         return {"decision": decision, "reason": reason,
-                "current_eta_s": None if not math.isfinite(cur) else round(cur, 1),
-                "new_eta_s": None if not math.isfinite(new_eta) else round(new_eta, 1),
+                "current_eta_s": None if not math.isfinite(cur) else round(float(cur), 1),
+                "new_eta_s": None if not math.isfinite(new_eta) else round(float(new_eta), 1),
+                "gain_s": None if gain is None or not math.isfinite(gain) else round(float(gain), 1),
                 "new_road_ids": [eng.graph.road_id[e] for e in cand.edges] if decision == "switch" and cand else None,
+                "current_edge": eng.graph.road_id[here],
+                "replay_time": eng.ctx.timestamp_of(interval).isoformat(),
                 "thresholds": {"min_gain_share": REROUTE_MIN_GAIN, "min_gain_s": REROUTE_MIN_GAIN_S,
                                "cooldown_s": REROUTE_COOLDOWN_S}}
 

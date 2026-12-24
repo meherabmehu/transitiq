@@ -1,0 +1,179 @@
+{
+ "artifact_set": "operational/v2_1",
+ "dataset_version": "v2.1",
+ "classification": "operational derivative of the canonical V2.1 dataset (synthetic network data; no new measurements)",
+ "generated_utc": "2026-12-24T13:22:21+00:00",
+ "generation_command": "cd backend && ../.venv/Scripts/python.exe scripts/routing_audit.py --sections restrictions legal_paths",
+ "code_revision": "4a6b43572f29e30aa507398ad2e2621b7ac0563e",
+ "seed": 42,
+ "seed_note": "deterministic computation (no random draws); 42 is the seed of the canonical V2.1 inputs",
+ "sources": [
+  {
+   "path": "datasets/synthetic/v2_1/candidate_paths.parquet",
+   "sha256": "ec17af0729dd684037a8c13971cbbeb9943f27f6af49f9c50debc196a5f75652"
+  },
+  {
+   "path": "datasets/derived/intersection_movements.parquet",
+   "sha256": "7ee287dce2171a468ab371832a6bf83e2c20c90e5b6d1578ef30738a9ca1925f"
+  },
+  {
+   "path": "datasets/processed/road_edges.parquet",
+   "sha256": "360f07ebdbdb4af013063837fb6bf9639727122dd7c53e0e36f2542f07021b9b"
+  },
+  {
+   "path": "datasets/processed/road_nodes.parquet",
+   "sha256": "bd4797fd6425754519460df2bfc609462bf1c56c7ba913603ce942fb70ed4852"
+  },
+  {
+   "path": "datasets/supplementary/turn_restrictions.parquet",
+   "sha256": "6b2e9789327ec78ceae045c860e0197682d970a25529ea06df7cacbfc05a6bc4"
+  },
+  {
+   "path": "datasets/raw/supplementary/osm_restrictions.json",
+   "sha256": "9f65efa69ee2a6364048989f4caeaa537aa71adecc809b349495178d1922e1d0"
+  },
+  {
+   "path": "datasets/raw/osm/cache/797b37e5832417fdddfb96ce288b374936b23801.json",
+   "sha256": "aaec7df567a1b4bca68921f49eddfb637c5e47c5106469413f464005d2b3e0c7"
+  },
+  {
+   "path": "datasets/raw/osm/cache/b1d47cc259142dd660157d1e87899a6bc4a4abf6.json",
+   "sha256": "7293e8569c40ba0bdd13b99aad8864cb2935c88b80070eb714ce06547e38dba6"
+  }
+ ],
+ "files": {
+  "candidate_paths_legal.parquet": {
+   "sha256": "909e772c07758f4e573fd93c281625a67821a099b903c8162ef9435eb8b1e629",
+   "rows": 1680,
+   "description": "canonical V2.1 candidate paths with every path that uses a prohibited movement replaced by the cheapest legal turn-aware k-shortest path (pool of 30, edge-simple Yen on free-flow time) of the same OD pair that satisfies the generator rules (free-flow detour <= 1.6 x the best canonical path; a path shares at most 80 % of its own length with every shorter path of the OD pair; not already in the set), or removed when none exists",
+   "columns": {
+    "legality_action": "canonical_legal | replaced_by_legal_k_shortest | removed rows are absent",
+    "rank": "re-ranked by free-flow time within the OD pair",
+    "canonical_rank": "rank in the canonical file",
+    "canonical_road_ids": "the canonical path (identical for canonical_legal rows)",
+    "canonical_violation": "constraint the canonical path violates",
+    "u_turns": "U-turn movements used"
+   },
+   "paths_with_violations_after": 0
+  },
+  "turn_relation_audit.parquet": {
+   "sha256": "a774de7ad3da7996791f665435a6e423e8e63dd310959acbb495e6555b97ca7b",
+   "rows": 25,
+   "description": "one row per OSM turn-restriction relation with its effect on the subnetwork"
+  }
+ },
+ "replacements": [
+  {
+   "path_id": 809,
+   "od": "Z12->Z03",
+   "action": "replaced_by_legal_k_shortest",
+   "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+   "canonical_free_flow_s": 562.43,
+   "replacement_free_flow_s": 563.02,
+   "replacement_detour_vs_best": 1.198,
+   "replacement_max_overlap_generator_rule": 0.794,
+   "overlap_with_canonical_illegal_path": 0.972,
+   "replacement_u_turns": 0
+  },
+  {
+   "path_id": 819,
+   "od": "Z12->Z07",
+   "action": "replaced_by_legal_k_shortest",
+   "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+   "canonical_free_flow_s": 526.44,
+   "replacement_free_flow_s": 530.0,
+   "replacement_detour_vs_best": 1.217,
+   "replacement_max_overlap_generator_rule": 0.785,
+   "overlap_with_canonical_illegal_path": 0.993,
+   "replacement_u_turns": 0
+  },
+  {
+   "path_id": 854,
+   "od": "Z12->G02",
+   "action": "replaced_by_legal_k_shortest",
+   "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+   "canonical_free_flow_s": 478.99,
+   "replacement_free_flow_s": 482.55,
+   "replacement_detour_vs_best": 1.153,
+   "replacement_max_overlap_generator_rule": 0.789,
+   "overlap_with_canonical_illegal_path": 0.992,
+   "replacement_u_turns": 0
+  },
+  {
+   "path_id": 948,
+   "od": "Z14->Z07",
+   "action": "replaced_by_legal_k_shortest",
+   "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+   "canonical_free_flow_s": 540.52,
+   "replacement_free_flow_s": 544.07,
+   "replacement_detour_vs_best": 1.211,
+   "replacement_max_overlap_generator_rule": 0.788,
+   "overlap_with_canonical_illegal_path": 0.994,
+   "replacement_u_turns": 0
+  },
+  {
+   "path_id": 1643,
+   "od": "G07->Z07",
+   "action": "replaced_by_legal_k_shortest",
+   "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+   "canonical_free_flow_s": 575.58,
+   "replacement_free_flow_s": 579.14,
+   "replacement_detour_vs_best": 1.199,
+   "replacement_max_overlap_generator_rule": 0.795,
+   "overlap_with_canonical_illegal_path": 0.994,
+   "replacement_u_turns": 0
+  },
+  {
+   "path_id": 1652,
+   "od": "G07->Z11",
+   "action": "replaced_by_legal_k_shortest",
+   "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+   "canonical_free_flow_s": 582.51,
+   "replacement_free_flow_s": 583.61,
+   "replacement_detour_vs_best": 1.191,
+   "replacement_max_overlap_generator_rule": 0.795,
+   "overlap_with_canonical_illegal_path": 0.963,
+   "replacement_u_turns": 0
+  }
+ ],
+ "restriction_summary": {
+  "turn_relations": 25,
+  "by_classification": {
+   "outside_subnetwork": 21,
+   "not_a_simple_turn": 2,
+   "enforced_on_subnetwork": 1,
+   "implied_by_one_way_direction": 1
+  },
+  "by_canonical_mapping_status": {
+   "unresolved_way_outside_network": 12,
+   "mapped_full_network_only": 8,
+   "unresolved_no_matching_edge_end": 2,
+   "unresolved_multiple_members": 2,
+   "mapped_sim_network": 1
+  },
+  "relations_acting_on_subnetwork": 2,
+  "relations_enforced_or_implied": 2,
+  "prohibited_movements_in_routing_graph": 1,
+  "access_rules": {
+   "total": 80,
+   "by_type": {
+    "access:permit": 54,
+    "access:no": 26
+   },
+   "on_sim_edges": 0,
+   "touching_a_sim_node": 0,
+   "routing_graph_access_restricted_edges": 0,
+   "sim_edge_access_tags": {
+    "<missing>": 296,
+    "yes": 221
+   }
+  },
+  "one_way_rules_on_sim_edges": 419
+ },
+ "limitations": [
+  "Only OSM-mapped restrictions are known; OSM has no U-turn data for the subnetwork and is not a complete record of Dhaka traffic rules.",
+  "The canonical V2.1 traffic history was generated with the canonical path set, including the paths that use the prohibited movement; this file does not change that history.",
+  "Replacement paths come from the turn-aware edge graph (edge-simple Yen on free-flow time); the canonical generator used a node-based, turn-unaware Yen search, so the two methods can rank equal-cost paths differently.",
+  "The replacement path was not simulated; its use in an experiment requires a new engine run."
+ ]
+}

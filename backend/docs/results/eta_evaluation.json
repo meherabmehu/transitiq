@@ -1,0 +1,402 @@
+{
+ "with_prediction_service": {
+  "generated_utc": "2026-12-24T17:36:10+00:00",
+  "command": "cd backend && ../.venv/Scripts/python.exe scripts/eta_evaluation.py --predictor",
+  "dataset": "v2.1",
+  "synthetic": true,
+  "eta_model": "RoutingEngine.eta (time-dependent; strategy C route on predicted times)",
+  "prediction": "prediction service pred-v2.1-2026.12.24",
+  "sample": {
+   "od_pairs": 50,
+   "seed": 42,
+   "departure_step_min": 20,
+   "departures": "06:00-21:40",
+   "train_days": [
+    7,
+    10,
+    14,
+    16,
+    20
+   ],
+   "test_days": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "trips": 24000,
+   "trips_blocked_or_beyond_history": 0
+  },
+  "definitions": {
+   "realised": "traversal of the served route on simulator true edge times, entering each edge in the 5-min interval reached (evaluation only)",
+   "error": "ETA - realised (positive = ETA too long)",
+   "condition": "operational, at departure: route index TTI = sum(current routing time)/sum(free-flow); free if TTI < 1.3; otherwise growing / clearing if TTI changed by more than +-5% over the last 15 min, else stable",
+   "queue_trend_sim": "evaluation-only label: simulator queue on the route edges now vs 15 min earlier (+-10 % and 1 vehicle)",
+   "band": "eta_low_s .. eta_high_s as served (ETA/1.14 .. ETA/0.94, widened by the forecast interval)"
+  },
+  "train": {
+   "overall": {
+    "n": 12000,
+    "bias_pct": -0.23,
+    "median_signed_pct": 0.25,
+    "mae_s": 44.3,
+    "mape_pct": 4.87,
+    "p90_abs_err_s": 93.4,
+    "p90_abs_pct": 11.92,
+    "band_coverage": 0.9217,
+    "realised_above_band": 0.0749,
+    "realised_below_band": 0.0034
+   },
+   "by_condition": {
+    "congested_clearing": {
+     "n": 3284,
+     "bias_pct": 2.45,
+     "median_signed_pct": 1.85,
+     "mae_s": 60.9,
+     "mape_pct": 5.71,
+     "p90_abs_err_s": 120.9,
+     "p90_abs_pct": 14.94,
+     "band_coverage": 0.9537,
+     "realised_above_band": 0.0356,
+     "realised_below_band": 0.0107
+    },
+    "congested_growing": {
+     "n": 4003,
+     "bias_pct": -2.74,
+     "median_signed_pct": -1.47,
+     "mae_s": 53.3,
+     "mape_pct": 6.08,
+     "p90_abs_err_s": 88.8,
+     "p90_abs_pct": 12.72,
+     "band_coverage": 0.8461,
+     "realised_above_band": 0.1539,
+     "realised_below_band": 0.0
+    },
+    "congested_stable": {
+     "n": 3515,
+     "bias_pct": -0.16,
+     "median_signed_pct": 0.18,
+     "mae_s": 32.5,
+     "mape_pct": 3.95,
+     "p90_abs_err_s": 81.9,
+     "p90_abs_pct": 9.59,
+     "band_coverage": 0.9514,
+     "realised_above_band": 0.0469,
+     "realised_below_band": 0.0017
+    },
+    "free": {
+     "n": 1198,
+     "bias_pct": 0.61,
+     "median_signed_pct": 0.54,
+     "mae_s": 3.5,
+     "mape_pct": 1.2,
+     "p90_abs_err_s": 10.0,
+     "p90_abs_pct": 2.52,
+     "band_coverage": 0.9992,
+     "realised_above_band": 0.0008,
+     "realised_below_band": 0.0
+    }
+   }
+  },
+  "test": {
+   "overall": {
+    "n": 12000,
+    "bias_pct": -0.2,
+    "median_signed_pct": 0.33,
+    "mae_s": 37.6,
+    "mape_pct": 4.67,
+    "p90_abs_err_s": 88.9,
+    "p90_abs_pct": 11.76,
+    "band_coverage": 0.9234,
+    "realised_above_band": 0.0723,
+    "realised_below_band": 0.0043
+   },
+   "by_condition": {
+    "congested_clearing": {
+     "n": 3327,
+     "bias_pct": 2.5,
+     "median_signed_pct": 1.95,
+     "mae_s": 50.7,
+     "mape_pct": 5.42,
+     "p90_abs_err_s": 117.2,
+     "p90_abs_pct": 14.53,
+     "band_coverage": 0.9531,
+     "realised_above_band": 0.0328,
+     "realised_below_band": 0.0141
+    },
+    "congested_growing": {
+     "n": 4026,
+     "bias_pct": -2.88,
+     "median_signed_pct": -1.57,
+     "mae_s": 42.4,
+     "mape_pct": 5.73,
+     "p90_abs_err_s": 79.5,
+     "p90_abs_pct": 12.37,
+     "band_coverage": 0.8462,
+     "realised_above_band": 0.1538,
+     "realised_below_band": 0.0
+    },
+    "congested_stable": {
+     "n": 3430,
+     "bias_pct": -0.0,
+     "median_signed_pct": 0.28,
+     "mae_s": 31.2,
+     "mape_pct": 3.93,
+     "p90_abs_err_s": 82.2,
+     "p90_abs_pct": 9.71,
+     "band_coverage": 0.958,
+     "realised_above_band": 0.0408,
+     "realised_below_band": 0.0012
+    },
+    "free": {
+     "n": 1217,
+     "bias_pct": 0.7,
+     "median_signed_pct": 0.54,
+     "mae_s": 3.5,
+     "mape_pct": 1.2,
+     "p90_abs_err_s": 11.0,
+     "p90_abs_pct": 2.67,
+     "band_coverage": 1.0,
+     "realised_above_band": 0.0,
+     "realised_below_band": 0.0
+    }
+   },
+   "by_queue_trend_sim": {
+    "queue_clearing": {
+     "n": 5416,
+     "bias_pct": 1.35,
+     "median_signed_pct": 1.21,
+     "mae_s": 36.5,
+     "mape_pct": 4.08,
+     "p90_abs_err_s": 80.1,
+     "p90_abs_pct": 9.33,
+     "band_coverage": 0.9684,
+     "realised_above_band": 0.0282,
+     "realised_below_band": 0.0033
+    },
+    "queue_growing": {
+     "n": 4253,
+     "bias_pct": -2.33,
+     "median_signed_pct": -1.34,
+     "mae_s": 48.5,
+     "mape_pct": 6.31,
+     "p90_abs_err_s": 119.5,
+     "p90_abs_pct": 13.72,
+     "band_coverage": 0.8434,
+     "realised_above_band": 0.1488,
+     "realised_below_band": 0.0078
+    },
+    "queue_steady": {
+     "n": 2331,
+     "bias_pct": 0.07,
+     "median_signed_pct": 0.35,
+     "mae_s": 20.1,
+     "mape_pct": 3.05,
+     "p90_abs_err_s": 62.6,
+     "p90_abs_pct": 8.17,
+     "band_coverage": 0.9648,
+     "realised_above_band": 0.0352,
+     "realised_below_band": 0.0
+    }
+   },
+   "by_length_band": {
+    "<3 km": {
+     "n": 4142,
+     "bias_pct": -0.2,
+     "median_signed_pct": 0.36,
+     "mae_s": 15.7,
+     "mape_pct": 3.47,
+     "p90_abs_err_s": 51.1,
+     "p90_abs_pct": 10.32,
+     "band_coverage": 0.9169,
+     "realised_above_band": 0.0831,
+     "realised_below_band": 0.0
+    },
+    "3-6 km": {
+     "n": 7107,
+     "bias_pct": -0.01,
+     "median_signed_pct": 0.3,
+     "mae_s": 46.0,
+     "mape_pct": 5.27,
+     "p90_abs_err_s": 99.2,
+     "p90_abs_pct": 12.3,
+     "band_coverage": 0.9249,
+     "realised_above_band": 0.068,
+     "realised_below_band": 0.0072
+    },
+    ">6 km": {
+     "n": 751,
+     "bias_pct": -2.05,
+     "median_signed_pct": 0.35,
+     "mae_s": 78.1,
+     "mape_pct": 5.62,
+     "p90_abs_err_s": 168.8,
+     "p90_abs_pct": 12.93,
+     "band_coverage": 0.9454,
+     "realised_above_band": 0.0546,
+     "realised_below_band": 0.0
+    }
+   },
+   "by_duration_band": {
+    "<10 min": {
+     "n": 5503,
+     "bias_pct": -0.43,
+     "median_signed_pct": 0.21,
+     "mae_s": 19.0,
+     "mape_pct": 4.02,
+     "p90_abs_err_s": 59.3,
+     "p90_abs_pct": 11.8,
+     "band_coverage": 0.9062,
+     "realised_above_band": 0.0932,
+     "realised_below_band": 0.0005
+    },
+    "10-22.5 min": {
+     "n": 5838,
+     "bias_pct": 0.31,
+     "median_signed_pct": 0.67,
+     "mae_s": 43.1,
+     "mape_pct": 5.05,
+     "p90_abs_err_s": 106.5,
+     "p90_abs_pct": 11.25,
+     "band_coverage": 0.9445,
+     "realised_above_band": 0.0473,
+     "realised_below_band": 0.0082
+    },
+    ">22.5 min": {
+     "n": 659,
+     "bias_pct": -2.82,
+     "median_signed_pct": -0.8,
+     "mae_s": 143.0,
+     "mape_pct": 6.8,
+     "p90_abs_err_s": 313.0,
+     "p90_abs_pct": 16.18,
+     "band_coverage": 0.8801,
+     "realised_above_band": 0.1199,
+     "realised_below_band": 0.0
+    }
+   }
+  },
+  "correction": {
+   "method": "multiplicative factor per operational condition = median(realised / ETA) on train days",
+   "factors": {
+    "congested_clearing": 0.9819,
+    "congested_growing": 1.0149,
+    "congested_stable": 0.9983,
+    "free": 0.9947
+   },
+   "train_counts": {
+    "congested_growing": 4003,
+    "congested_stable": 3515,
+    "congested_clearing": 3284,
+    "free": 1198
+   },
+   "global_factor": 0.9975,
+   "test_before": {
+    "n": 12000,
+    "bias_pct": -0.2,
+    "median_signed_pct": 0.33,
+    "mae_s": 37.6,
+    "mape_pct": 4.67,
+    "p90_abs_err_s": 88.9,
+    "p90_abs_pct": 11.76,
+    "band_coverage": 0.9234,
+    "realised_above_band": 0.0723,
+    "realised_below_band": 0.0043
+   },
+   "test_after_condition_factors": {
+    "n": 12000,
+    "bias_pct": -0.34,
+    "median_signed_pct": 0.05,
+    "mae_s": 36.7,
+    "mape_pct": 4.5,
+    "p90_abs_err_s": 83.0,
+    "p90_abs_pct": 11.24,
+    "band_coverage": 0.9377,
+    "realised_above_band": 0.0606,
+    "realised_below_band": 0.0018
+   },
+   "test_after_global_factor": {
+    "n": 12000,
+    "bias_pct": -0.45,
+    "median_signed_pct": 0.08,
+    "mae_s": 37.5,
+    "mape_pct": 4.65,
+    "p90_abs_err_s": 88.4,
+    "p90_abs_pct": 11.87,
+    "band_coverage": 0.9195,
+    "realised_above_band": 0.0767,
+    "realised_below_band": 0.0037
+   },
+   "test_after_by_condition": {
+    "congested_clearing": {
+     "n": 3327,
+     "bias_pct": 0.64,
+     "median_signed_pct": 0.1,
+     "mae_s": 48.3,
+     "mape_pct": 4.96,
+     "p90_abs_err_s": 113.9,
+     "p90_abs_pct": 13.59,
+     "band_coverage": 0.9528,
+     "realised_above_band": 0.0424,
+     "realised_below_band": 0.0048
+    },
+    "congested_growing": {
+     "n": 4026,
+     "bias_pct": -1.44,
+     "median_signed_pct": -0.1,
+     "mae_s": 42.1,
+     "mape_pct": 5.64,
+     "p90_abs_err_s": 77.9,
+     "p90_abs_pct": 11.68,
+     "band_coverage": 0.8917,
+     "realised_above_band": 0.1078,
+     "realised_below_band": 0.0005
+    },
+    "congested_stable": {
+     "n": 3430,
+     "bias_pct": -0.17,
+     "median_signed_pct": 0.11,
+     "mae_s": 31.1,
+     "mape_pct": 3.91,
+     "p90_abs_err_s": 81.8,
+     "p90_abs_pct": 9.72,
+     "band_coverage": 0.9548,
+     "realised_above_band": 0.0443,
+     "realised_below_band": 0.0009
+    },
+    "free": {
+     "n": 1217,
+     "bias_pct": 0.16,
+     "median_signed_pct": 0.01,
+     "mae_s": 3.1,
+     "mape_pct": 1.1,
+     "p90_abs_err_s": 9.1,
+     "p90_abs_pct": 2.29,
+     "band_coverage": 1.0,
+     "realised_above_band": 0.0,
+     "realised_below_band": 0.0
+    }
+   },
+   "train_after": {
+    "n": 12000,
+    "bias_pct": -0.36,
+    "median_signed_pct": 0.0,
+    "mae_s": 43.8,
+    "mape_pct": 4.71,
+    "p90_abs_err_s": 87.3,
+    "p90_abs_pct": 11.48,
+    "band_coverage": 0.9327,
+    "realised_above_band": 0.0658,
+    "realised_below_band": 0.0015
+   },
+   "improves_test_mae_and_bias": false
+  },
+  "runtime_s": 451.0,
+  "limitations": [
+   "synthetic simulator data only; no real-world ETA accuracy is claimed",
+   "the route is fixed at departure (no en-route rerouting)",
+   "true times are the simulator's 5-min edge travel times; within-interval dynamics are not resolved"
+  ]
+ }
+}

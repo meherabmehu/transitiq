@@ -1,6 +1,6 @@
 {
  "od_pairs": 650,
- "graph_build_s": 1.656,
+ "graph_build_s": 6.679,
  "coverage": {
   "edges": 517,
   "nodes": 367,
@@ -122,5 +122,302 @@
   "max": 167.847,
   "note": "cold candidate cache; one process; no prediction service attached"
  },
- "replay_interval": "2026-09-28T08:00:00+06:00"
+ "replay_interval": "2026-09-28T08:00:00+06:00",
+ "restrictions": {
+  "turn_relations": 25,
+  "by_classification": {
+   "outside_subnetwork": 21,
+   "not_a_simple_turn": 2,
+   "enforced_on_subnetwork": 1,
+   "implied_by_one_way_direction": 1
+  },
+  "by_canonical_mapping_status": {
+   "unresolved_way_outside_network": 12,
+   "mapped_full_network_only": 8,
+   "unresolved_no_matching_edge_end": 2,
+   "unresolved_multiple_members": 2,
+   "mapped_sim_network": 1
+  },
+  "relations_acting_on_subnetwork": 2,
+  "relations_enforced_or_implied": 2,
+  "prohibited_movements_in_routing_graph": 1,
+  "access_rules": {
+   "total": 80,
+   "by_type": {
+    "access:permit": 54,
+    "access:no": 26
+   },
+   "on_sim_edges": 0,
+   "touching_a_sim_node": 0,
+   "routing_graph_access_restricted_edges": 0,
+   "sim_edge_access_tags": {
+    "<missing>": 296,
+    "yes": 221
+   }
+  },
+  "one_way_rules_on_sim_edges": 419,
+  "relations": [
+   {
+    "osm_relation_id": 6675244,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; via-way relation"
+   },
+   {
+    "osm_relation_id": 6675247,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 885 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 6675250,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 885 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 6675252,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 885 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 8062730,
+    "restriction_type": "no_left_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 0 m away"
+   },
+   {
+    "osm_relation_id": 8820635,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 3382 m away"
+   },
+   {
+    "osm_relation_id": 9060223,
+    "restriction_type": "no_straight_on",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 3386 m away"
+   },
+   {
+    "osm_relation_id": 9925333,
+    "restriction_type": "only_right_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge"
+   },
+   {
+    "osm_relation_id": 10949552,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "unresolved_no_matching_edge_end",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 1264 m away"
+   },
+   {
+    "osm_relation_id": 11364461,
+    "restriction_type": "only_straight_on",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 1277 m away"
+   },
+   {
+    "osm_relation_id": 12752619,
+    "restriction_type": "no_straight_on",
+    "mapping_status_canonical": "unresolved_multiple_members",
+    "classification": "not_a_simple_turn",
+    "reason": "relation has 0 from-way(s) and 0 to-way(s); none of its members is in the processed network"
+   },
+   {
+    "osm_relation_id": 12752625,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge"
+   },
+   {
+    "osm_relation_id": 12753148,
+    "restriction_type": "no_left_turn",
+    "mapping_status_canonical": "unresolved_multiple_members",
+    "classification": "not_a_simple_turn",
+    "reason": "relation has 1 from-way(s) and 0 to-way(s); none of its members is in the processed network"
+   },
+   {
+    "osm_relation_id": 12753149,
+    "restriction_type": "no_left_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge"
+   },
+   {
+    "osm_relation_id": 14564404,
+    "restriction_type": "no_left_turn",
+    "mapping_status_canonical": "mapped_sim_network",
+    "classification": "enforced_on_subnetwork",
+    "reason": "movement excluded from the routing graph"
+   },
+   {
+    "osm_relation_id": 16623120,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 1151 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 16623121,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 1331 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 16623122,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 1030 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 16623123,
+    "restriction_type": "no_u_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 1030 m away; via-way relation"
+   },
+   {
+    "osm_relation_id": 17652839,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge; nearest subnetwork node 1541 m away"
+   },
+   {
+    "osm_relation_id": 17652840,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "unresolved_way_outside_network",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any processed network edge"
+   },
+   {
+    "osm_relation_id": 17653097,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "to-way not part of any simulated subnetwork edge; nearest subnetwork node 0 m away"
+   },
+   {
+    "osm_relation_id": 18611520,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "unresolved_no_matching_edge_end",
+    "classification": "implied_by_one_way_direction",
+    "reason": "the to-way edge 10027077018_1552436542_0 is one-way towards the via node, so the movement does not exist in the directed network; the restriction is already enforced by direction"
+   },
+   {
+    "osm_relation_id": 20171508,
+    "restriction_type": "no_right_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "from and to-way not part of any simulated subnetwork edge; nearest subnetwork node 1498 m away"
+   },
+   {
+    "osm_relation_id": 20995087,
+    "restriction_type": "no_left_turn",
+    "mapping_status_canonical": "mapped_full_network_only",
+    "classification": "outside_subnetwork",
+    "reason": "to-way not part of any simulated subnetwork edge; nearest subnetwork node 0 m away"
+   }
+  ]
+ },
+ "legal_candidate_paths": {
+  "output": "datasets/operational/v2_1/candidate_paths_legal.parquet",
+  "rows_canonical": 1680,
+  "rows_legal": 1680,
+  "by_action": {
+   "canonical_legal": 1674,
+   "replaced_by_legal_k_shortest": 6
+  },
+  "removed": [],
+  "replaced": [
+   {
+    "path_id": 809,
+    "od": "Z12->Z03",
+    "action": "replaced_by_legal_k_shortest",
+    "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+    "canonical_free_flow_s": 562.43,
+    "replacement_free_flow_s": 563.02,
+    "replacement_detour_vs_best": 1.198,
+    "replacement_max_overlap_generator_rule": 0.794,
+    "overlap_with_canonical_illegal_path": 0.972,
+    "replacement_u_turns": 0
+   },
+   {
+    "path_id": 819,
+    "od": "Z12->Z07",
+    "action": "replaced_by_legal_k_shortest",
+    "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+    "canonical_free_flow_s": 526.44,
+    "replacement_free_flow_s": 530.0,
+    "replacement_detour_vs_best": 1.217,
+    "replacement_max_overlap_generator_rule": 0.785,
+    "overlap_with_canonical_illegal_path": 0.993,
+    "replacement_u_turns": 0
+   },
+   {
+    "path_id": 854,
+    "od": "Z12->G02",
+    "action": "replaced_by_legal_k_shortest",
+    "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+    "canonical_free_flow_s": 478.99,
+    "replacement_free_flow_s": 482.55,
+    "replacement_detour_vs_best": 1.153,
+    "replacement_max_overlap_generator_rule": 0.789,
+    "overlap_with_canonical_illegal_path": 0.992,
+    "replacement_u_turns": 0
+   },
+   {
+    "path_id": 948,
+    "od": "Z14->Z07",
+    "action": "replaced_by_legal_k_shortest",
+    "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+    "canonical_free_flow_s": 540.52,
+    "replacement_free_flow_s": 544.07,
+    "replacement_detour_vs_best": 1.211,
+    "replacement_max_overlap_generator_rule": 0.788,
+    "overlap_with_canonical_illegal_path": 0.994,
+    "replacement_u_turns": 0
+   },
+   {
+    "path_id": 1643,
+    "od": "G07->Z07",
+    "action": "replaced_by_legal_k_shortest",
+    "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+    "canonical_free_flow_s": 575.58,
+    "replacement_free_flow_s": 579.14,
+    "replacement_detour_vs_best": 1.199,
+    "replacement_max_overlap_generator_rule": 0.795,
+    "overlap_with_canonical_illegal_path": 0.994,
+    "replacement_u_turns": 0
+   },
+   {
+    "path_id": 1652,
+    "od": "G07->Z11",
+    "action": "replaced_by_legal_k_shortest",
+    "violation": "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0",
+    "canonical_free_flow_s": 582.51,
+    "replacement_free_flow_s": 583.61,
+    "replacement_detour_vs_best": 1.191,
+    "replacement_max_overlap_generator_rule": 0.795,
+    "overlap_with_canonical_illegal_path": 0.963,
+    "replacement_u_turns": 0
+   }
+  ],
+  "paths_with_violations_after": 0
+ },
+ "audit_run_utc": "2026-12-24T13:22:21+00:00"
 }
