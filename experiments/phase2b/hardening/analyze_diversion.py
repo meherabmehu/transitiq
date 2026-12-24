@@ -26,6 +26,9 @@ PERIODS = ("measurement_08_10", "recovery_10_1030", "recovery_1030_13")
 CATS = ("source", "affected_route_only", "shared_affected_alternative", "alternative_only", "other")
 
 
+UNCHANGED_TOL = 1e-6  # veh·h
+
+
 def main() -> None:
     files = sorted(p for p in (RES / "runs").glob("div_*_s*.csv") if not p.stem.endswith("_series"))
     if not files:
@@ -37,7 +40,10 @@ def main() -> None:
                "seeds": ",".join(str(s) for s in sorted(g["seed"].unique())),
                "mean_delta_TSTT_veh_h": g["delta_TSTT_veh_h"].mean(),
                "median_delta_TSTT_veh_h": g["delta_TSTT_veh_h"].median(),
-               "n_improved": int((g["delta_TSTT_veh_h"] < 0).sum()),
+               "n_improved": int((g["delta_TSTT_veh_h"] < -UNCHANGED_TOL).sum()),
+               # a delta of exactly 0 means the policy applied no diversion on that road
+               "n_unchanged": int((g["delta_TSTT_veh_h"].abs() <= UNCHANGED_TOL).sum()),
+               "n_worse": int((g["delta_TSTT_veh_h"] > UNCHANGED_TOL).sum()),
                "max_conservation_residual": g["max_conservation_residual"].abs().max()}
         for p in PERIODS:
             row[f"dvh_{p}"] = g[f"dvh_{p}"].mean()
