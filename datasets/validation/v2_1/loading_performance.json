@@ -1,0 +1,61 @@
+{
+  "dataset_version": "v2.1",
+  "machine": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel"
+  },
+  "note": "best of repeated warm reads (the 30-day read once); memory = pandas deep memory_usage of the loaded frame",
+  "results": {
+    "road_edges.parquet (all columns)": {
+      "seconds_best": 0.009,
+      "memory_mb": 8.3,
+      "rows": 14981
+    },
+    "road_nodes.parquet": {
+      "seconds_best": 0.004,
+      "memory_mb": 0.6,
+      "rows": 6267
+    },
+    "road_attributes_v2.parquet": {
+      "seconds_best": 0.003,
+      "memory_mb": 0.1,
+      "rows": 517
+    },
+    "candidate_paths.parquet": {
+      "seconds_best": 0.004,
+      "memory_mb": 1.4,
+      "rows": 1680
+    },
+    "alternative_paths.parquet": {
+      "seconds_best": 0.005,
+      "memory_mb": 1.9,
+      "rows": 1931
+    },
+    "hospitals.parquet": {
+      "seconds_best": 0.005,
+      "memory_mb": 0.1,
+      "rows": 250
+    },
+    "road_dependencies.parquet": {
+      "seconds_best": 0.003,
+      "memory_mb": 1.5,
+      "rows": 7480
+    },
+    "historical_traffic, one day (row group), 10 columns": {
+      "seconds_best": 0.015,
+      "memory_mb": 10.2,
+      "rows": 148896
+    },
+    "historical_traffic, 30 days, 10 columns": {
+      "seconds_best": 0.181,
+      "memory_mb": 306.3,
+      "rows": 4466880
+    },
+    "traffic_features, one day (row group), all columns": {
+      "seconds_best": 0.02,
+      "memory_mb": 20.8,
+      "rows": 148896
+    }
+  }
+}

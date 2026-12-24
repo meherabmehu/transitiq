@@ -1,0 +1,112 @@
+{
+  "dataset_version": "v2",
+  "regenerated_dir": "scratch directory outside the repository (not committed)",
+  "commands": [
+    "python scripts/generation/generate_traffic.py --version v2 --seed 42 --days 30 --output-dir <scratch>",
+    "python scripts/preprocessing/build_features.py --version v2 --data-dir <scratch>",
+    "python scripts/diagnostics/compare_regeneration.py --version v2 --regenerated <scratch>"
+  ],
+  "not_regenerated": "data_dictionary.json and dataset_manifest.json (documentation built from the files above)",
+  "summary": {
+    "files": 14,
+    "byte_identical": [
+      "candidate_paths.parquet",
+      "demand_events.parquet",
+      "demand_zones.parquet",
+      "generation_config.json",
+      "historical_traffic.parquet",
+      "incidents.parquet",
+      "network_state.parquet",
+      "od_demand.parquet",
+      "road_attributes_v2.parquet",
+      "split_manifest.json",
+      "traffic_features.parquet",
+      "traffic_targets.parquet",
+      "weather.parquet"
+    ],
+    "numerically_equal_not_bytes": [],
+    "json_equal_except_volatile": [
+      "generation_metadata.json"
+    ],
+    "match_manifest_sha256": [
+      "candidate_paths.parquet",
+      "demand_events.parquet",
+      "demand_zones.parquet",
+      "generation_config.json",
+      "historical_traffic.parquet",
+      "incidents.parquet",
+      "network_state.parquet",
+      "od_demand.parquet",
+      "road_attributes_v2.parquet",
+      "split_manifest.json",
+      "traffic_features.parquet",
+      "traffic_targets.parquet",
+      "weather.parquet"
+    ],
+    "different": []
+  },
+  "files": {
+    "candidate_paths.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "demand_events.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "demand_zones.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "generation_config.json": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "generation_metadata.json": {
+      "byte_identical": false,
+      "matches_manifest_sha256": false,
+      "content_equal_ignoring_volatile_keys": true,
+      "differing_keys": [
+        "/command",
+        "/generated_utc",
+        "/runtime_s"
+      ]
+    },
+    "historical_traffic.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "incidents.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "network_state.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "od_demand.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "road_attributes_v2.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "split_manifest.json": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "traffic_features.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "traffic_targets.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    },
+    "weather.parquet": {
+      "byte_identical": true,
+      "matches_manifest_sha256": true
+    }
+  }
+}
