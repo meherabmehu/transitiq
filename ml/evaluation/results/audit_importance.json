@@ -1,0 +1,837 @@
+{
+  "model_version": "pred-v2.1-2026.12.24",
+  "data": "canonical validation days 22-25 (100,000-row random subset); permutation = shuffle the column(s) across rows, MAE increase vs unpermuted",
+  "horizons": {
+    "5min": {
+      "gain_share": {
+        "speed_roll_mean_60min": 0.5896,
+        "speed_roll_mean_15min": 0.2457,
+        "speed_lag_15min": 0.1107,
+        "speed_hist_target_slot": 0.0435,
+        "speed_hist_target_minus_current": 0.0029,
+        "length_m": 0.0014,
+        "speed_kph": 0.001,
+        "speed_lag_5min": 0.0009,
+        "speed_ratio": 0.0008,
+        "speed_lag_10min": 0.0007,
+        "speed_hist_same_slot": 0.0007,
+        "rain_intensity": 0.0004,
+        "hour_cos": 0.0004,
+        "flow_vph": 0.0003,
+        "flow_lag_5min": 0.0002,
+        "upstream_speed_ratio_mean": 0.0001,
+        "downstream_speed_ratio_mean": 0.0001,
+        "hour_sin": 0.0001,
+        "road_type_code": 0.0001,
+        "free_flow_speed_kph": 0.0001,
+        "capacity_vph": 0.0001,
+        "control_type_code": 0.0001,
+        "incident_active": 0.0,
+        "observation_age_intervals": 0.0,
+        "day_of_week": 0.0,
+        "is_weekend": 0.0,
+        "is_peak_hour": 0.0,
+        "lanes": 0.0
+      },
+      "canonical_val": {
+        "mae_unpermuted": 0.803,
+        "n": 100000,
+        "permutation_mae_increase": {
+          "speed_hist_target_slot": 2.8619,
+          "speed_roll_mean_15min": 1.9147,
+          "speed_roll_mean_60min": 1.5445,
+          "speed_kph": 0.9834,
+          "speed_ratio": 0.6705,
+          "speed_lag_15min": 0.6063,
+          "length_m": 0.2297,
+          "speed_lag_10min": 0.0751,
+          "speed_hist_same_slot": 0.0707,
+          "speed_hist_target_minus_current": 0.0628,
+          "rain_intensity": 0.0533,
+          "flow_vph": 0.0468,
+          "flow_lag_5min": 0.0237,
+          "control_type_code": 0.0175,
+          "speed_lag_5min": 0.0137,
+          "free_flow_speed_kph": 0.0128,
+          "hour_cos": 0.0097,
+          "hour_sin": 0.0062,
+          "capacity_vph": 0.0062,
+          "road_type_code": 0.0035,
+          "upstream_speed_ratio_mean": 0.0032,
+          "downstream_speed_ratio_mean": 0.003,
+          "lanes": 0.0007,
+          "is_peak_hour": 0.0003,
+          "is_weekend": 0.0002,
+          "incident_active": -0.0,
+          "road_closed": 0.0,
+          "is_observation_missing": 0.0,
+          "observation_age_intervals": 0.0,
+          "day_of_week": -0.0
+        },
+        "group_permutation_mae_increase": {
+          "same_slot_history": 2.4067,
+          "time_of_day_calendar": 0.0164,
+          "road_identity_static": 0.3018,
+          "current_dynamics": 8.8915,
+          "neighbours": 0.0057,
+          "context_quality": 0.0532
+        }
+      },
+      "jitter_val": {
+        "mae_unpermuted": 1.3592,
+        "n": 100000,
+        "permutation_mae_increase": {
+          "speed_hist_target_slot": 2.3778,
+          "speed_roll_mean_15min": 1.6981,
+          "speed_roll_mean_60min": 1.3775,
+          "speed_kph": 0.8981,
+          "speed_ratio": 0.6047,
+          "speed_lag_15min": 0.5072,
+          "length_m": 0.1973,
+          "speed_lag_10min": 0.0599,
+          "speed_hist_same_slot": 0.0451,
+          "rain_intensity": 0.0411,
+          "flow_vph": 0.0304,
+          "free_flow_speed_kph": 0.0131,
+          "flow_lag_5min": 0.0103,
+          "speed_lag_5min": 0.0069,
+          "control_type_code": 0.006,
+          "road_type_code": 0.005,
+          "capacity_vph": 0.0047,
+          "downstream_speed_ratio_mean": 0.0008,
+          "lanes": 0.0008,
+          "hour_sin": 0.0005,
+          "upstream_speed_ratio_mean": 0.0004,
+          "is_peak_hour": 0.0003,
+          "is_weekend": 0.0002,
+          "day_of_week": 0.0001,
+          "incident_active": 0.0,
+          "road_closed": 0.0,
+          "is_observation_missing": 0.0,
+          "observation_age_intervals": -0.0,
+          "hour_cos": -0.0001,
+          "speed_hist_target_minus_current": -0.0066
+        },
+        "group_permutation_mae_increase": {
+          "same_slot_history": 1.8943,
+          "time_of_day_calendar": 0.0016,
+          "road_identity_static": 0.2556,
+          "current_dynamics": 8.5648,
+          "neighbours": 0.0004,
+          "context_quality": 0.041
+        }
+      },
+      "redundant_pairs_abs_spearman_ge_0.9": [
+        [
+          "is_observation_missing",
+          "observation_age_intervals",
+          1.0
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_roll_mean_60min",
+          0.994
+        ],
+        [
+          "speed_lag_10min",
+          "speed_roll_mean_15min",
+          0.986
+        ],
+        [
+          "speed_kph",
+          "speed_roll_mean_15min",
+          0.985
+        ],
+        [
+          "speed_lag_5min",
+          "speed_roll_mean_15min",
+          0.985
+        ],
+        [
+          "speed_kph",
+          "speed_hist_same_slot",
+          0.983
+        ],
+        [
+          "speed_lag_5min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_lag_10min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_lag_15min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_kph",
+          "speed_roll_mean_60min",
+          0.98
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_hist_same_slot",
+          0.977
+        ],
+        [
+          "speed_roll_mean_60min",
+          "speed_hist_same_slot",
+          0.977
+        ],
+        [
+          "speed_roll_mean_60min",
+          "speed_hist_target_slot",
+          0.976
+        ],
+        [
+          "speed_lag_15min",
+          "speed_hist_target_slot",
+          0.975
+        ],
+        [
+          "speed_lag_15min",
+          "speed_roll_mean_15min",
+          0.97
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_hist_target_slot",
+          0.969
+        ],
+        [
+          "speed_hist_same_slot",
+          "speed_hist_target_slot",
+          0.968
+        ],
+        [
+          "speed_kph",
+          "speed_lag_15min",
+          0.963
+        ],
+        [
+          "speed_lag_10min",
+          "speed_hist_target_slot",
+          0.961
+        ],
+        [
+          "speed_lag_15min",
+          "speed_hist_same_slot",
+          0.961
+        ],
+        [
+          "speed_lag_5min",
+          "speed_lag_10min",
+          0.959
+        ],
+        [
+          "speed_kph",
+          "speed_lag_5min",
+          0.958
+        ],
+        [
+          "speed_kph",
+          "speed_lag_10min",
+          0.958
+        ],
+        [
+          "speed_lag_10min",
+          "speed_lag_15min",
+          0.958
+        ],
+        [
+          "speed_lag_5min",
+          "speed_lag_15min",
+          0.957
+        ],
+        [
+          "speed_kph",
+          "speed_hist_target_slot",
+          0.956
+        ],
+        [
+          "speed_lag_5min",
+          "speed_hist_same_slot",
+          0.956
+        ],
+        [
+          "speed_lag_10min",
+          "speed_hist_same_slot",
+          0.956
+        ],
+        [
+          "speed_lag_5min",
+          "speed_hist_target_slot",
+          0.955
+        ],
+        [
+          "flow_vph",
+          "flow_lag_5min",
+          0.948
+        ],
+        [
+          "speed_kph",
+          "speed_ratio",
+          0.917
+        ]
+      ]
+    },
+    "15min": {
+      "gain_share": {
+        "speed_roll_mean_15min": 0.6865,
+        "speed_roll_mean_60min": 0.2115,
+        "speed_lag_5min": 0.0492,
+        "speed_hist_target_slot": 0.0429,
+        "speed_hist_target_minus_current": 0.0027,
+        "speed_kph": 0.0017,
+        "speed_hist_same_slot": 0.0013,
+        "length_m": 0.001,
+        "speed_lag_15min": 0.0006,
+        "hour_cos": 0.0005,
+        "speed_ratio": 0.0004,
+        "flow_vph": 0.0003,
+        "rain_intensity": 0.0003,
+        "speed_lag_10min": 0.0002,
+        "flow_lag_5min": 0.0002,
+        "hour_sin": 0.0002,
+        "upstream_speed_ratio_mean": 0.0001,
+        "downstream_speed_ratio_mean": 0.0001,
+        "free_flow_speed_kph": 0.0001,
+        "capacity_vph": 0.0001,
+        "control_type_code": 0.0001,
+        "incident_active": 0.0,
+        "observation_age_intervals": 0.0,
+        "day_of_week": 0.0,
+        "is_weekend": 0.0,
+        "is_peak_hour": 0.0,
+        "road_type_code": 0.0,
+        "lanes": 0.0
+      },
+      "canonical_val": {
+        "mae_unpermuted": 0.8257,
+        "n": 100000,
+        "permutation_mae_increase": {
+          "speed_roll_mean_15min": 4.4794,
+          "speed_hist_target_slot": 3.6683,
+          "speed_lag_5min": 0.7831,
+          "speed_roll_mean_60min": 0.3727,
+          "speed_kph": 0.365,
+          "speed_ratio": 0.193,
+          "speed_hist_same_slot": 0.1721,
+          "length_m": 0.1061,
+          "speed_lag_10min": 0.0889,
+          "speed_hist_target_minus_current": 0.0636,
+          "rain_intensity": 0.0457,
+          "speed_lag_15min": 0.0251,
+          "hour_cos": 0.0205,
+          "free_flow_speed_kph": 0.0139,
+          "hour_sin": 0.0083,
+          "flow_vph": 0.008,
+          "control_type_code": 0.0079,
+          "flow_lag_5min": 0.0066,
+          "capacity_vph": 0.0039,
+          "downstream_speed_ratio_mean": 0.0026,
+          "upstream_speed_ratio_mean": 0.0009,
+          "road_type_code": 0.0009,
+          "lanes": 0.0003,
+          "day_of_week": 0.0002,
+          "is_peak_hour": 0.0002,
+          "incident_active": 0.0,
+          "road_closed": 0.0,
+          "is_observation_missing": 0.0,
+          "observation_age_intervals": -0.0,
+          "is_weekend": -0.0
+        },
+        "group_permutation_mae_increase": {
+          "same_slot_history": 3.4029,
+          "time_of_day_calendar": 0.0281,
+          "road_identity_static": 0.1605,
+          "current_dynamics": 7.6845,
+          "neighbours": 0.004,
+          "context_quality": 0.0438
+        }
+      },
+      "jitter_val": {
+        "mae_unpermuted": 1.3952,
+        "n": 100000,
+        "permutation_mae_increase": {
+          "speed_roll_mean_15min": 4.2549,
+          "speed_hist_target_slot": 3.1617,
+          "speed_lag_5min": 0.6459,
+          "speed_kph": 0.3271,
+          "speed_roll_mean_60min": 0.2776,
+          "speed_ratio": 0.1857,
+          "speed_hist_same_slot": 0.1214,
+          "length_m": 0.0902,
+          "rain_intensity": 0.037,
+          "speed_lag_10min": 0.0351,
+          "speed_lag_15min": 0.019,
+          "free_flow_speed_kph": 0.0158,
+          "capacity_vph": 0.0054,
+          "hour_sin": 0.0039,
+          "road_type_code": 0.0031,
+          "control_type_code": 0.0027,
+          "downstream_speed_ratio_mean": 0.0006,
+          "speed_hist_target_minus_current": 0.0004,
+          "day_of_week": 0.0002,
+          "is_peak_hour": 0.0002,
+          "observation_age_intervals": 0.0001,
+          "upstream_speed_ratio_mean": -0.0,
+          "incident_active": 0.0,
+          "road_closed": 0.0,
+          "is_observation_missing": 0.0,
+          "is_weekend": 0.0,
+          "lanes": -0.0,
+          "hour_cos": -0.0009,
+          "flow_lag_5min": -0.0036,
+          "flow_vph": -0.0056
+        },
+        "group_permutation_mae_increase": {
+          "same_slot_history": 2.8698,
+          "time_of_day_calendar": 0.003,
+          "road_identity_static": 0.1333,
+          "current_dynamics": 7.3555,
+          "neighbours": 0.0001,
+          "context_quality": 0.0371
+        }
+      },
+      "redundant_pairs_abs_spearman_ge_0.9": [
+        [
+          "is_observation_missing",
+          "observation_age_intervals",
+          1.0
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_roll_mean_60min",
+          0.994
+        ],
+        [
+          "speed_lag_10min",
+          "speed_roll_mean_15min",
+          0.986
+        ],
+        [
+          "speed_kph",
+          "speed_roll_mean_15min",
+          0.985
+        ],
+        [
+          "speed_lag_5min",
+          "speed_roll_mean_15min",
+          0.985
+        ],
+        [
+          "speed_kph",
+          "speed_hist_same_slot",
+          0.983
+        ],
+        [
+          "speed_lag_5min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_lag_10min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_lag_15min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_kph",
+          "speed_roll_mean_60min",
+          0.98
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_hist_same_slot",
+          0.977
+        ],
+        [
+          "speed_roll_mean_60min",
+          "speed_hist_same_slot",
+          0.977
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_hist_target_slot",
+          0.976
+        ],
+        [
+          "speed_roll_mean_60min",
+          "speed_hist_target_slot",
+          0.976
+        ],
+        [
+          "speed_lag_5min",
+          "speed_hist_target_slot",
+          0.975
+        ],
+        [
+          "speed_hist_same_slot",
+          "speed_hist_target_slot",
+          0.973
+        ],
+        [
+          "speed_lag_15min",
+          "speed_roll_mean_15min",
+          0.97
+        ],
+        [
+          "speed_kph",
+          "speed_lag_15min",
+          0.963
+        ],
+        [
+          "speed_kph",
+          "speed_hist_target_slot",
+          0.961
+        ],
+        [
+          "speed_lag_15min",
+          "speed_hist_same_slot",
+          0.961
+        ],
+        [
+          "speed_lag_5min",
+          "speed_lag_10min",
+          0.959
+        ],
+        [
+          "speed_lag_15min",
+          "speed_hist_target_slot",
+          0.959
+        ],
+        [
+          "speed_kph",
+          "speed_lag_5min",
+          0.958
+        ],
+        [
+          "speed_kph",
+          "speed_lag_10min",
+          0.958
+        ],
+        [
+          "speed_lag_10min",
+          "speed_lag_15min",
+          0.958
+        ],
+        [
+          "speed_lag_5min",
+          "speed_lag_15min",
+          0.957
+        ],
+        [
+          "speed_lag_5min",
+          "speed_hist_same_slot",
+          0.956
+        ],
+        [
+          "speed_lag_10min",
+          "speed_hist_same_slot",
+          0.956
+        ],
+        [
+          "speed_lag_10min",
+          "speed_hist_target_slot",
+          0.955
+        ],
+        [
+          "flow_vph",
+          "flow_lag_5min",
+          0.948
+        ],
+        [
+          "speed_kph",
+          "speed_ratio",
+          0.917
+        ]
+      ]
+    },
+    "30min": {
+      "gain_share": {
+        "speed_roll_mean_15min": 0.6865,
+        "speed_roll_mean_60min": 0.209,
+        "speed_hist_target_slot": 0.0556,
+        "speed_kph": 0.0234,
+        "speed_lag_10min": 0.0108,
+        "speed_lag_15min": 0.0045,
+        "speed_hist_target_minus_current": 0.0041,
+        "speed_hist_same_slot": 0.0016,
+        "length_m": 0.0012,
+        "hour_cos": 0.0008,
+        "speed_ratio": 0.0004,
+        "speed_lag_5min": 0.0003,
+        "rain_intensity": 0.0003,
+        "flow_vph": 0.0002,
+        "flow_lag_5min": 0.0002,
+        "downstream_speed_ratio_mean": 0.0002,
+        "hour_sin": 0.0002,
+        "upstream_speed_ratio_mean": 0.0001,
+        "road_type_code": 0.0001,
+        "free_flow_speed_kph": 0.0001,
+        "capacity_vph": 0.0001,
+        "control_type_code": 0.0001,
+        "incident_active": 0.0,
+        "observation_age_intervals": 0.0,
+        "day_of_week": 0.0,
+        "is_weekend": 0.0,
+        "is_peak_hour": 0.0,
+        "lanes": 0.0
+      },
+      "canonical_val": {
+        "mae_unpermuted": 0.8494,
+        "n": 100000,
+        "permutation_mae_increase": {
+          "speed_roll_mean_15min": 4.7337,
+          "speed_hist_target_slot": 4.351,
+          "speed_kph": 0.4106,
+          "speed_lag_10min": 0.3783,
+          "speed_roll_mean_60min": 0.3599,
+          "speed_hist_same_slot": 0.2593,
+          "length_m": 0.1369,
+          "speed_ratio": 0.0747,
+          "speed_hist_target_minus_current": 0.0739,
+          "speed_lag_15min": 0.0515,
+          "rain_intensity": 0.032,
+          "speed_lag_5min": 0.0285,
+          "hour_cos": 0.027,
+          "capacity_vph": 0.0159,
+          "free_flow_speed_kph": 0.0141,
+          "control_type_code": 0.0134,
+          "hour_sin": 0.0107,
+          "flow_lag_5min": 0.0053,
+          "flow_vph": 0.0051,
+          "downstream_speed_ratio_mean": 0.0036,
+          "road_type_code": 0.0026,
+          "upstream_speed_ratio_mean": 0.0008,
+          "is_peak_hour": 0.0004,
+          "lanes": 0.0002,
+          "incident_active": -0.0,
+          "road_closed": 0.0,
+          "is_observation_missing": 0.0,
+          "observation_age_intervals": -0.0,
+          "day_of_week": 0.0,
+          "is_weekend": -0.0
+        },
+        "group_permutation_mae_increase": {
+          "same_slot_history": 4.2887,
+          "time_of_day_calendar": 0.0407,
+          "road_identity_static": 0.2065,
+          "current_dynamics": 6.4748,
+          "neighbours": 0.0048,
+          "context_quality": 0.0328
+        }
+      },
+      "jitter_val": {
+        "mae_unpermuted": 1.4152,
+        "n": 100000,
+        "permutation_mae_increase": {
+          "speed_roll_mean_15min": 4.545,
+          "speed_hist_target_slot": 3.8228,
+          "speed_kph": 0.3664,
+          "speed_lag_10min": 0.3152,
+          "speed_roll_mean_60min": 0.2481,
+          "speed_hist_same_slot": 0.2013,
+          "length_m": 0.121,
+          "speed_ratio": 0.0789,
+          "speed_lag_15min": 0.0385,
+          "rain_intensity": 0.0268,
+          "capacity_vph": 0.0176,
+          "free_flow_speed_kph": 0.0162,
+          "control_type_code": 0.0085,
+          "hour_sin": 0.0079,
+          "speed_lag_5min": 0.0062,
+          "hour_cos": 0.0053,
+          "road_type_code": 0.005,
+          "speed_hist_target_minus_current": 0.0016,
+          "downstream_speed_ratio_mean": 0.0008,
+          "is_peak_hour": 0.0007,
+          "day_of_week": 0.0003,
+          "is_weekend": 0.0003,
+          "incident_active": 0.0,
+          "road_closed": 0.0,
+          "is_observation_missing": 0.0,
+          "observation_age_intervals": 0.0,
+          "upstream_speed_ratio_mean": -0.0002,
+          "lanes": -0.0002,
+          "flow_vph": -0.0006,
+          "flow_lag_5min": -0.0039
+        },
+        "group_permutation_mae_increase": {
+          "same_slot_history": 3.7172,
+          "time_of_day_calendar": 0.0163,
+          "road_identity_static": 0.1874,
+          "current_dynamics": 6.22,
+          "neighbours": 0.001,
+          "context_quality": 0.0274
+        }
+      },
+      "redundant_pairs_abs_spearman_ge_0.9": [
+        [
+          "is_observation_missing",
+          "observation_age_intervals",
+          1.0
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_roll_mean_60min",
+          0.994
+        ],
+        [
+          "speed_lag_10min",
+          "speed_roll_mean_15min",
+          0.986
+        ],
+        [
+          "speed_kph",
+          "speed_roll_mean_15min",
+          0.985
+        ],
+        [
+          "speed_lag_5min",
+          "speed_roll_mean_15min",
+          0.985
+        ],
+        [
+          "speed_kph",
+          "speed_hist_same_slot",
+          0.983
+        ],
+        [
+          "speed_lag_5min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_lag_10min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_lag_15min",
+          "speed_roll_mean_60min",
+          0.981
+        ],
+        [
+          "speed_kph",
+          "speed_roll_mean_60min",
+          0.98
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_hist_same_slot",
+          0.977
+        ],
+        [
+          "speed_roll_mean_60min",
+          "speed_hist_same_slot",
+          0.977
+        ],
+        [
+          "speed_roll_mean_15min",
+          "speed_hist_target_slot",
+          0.975
+        ],
+        [
+          "speed_roll_mean_60min",
+          "speed_hist_target_slot",
+          0.975
+        ],
+        [
+          "speed_lag_10min",
+          "speed_hist_target_slot",
+          0.974
+        ],
+        [
+          "speed_hist_same_slot",
+          "speed_hist_target_slot",
+          0.972
+        ],
+        [
+          "speed_lag_15min",
+          "speed_roll_mean_15min",
+          0.97
+        ],
+        [
+          "speed_kph",
+          "speed_lag_15min",
+          0.963
+        ],
+        [
+          "speed_lag_15min",
+          "speed_hist_same_slot",
+          0.961
+        ],
+        [
+          "speed_kph",
+          "speed_hist_target_slot",
+          0.96
+        ],
+        [
+          "speed_lag_5min",
+          "speed_lag_10min",
+          0.959
+        ],
+        [
+          "speed_lag_15min",
+          "speed_hist_target_slot",
+          0.959
+        ],
+        [
+          "speed_kph",
+          "speed_lag_5min",
+          0.958
+        ],
+        [
+          "speed_kph",
+          "speed_lag_10min",
+          0.958
+        ],
+        [
+          "speed_lag_10min",
+          "speed_lag_15min",
+          0.958
+        ],
+        [
+          "speed_lag_5min",
+          "speed_lag_15min",
+          0.957
+        ],
+        [
+          "speed_lag_5min",
+          "speed_hist_same_slot",
+          0.956
+        ],
+        [
+          "speed_lag_10min",
+          "speed_hist_same_slot",
+          0.956
+        ],
+        [
+          "speed_lag_5min",
+          "speed_hist_target_slot",
+          0.955
+        ],
+        [
+          "flow_vph",
+          "flow_lag_5min",
+          0.948
+        ],
+        [
+          "speed_kph",
+          "speed_ratio",
+          0.917
+        ]
+      ]
+    }
+  }
+}

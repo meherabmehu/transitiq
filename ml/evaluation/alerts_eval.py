@@ -18,6 +18,8 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
+
+from ml import guard as G  # noqa: E402
 sys.path.insert(0, str(REPO / "backend"))
 
 OUT = REPO / "ml" / "evaluation" / "results" / "alert_results.json"
@@ -110,7 +112,7 @@ def main() -> None:
         res["variants"][name] = score(m["any"][:, roads], state, w15, valid, n_days)
         print(name, json.dumps(res["variants"][name]["interval_level"]), round(time.time() - t0), flush=True)
     res["runtime_s"] = round(time.time() - t0, 1)
-    OUT.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    G.write_text(OUT, json.dumps(res, indent=2))
 
 
 if __name__ == "__main__":

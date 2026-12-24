@@ -30,6 +30,8 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
+
+from ml import guard as G  # noqa: E402
 sys.path.insert(0, str(REPO / "backend"))
 
 from ml.evaluation import metrics as M  # noqa: E402
@@ -179,7 +181,7 @@ def main() -> None:
                           for n, v in r[h].items() if isinstance(v, dict)} for h in r}
     res["mae_ratio_vs_canonical_test"] = summ
     res["runtime_s"] = round(time.time() - t0, 1)
-    OUT.write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
+    G.write_text(OUT, json.dumps(res, indent=2, default=str))
     print(json.dumps({c: {h: {n: v["mae"] for n, v in r[h].items() if isinstance(v, dict)} for h in r}
                       for c, r in res["conditions"].items()}, indent=1))
 

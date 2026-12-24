@@ -25,6 +25,8 @@ import numpy as np  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from ml import guard as G  # noqa: E402
+
 from ml.evaluation import metrics as M  # noqa: E402
 from ml.features import dataset as D  # noqa: E402
 
@@ -169,6 +171,8 @@ def main() -> None:
     ap.add_argument("--skip-upper-bound", action="store_true")
     a = ap.parse_args()
     t_start = time.time()
+    G.check_write_path(RESULTS)
+    G.check_write_path(ARTIFACTS)
     RESULTS.mkdir(parents=True, exist_ok=True)
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
@@ -180,7 +184,7 @@ def main() -> None:
 
     from ml.training import leakage
     audit = leakage.run(ds)
-    (RESULTS / "leakage_audit.json").write_text(json.dumps(audit, indent=2, default=str), encoding="utf-8")
+    G.write_text((RESULTS / "leakage_audit.json"), json.dumps(audit, indent=2, default=str))
     log(f"leakage audit passed={audit['all_passed']}")
     if not audit["all_passed"]:
         raise SystemExit("leakage audit failed - fix features before training")
@@ -284,7 +288,7 @@ def main() -> None:
     results["classification_15min"] = classify(ds, split, preds_store, FEATS, rng, a.subsample)
     results["runtime_s"] = round(time.time() - t_start, 1)
     save_artifacts(ds, served, results, FEATS)
-    (RESULTS / "prediction_results.json").write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
+    G.write_text((RESULTS / "prediction_results.json"), json.dumps(results, indent=2, default=str))
     log(f"done in {results['runtime_s']} s")
 
 
@@ -382,7 +386,7 @@ def save_artifacts(ds, served, results, FEATS) -> None:
             hm["model_type"] = "baseline"
         elif isinstance(m, RidgeModel):
             hm["model_type"], hm["file"] = "ridge_json", f"ridge_{h}min.json"
-            (ARTIFACTS / hm["file"]).write_text(json.dumps(m.to_json()), encoding="utf-8")
+            G.write_text((ARTIFACTS / hm["file"]), json.dumps(m.to_json()))
         elif m.__class__.__name__ == "XGBRegressor":
             hm["model_type"], hm["file"] = "xgboost_ubj", f"xgboost_{h}min.ubj"
             m.get_booster().save_model(str(ARTIFACTS / hm["file"]))
@@ -401,7 +405,7 @@ def save_artifacts(ds, served, results, FEATS) -> None:
     import xgboost
     meta["library_versions"] = {"numpy": np.__version__, "scikit_learn": sklearn.__version__, "xgboost": xgboost.__version__}
     meta["artifact_bytes"] = {p.name: p.stat().st_size for p in ARTIFACTS.iterdir() if p.is_file() and p.name != "metadata.json"}
-    (ARTIFACTS / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    G.write_text((ARTIFACTS / "metadata.json"), json.dumps(meta, indent=2))
 
 
 if __name__ == "__main__":

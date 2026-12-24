@@ -16,6 +16,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from ml import guard as G  # noqa: E402
+
 from ml.evaluation import metrics as M  # noqa: E402
 from ml.features import dataset as D  # noqa: E402
 from ml.training.train import RESULTS, SEED, TRAIN_SUBSAMPLE, baseline_predictions, fit_xgb, train_profiles  # noqa: E402
@@ -58,7 +60,7 @@ def main() -> None:
     can = D.load(D.CANONICAL_DIR, with_derived_targets=False)
     res["canonical_test"] = score(can, models, label)
     res["runtime_s"] = round(time.time() - t0, 1)
-    (RESULTS / "robustness_retrain.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    G.write_text((RESULTS / "robustness_retrain.json"), json.dumps(res, indent=2))
     print(json.dumps({c: {h: {n: m["mae"] for n, m in v.items()} for h, v in res[c].items()}
                       for c in ("jitter_test", "canonical_test")}, indent=1))
 

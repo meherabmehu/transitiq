@@ -22,10 +22,15 @@ import pyarrow.parquet as pq
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
-from ml.data.generate_signal_jitter import DATASET_VERSION, OUT_DIR  # noqa: E402
+from ml import guard as G  # noqa: E402
+
+from ml.data.generate_signal_jitter import DATASET_VERSION as DEFAULT_VERSION, OUT_DIR as DEFAULT_DIR  # noqa: E402
+
+OUT_DIR, DATASET_VERSION = DEFAULT_DIR, DEFAULT_VERSION
 
 CANON = REPO / "datasets" / "synthetic" / "v2_1"
-LOCAL_ONLY = ("historical_traffic.parquet", "traffic_features.parquet", "traffic_targets.parquet", "od_demand.parquet")
+LOCAL_ONLY = ("historical_traffic.parquet", "traffic_features.parquet", "traffic_targets.parquet", "od_demand.parquet",
+              "congestion_event_targets.parquet")
 
 
 def sha256(p: Path) -> str:
@@ -59,6 +64,15 @@ def same_as_canonical() -> dict:
 
 
 def main() -> None:
+    import argparse
+
+    global OUT_DIR, DATASET_VERSION
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--data-dir", type=Path, default=DEFAULT_DIR)
+    a = ap.parse_args()
+    OUT_DIR = G.check_write_path(a.data_dir)
+    if OUT_DIR != DEFAULT_DIR.resolve():
+        DATASET_VERSION = "v2.1-exp-" + OUT_DIR.name.replace("v2_1_exp_", "").replace("_", "-")
     from scripts.common import load_config
     from scripts.validation import validate_v2 as v
 
@@ -66,6 +80,8 @@ def main() -> None:
     # OUT/traffic_validation.json, so OUT must point inside the experimental directory (never datasets/validation/**).
     v.SYN = OUT_DIR
     v.OUT = OUT_DIR / "validator_output"
+    G.check_write_path(OUT_DIR)
+    G.check_write_path(v.OUT)
     v.OUT.mkdir(parents=True, exist_ok=True)
     v.VERSION = DATASET_VERSION
     chk = v.Checks()
@@ -73,7 +89,7 @@ def main() -> None:
     checks = chk.of("traffic")
     val = {"dataset_version": DATASET_VERSION, "checks": checks, "all_passed": all(c["passed"] for c in checks),
            "traffic_summary": summary, "relationship_to_v2_1": same_as_canonical()}
-    (OUT_DIR / "validation.json").write_text(json.dumps(val, indent=2, default=str), encoding="utf-8")
+    G.write_text((OUT_DIR / "validation.json"), json.dumps(val, indent=2, default=str))
     files = {}
     for p in sorted(OUT_DIR.iterdir()):
         if p.is_file() and p.name != "dataset_manifest.json":
@@ -91,9 +107,11 @@ def main() -> None:
            "base_dataset": "v2.1 (datasets/synthetic/v2_1), config config/data_pipeline_v2_1.yaml, seed 42",
            "perturbation": json.loads((OUT_DIR / "generation_metadata.json").read_text(encoding="utf-8"))["signal_jitter"],
            "cycle_factors_by_day": [d["cycle_factor"] for d in jl["days"]],
-           "commands": ["python ml/data/generate_signal_jitter.py",
-                        "python scripts/preprocessing/build_features.py --version v2.1 --data-dir datasets/synthetic/v2_1_exp_signal_jitter",
-                        "python ml/data/finalize_signal_jitter.py"],
+           "commands": [json.loads((OUT_DIR / "generation_metadata.json").read_text(encoding="utf-8"))["command"]
+                        + (f" --output-dir datasets/synthetic/{OUT_DIR.name}" if OUT_DIR != DEFAULT_DIR.resolve() else ""),
+                        f"python scripts/preprocessing/build_features.py --version v2.1 --data-dir datasets/synthetic/{OUT_DIR.name}",
+                        f"python ml/data/build_jitter_event_targets.py --data-dir datasets/synthetic/{OUT_DIR.name}",
+                        f"python ml/data/finalize_signal_jitter.py --data-dir datasets/synthetic/{OUT_DIR.name}"],
            "validation": {"file": "validation.json", "all_passed": val["all_passed"]},
            "limitations": ["synthetic; the perturbation is a modelling assumption, not observed Dhaka signal behaviour",
                            "one network-wide cycle factor per day (all junctions share it); offsets differ per junction",
@@ -101,7 +119,7 @@ def main() -> None:
                            "signal_parameters.parquet holds the LAST day's jittered plans; road_attributes_v2 the base plan",
                            "congestion event targets (datasets/derived) are not rebuilt for this dataset"],
            "files": files}
-    (OUT_DIR / "dataset_manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
+    G.write_text((OUT_DIR / "dataset_manifest.json"), json.dumps(man, indent=2))
     print(json.dumps({"all_passed": val["all_passed"], **val["relationship_to_v2_1"]}, indent=1))
 
 

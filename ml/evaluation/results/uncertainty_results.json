@@ -1,0 +1,1169 @@
+{
+  "synthetic": true,
+  "nominal": 0.9,
+  "model_version": "pred-v2.1-2026.12.24",
+  "ood_rule": "any input outside the 0.1-99.9 % range of the canonical training sample (NaN ignored)",
+  "feature_ranges_training_sample": {
+    "speed_kph": [
+      0.568,
+      42.703
+    ],
+    "speed_ratio": [
+      0.0162,
+      1.0799
+    ],
+    "flow_vph": [
+      0.0,
+      1188.0
+    ],
+    "speed_lag_5min": [
+      0.568,
+      42.7372
+    ],
+    "speed_lag_10min": [
+      0.566,
+      42.7375
+    ],
+    "speed_lag_15min": [
+      0.569,
+      42.7026
+    ],
+    "flow_lag_5min": [
+      0.0,
+      1188.0
+    ],
+    "speed_roll_mean_15min": [
+      0.7127,
+      41.2977
+    ],
+    "speed_roll_mean_60min": [
+      0.7481,
+      40.4606
+    ],
+    "speed_hist_same_slot": [
+      0.6625,
+      41.662
+    ],
+    "upstream_speed_ratio_mean": [
+      0.0471,
+      1.0827
+    ],
+    "downstream_speed_ratio_mean": [
+      0.0205,
+      1.0809
+    ],
+    "incident_active": [
+      0.0,
+      0.0
+    ],
+    "road_closed": [
+      0.0,
+      0.0
+    ],
+    "rain_intensity": [
+      0.0,
+      22.5204
+    ],
+    "is_observation_missing": [
+      0.0,
+      1.0
+    ],
+    "observation_age_intervals": [
+      0.0,
+      1.0
+    ],
+    "hour_sin": [
+      -1.0,
+      1.0
+    ],
+    "hour_cos": [
+      -1.0,
+      1.0
+    ],
+    "day_of_week": [
+      0.0,
+      6.0
+    ],
+    "is_weekend": [
+      0.0,
+      1.0
+    ],
+    "is_peak_hour": [
+      0.0,
+      1.0
+    ],
+    "road_type_code": [
+      0.0,
+      5.0
+    ],
+    "free_flow_speed_kph": [
+      24.0,
+      40.0
+    ],
+    "capacity_vph": [
+      396.6667,
+      9690.0
+    ],
+    "lanes": [
+      1.0,
+      6.0
+    ],
+    "length_m": [
+      25.075,
+      1286.111
+    ],
+    "control_type_code": [
+      1.0,
+      4.0
+    ],
+    "speed_hist_target_slot": [
+      0.6477,
+      41.6108
+    ],
+    "speed_hist_target_minus_current": [
+      -14.8629,
+      13.5694
+    ]
+  },
+  "horizons": {
+    "5min": {
+      "half_widths_m1_ratio_group": [
+        1.9891,
+        1.8529,
+        1.475,
+        0.8681,
+        1.8926
+      ],
+      "conformal_correction_m3": [
+        -0.4283,
+        -0.6265,
+        -0.4717,
+        -0.1902,
+        -0.3581
+      ],
+      "conditions": {
+        "canonical_test": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.9041,
+              "abs_calibration_error": 0.0041,
+              "mean_width_kph": 3.3997,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.8004,
+              "abs_calibration_error": 0.0996,
+              "mean_width_kph": 3.592,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8622,
+              "abs_calibration_error": 0.0378,
+              "mean_width_kph": 3.3179,
+              "n": 7545
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9048,
+              "abs_calibration_error": 0.0048,
+              "mean_width_kph": 3.401,
+              "n": 469698
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9039,
+              "abs_calibration_error": 0.0039,
+              "mean_width_kph": 3.3828,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.7876,
+              "abs_calibration_error": 0.1124,
+              "mean_width_kph": 3.5649,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8738,
+              "abs_calibration_error": 0.0262,
+              "mean_width_kph": 3.458,
+              "n": 7545
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9044,
+              "abs_calibration_error": 0.0044,
+              "mean_width_kph": 3.3816,
+              "n": 469698
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9032,
+              "abs_calibration_error": 0.0032,
+              "mean_width_kph": 4.2181,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.8648,
+              "abs_calibration_error": 0.0352,
+              "mean_width_kph": 4.9488,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8521,
+              "abs_calibration_error": 0.0479,
+              "mean_width_kph": 5.4283,
+              "n": 7545
+            },
+            "in_distribution_rows": {
+              "coverage": 0.904,
+              "abs_calibration_error": 0.004,
+              "mean_width_kph": 4.1986,
+              "n": 469698
+            }
+          },
+          "ood_share": 0.0158,
+          "drift_monitor_flag_rate": 0.0
+        },
+        "jitter_test": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.7459,
+              "abs_calibration_error": 0.1541,
+              "mean_width_kph": 3.3743,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.5644,
+              "abs_calibration_error": 0.3356,
+              "mean_width_kph": 3.4752,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.7773,
+              "abs_calibration_error": 0.1227,
+              "mean_width_kph": 2.7359,
+              "n": 10917
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7452,
+              "abs_calibration_error": 0.1548,
+              "mean_width_kph": 3.3892,
+              "n": 466326
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.7465,
+              "abs_calibration_error": 0.1535,
+              "mean_width_kph": 3.3568,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.5858,
+              "abs_calibration_error": 0.3142,
+              "mean_width_kph": 3.5696,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.789,
+              "abs_calibration_error": 0.111,
+              "mean_width_kph": 2.8053,
+              "n": 10917
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7455,
+              "abs_calibration_error": 0.1545,
+              "mean_width_kph": 3.3697,
+              "n": 466326
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.7635,
+              "abs_calibration_error": 0.1365,
+              "mean_width_kph": 4.4363,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.6674,
+              "abs_calibration_error": 0.2326,
+              "mean_width_kph": 5.3765,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.6952,
+              "abs_calibration_error": 0.2048,
+              "mean_width_kph": 6.2055,
+              "n": 10917
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7651,
+              "abs_calibration_error": 0.1349,
+              "mean_width_kph": 4.3949,
+              "n": 466326
+            }
+          },
+          "ood_share": 0.0229,
+          "drift_monitor_flag_rate": 0.7218
+        },
+        "missing_20pct": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.905,
+              "abs_calibration_error": 0.005,
+              "mean_width_kph": 3.4748,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.794,
+              "abs_calibration_error": 0.106,
+              "mean_width_kph": 3.6248,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8553,
+              "abs_calibration_error": 0.0447,
+              "mean_width_kph": 3.362,
+              "n": 7152
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9058,
+              "abs_calibration_error": 0.0058,
+              "mean_width_kph": 3.4765,
+              "n": 470091
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9045,
+              "abs_calibration_error": 0.0045,
+              "mean_width_kph": 3.4576,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.7833,
+              "abs_calibration_error": 0.1167,
+              "mean_width_kph": 3.583,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8677,
+              "abs_calibration_error": 0.0323,
+              "mean_width_kph": 3.5046,
+              "n": 7152
+            },
+            "in_distribution_rows": {
+              "coverage": 0.905,
+              "abs_calibration_error": 0.005,
+              "mean_width_kph": 3.4568,
+              "n": 470091
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9027,
+              "abs_calibration_error": 0.0027,
+              "mean_width_kph": 4.2744,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.8562,
+              "abs_calibration_error": 0.0438,
+              "mean_width_kph": 5.0267,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8371,
+              "abs_calibration_error": 0.0629,
+              "mean_width_kph": 5.5359,
+              "n": 7152
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9037,
+              "abs_calibration_error": 0.0037,
+              "mean_width_kph": 4.2552,
+              "n": 470091
+            }
+          },
+          "ood_share": 0.015,
+          "drift_monitor_flag_rate": 0.0
+        },
+        "delayed_10min_30pct_roads": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.8944,
+              "abs_calibration_error": 0.0056,
+              "mean_width_kph": 3.3997,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.7747,
+              "abs_calibration_error": 0.1253,
+              "mean_width_kph": 3.5884,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.868,
+              "abs_calibration_error": 0.032,
+              "mean_width_kph": 3.4141,
+              "n": 144442
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9059,
+              "abs_calibration_error": 0.0059,
+              "mean_width_kph": 3.3935,
+              "n": 332801
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.8996,
+              "abs_calibration_error": 0.0004,
+              "mean_width_kph": 3.4393,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.7725,
+              "abs_calibration_error": 0.1275,
+              "mean_width_kph": 3.5649,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8865,
+              "abs_calibration_error": 0.0135,
+              "mean_width_kph": 3.5792,
+              "n": 144442
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9053,
+              "abs_calibration_error": 0.0053,
+              "mean_width_kph": 3.3785,
+              "n": 332801
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9043,
+              "abs_calibration_error": 0.0043,
+              "mean_width_kph": 4.4326,
+              "n": 477243
+            },
+            "incident_rows": {
+              "coverage": 0.8734,
+              "abs_calibration_error": 0.0266,
+              "mean_width_kph": 5.1884,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.9058,
+              "abs_calibration_error": 0.0058,
+              "mean_width_kph": 4.9527,
+              "n": 144442
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9036,
+              "abs_calibration_error": 0.0036,
+              "mean_width_kph": 4.2069,
+              "n": 332801
+            }
+          },
+          "ood_share": 0.3027,
+          "drift_monitor_flag_rate": 0.0
+        }
+      }
+    },
+    "15min": {
+      "half_widths_m1_ratio_group": [
+        2.0314,
+        1.9022,
+        1.4648,
+        0.8728,
+        1.9262
+      ],
+      "conformal_correction_m3": [
+        -0.4369,
+        -0.6192,
+        -0.473,
+        -0.1914,
+        -0.3195
+      ],
+      "conditions": {
+        "canonical_test": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.9043,
+              "abs_calibration_error": 0.0043,
+              "mean_width_kph": 3.4594,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.8112,
+              "abs_calibration_error": 0.0888,
+              "mean_width_kph": 3.6626,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8369,
+              "abs_calibration_error": 0.0631,
+              "mean_width_kph": 3.3573,
+              "n": 7388
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9054,
+              "abs_calibration_error": 0.0054,
+              "mean_width_kph": 3.4611,
+              "n": 469186
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9043,
+              "abs_calibration_error": 0.0043,
+              "mean_width_kph": 3.4448,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.7961,
+              "abs_calibration_error": 0.1039,
+              "mean_width_kph": 3.6326,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8489,
+              "abs_calibration_error": 0.0511,
+              "mean_width_kph": 3.5159,
+              "n": 7388
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9052,
+              "abs_calibration_error": 0.0052,
+              "mean_width_kph": 3.4437,
+              "n": 469186
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9034,
+              "abs_calibration_error": 0.0034,
+              "mean_width_kph": 4.2735,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.882,
+              "abs_calibration_error": 0.018,
+              "mean_width_kph": 4.9548,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.858,
+              "abs_calibration_error": 0.042,
+              "mean_width_kph": 6.0662,
+              "n": 7388
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9041,
+              "abs_calibration_error": 0.0041,
+              "mean_width_kph": 4.2453,
+              "n": 469186
+            }
+          },
+          "ood_share": 0.0155,
+          "drift_monitor_flag_rate": 0.0
+        },
+        "jitter_test": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.7428,
+              "abs_calibration_error": 0.1572,
+              "mean_width_kph": 3.4327,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.6159,
+              "abs_calibration_error": 0.2841,
+              "mean_width_kph": 3.5402,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.7342,
+              "abs_calibration_error": 0.1658,
+              "mean_width_kph": 2.776,
+              "n": 10939
+            },
+            "in_distribution_rows": {
+              "coverage": 0.743,
+              "abs_calibration_error": 0.157,
+              "mean_width_kph": 3.4481,
+              "n": 465635
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.7435,
+              "abs_calibration_error": 0.1565,
+              "mean_width_kph": 3.4172,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.6094,
+              "abs_calibration_error": 0.2906,
+              "mean_width_kph": 3.6378,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.7442,
+              "abs_calibration_error": 0.1558,
+              "mean_width_kph": 2.8555,
+              "n": 10939
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7435,
+              "abs_calibration_error": 0.1565,
+              "mean_width_kph": 3.4304,
+              "n": 465635
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.763,
+              "abs_calibration_error": 0.137,
+              "mean_width_kph": 4.5341,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.6845,
+              "abs_calibration_error": 0.2155,
+              "mean_width_kph": 5.5223,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.6196,
+              "abs_calibration_error": 0.2804,
+              "mean_width_kph": 6.9767,
+              "n": 10939
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7663,
+              "abs_calibration_error": 0.1337,
+              "mean_width_kph": 4.4767,
+              "n": 465635
+            }
+          },
+          "ood_share": 0.023,
+          "drift_monitor_flag_rate": 0.7242
+        },
+        "missing_20pct": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.9044,
+              "abs_calibration_error": 0.0044,
+              "mean_width_kph": 3.538,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.7983,
+              "abs_calibration_error": 0.1017,
+              "mean_width_kph": 3.7034,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.824,
+              "abs_calibration_error": 0.076,
+              "mean_width_kph": 3.4279,
+              "n": 7007
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9056,
+              "abs_calibration_error": 0.0056,
+              "mean_width_kph": 3.5397,
+              "n": 469567
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9043,
+              "abs_calibration_error": 0.0043,
+              "mean_width_kph": 3.5263,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.7961,
+              "abs_calibration_error": 0.1039,
+              "mean_width_kph": 3.6675,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8369,
+              "abs_calibration_error": 0.0631,
+              "mean_width_kph": 3.5888,
+              "n": 7007
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9053,
+              "abs_calibration_error": 0.0053,
+              "mean_width_kph": 3.5254,
+              "n": 469567
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9089,
+              "abs_calibration_error": 0.0089,
+              "mean_width_kph": 4.4181,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.8798,
+              "abs_calibration_error": 0.0202,
+              "mean_width_kph": 5.1171,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8429,
+              "abs_calibration_error": 0.0571,
+              "mean_width_kph": 6.2675,
+              "n": 7007
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9099,
+              "abs_calibration_error": 0.0099,
+              "mean_width_kph": 4.3905,
+              "n": 469567
+            }
+          },
+          "ood_share": 0.0147,
+          "drift_monitor_flag_rate": 0.0
+        },
+        "delayed_10min_30pct_roads": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.8868,
+              "abs_calibration_error": 0.0132,
+              "mean_width_kph": 3.4591,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.7747,
+              "abs_calibration_error": 0.1253,
+              "mean_width_kph": 3.6576,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8423,
+              "abs_calibration_error": 0.0577,
+              "mean_width_kph": 3.4749,
+              "n": 144104
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9061,
+              "abs_calibration_error": 0.0061,
+              "mean_width_kph": 3.4522,
+              "n": 332470
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.8976,
+              "abs_calibration_error": 0.0024,
+              "mean_width_kph": 3.4993,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.7768,
+              "abs_calibration_error": 0.1232,
+              "mean_width_kph": 3.6326,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.8784,
+              "abs_calibration_error": 0.0216,
+              "mean_width_kph": 3.6383,
+              "n": 144104
+            },
+            "in_distribution_rows": {
+              "coverage": 0.906,
+              "abs_calibration_error": 0.006,
+              "mean_width_kph": 3.439,
+              "n": 332470
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9052,
+              "abs_calibration_error": 0.0052,
+              "mean_width_kph": 4.3899,
+              "n": 476574
+            },
+            "incident_rows": {
+              "coverage": 0.882,
+              "abs_calibration_error": 0.018,
+              "mean_width_kph": 5.0894,
+              "n": 466
+            },
+            "ood_rows": {
+              "coverage": 0.9071,
+              "abs_calibration_error": 0.0071,
+              "mean_width_kph": 4.6941,
+              "n": 144104
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9044,
+              "abs_calibration_error": 0.0044,
+              "mean_width_kph": 4.2581,
+              "n": 332470
+            }
+          },
+          "ood_share": 0.3024,
+          "drift_monitor_flag_rate": 0.0
+        }
+      }
+    },
+    "30min": {
+      "half_widths_m1_ratio_group": [
+        2.0827,
+        1.9145,
+        1.4691,
+        0.9157,
+        1.8792
+      ],
+      "conformal_correction_m3": [
+        -0.4132,
+        -0.6397,
+        -0.4906,
+        -0.1947,
+        -0.3292
+      ],
+      "conditions": {
+        "canonical_test": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.9073,
+              "abs_calibration_error": 0.0073,
+              "mean_width_kph": 3.5315,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.7944,
+              "abs_calibration_error": 0.1056,
+              "mean_width_kph": 3.7272,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8389,
+              "abs_calibration_error": 0.0611,
+              "mean_width_kph": 3.4118,
+              "n": 7590
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9084,
+              "abs_calibration_error": 0.0084,
+              "mean_width_kph": 3.5334,
+              "n": 467993
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9073,
+              "abs_calibration_error": 0.0073,
+              "mean_width_kph": 3.5138,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.8009,
+              "abs_calibration_error": 0.0991,
+              "mean_width_kph": 3.701,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.852,
+              "abs_calibration_error": 0.048,
+              "mean_width_kph": 3.5693,
+              "n": 7590
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9082,
+              "abs_calibration_error": 0.0082,
+              "mean_width_kph": 3.5129,
+              "n": 467993
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9052,
+              "abs_calibration_error": 0.0052,
+              "mean_width_kph": 4.3533,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.9015,
+              "abs_calibration_error": 0.0015,
+              "mean_width_kph": 5.1501,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8581,
+              "abs_calibration_error": 0.0419,
+              "mean_width_kph": 6.8626,
+              "n": 7590
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9059,
+              "abs_calibration_error": 0.0059,
+              "mean_width_kph": 4.3126,
+              "n": 467993
+            }
+          },
+          "ood_share": 0.016,
+          "drift_monitor_flag_rate": 0.0
+        },
+        "jitter_test": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.7405,
+              "abs_calibration_error": 0.1595,
+              "mean_width_kph": 3.5052,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.5974,
+              "abs_calibration_error": 0.3026,
+              "mean_width_kph": 3.604,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.7119,
+              "abs_calibration_error": 0.1881,
+              "mean_width_kph": 2.8587,
+              "n": 11043
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7412,
+              "abs_calibration_error": 0.1588,
+              "mean_width_kph": 3.5206,
+              "n": 464540
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.7415,
+              "abs_calibration_error": 0.1585,
+              "mean_width_kph": 3.4869,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.606,
+              "abs_calibration_error": 0.294,
+              "mean_width_kph": 3.71,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.7243,
+              "abs_calibration_error": 0.1757,
+              "mean_width_kph": 2.9434,
+              "n": 11043
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7419,
+              "abs_calibration_error": 0.1581,
+              "mean_width_kph": 3.4998,
+              "n": 464540
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.7535,
+              "abs_calibration_error": 0.1465,
+              "mean_width_kph": 4.6695,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.6981,
+              "abs_calibration_error": 0.2019,
+              "mean_width_kph": 5.7289,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.6164,
+              "abs_calibration_error": 0.2836,
+              "mean_width_kph": 9.7881,
+              "n": 11043
+            },
+            "in_distribution_rows": {
+              "coverage": 0.7567,
+              "abs_calibration_error": 0.1433,
+              "mean_width_kph": 4.5479,
+              "n": 464540
+            }
+          },
+          "ood_share": 0.0232,
+          "drift_monitor_flag_rate": 0.7194
+        },
+        "missing_20pct": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.9063,
+              "abs_calibration_error": 0.0063,
+              "mean_width_kph": 3.5752,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.7987,
+              "abs_calibration_error": 0.1013,
+              "mean_width_kph": 3.7288,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8316,
+              "abs_calibration_error": 0.0684,
+              "mean_width_kph": 3.4395,
+              "n": 7210
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9075,
+              "abs_calibration_error": 0.0075,
+              "mean_width_kph": 3.5773,
+              "n": 468373
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9062,
+              "abs_calibration_error": 0.0062,
+              "mean_width_kph": 3.5588,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.7966,
+              "abs_calibration_error": 0.1034,
+              "mean_width_kph": 3.6913,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8444,
+              "abs_calibration_error": 0.0556,
+              "mean_width_kph": 3.5933,
+              "n": 7210
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9072,
+              "abs_calibration_error": 0.0072,
+              "mean_width_kph": 3.5583,
+              "n": 468373
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9045,
+              "abs_calibration_error": 0.0045,
+              "mean_width_kph": 4.386,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.8994,
+              "abs_calibration_error": 0.0006,
+              "mean_width_kph": 5.1968,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8444,
+              "abs_calibration_error": 0.0556,
+              "mean_width_kph": 6.9407,
+              "n": 7210
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9054,
+              "abs_calibration_error": 0.0054,
+              "mean_width_kph": 4.3466,
+              "n": 468373
+            }
+          },
+          "ood_share": 0.0152,
+          "drift_monitor_flag_rate": 0.0
+        },
+        "delayed_10min_30pct_roads": {
+          "M1_ratio_group_conformal": {
+            "all": {
+              "coverage": 0.9025,
+              "abs_calibration_error": 0.0025,
+              "mean_width_kph": 3.5314,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.7944,
+              "abs_calibration_error": 0.1056,
+              "mean_width_kph": 3.7229,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8873,
+              "abs_calibration_error": 0.0127,
+              "mean_width_kph": 3.5486,
+              "n": 143922
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9092,
+              "abs_calibration_error": 0.0092,
+              "mean_width_kph": 3.5239,
+              "n": 331661
+            }
+          },
+          "M2_ratio_x_roadclass_x_incident_stale_conformal": {
+            "all": {
+              "coverage": 0.9058,
+              "abs_calibration_error": 0.0058,
+              "mean_width_kph": 3.57,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.7987,
+              "abs_calibration_error": 0.1013,
+              "mean_width_kph": 3.701,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.8985,
+              "abs_calibration_error": 0.0015,
+              "mean_width_kph": 3.7134,
+              "n": 143922
+            },
+            "in_distribution_rows": {
+              "coverage": 0.909,
+              "abs_calibration_error": 0.009,
+              "mean_width_kph": 3.5078,
+              "n": 331661
+            }
+          },
+          "M3_cqr_quantile_xgboost": {
+            "all": {
+              "coverage": 0.9089,
+              "abs_calibration_error": 0.0089,
+              "mean_width_kph": 4.4499,
+              "n": 475583
+            },
+            "incident_rows": {
+              "coverage": 0.9036,
+              "abs_calibration_error": 0.0036,
+              "mean_width_kph": 5.252,
+              "n": 467
+            },
+            "ood_rows": {
+              "coverage": 0.9153,
+              "abs_calibration_error": 0.0153,
+              "mean_width_kph": 4.735,
+              "n": 143922
+            },
+            "in_distribution_rows": {
+              "coverage": 0.9062,
+              "abs_calibration_error": 0.0062,
+              "mean_width_kph": 4.3261,
+              "n": 331661
+            }
+          },
+          "ood_share": 0.3026,
+          "drift_monitor_flag_rate": 0.0
+        }
+      }
+    }
+  },
+  "runtime_s": 1070.3
+}

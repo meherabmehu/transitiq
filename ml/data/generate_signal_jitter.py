@@ -36,6 +36,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from ml import guard as G  # noqa: E402
+
 from scripts.common import load_config, write_json  # noqa: E402
 from scripts.generation import generate_traffic as gt  # noqa: E402
 from scripts.generation import queue_model_v2 as qm2  # noqa: E402
@@ -105,7 +107,7 @@ def main() -> None:
             holder["model"] = self
 
     gt.QueueModelV2 = _Capture  # process-local rebinding; generate_traffic.py itself is unchanged
-    out = a.output_dir.resolve()
+    out = G.check_write_path(a.output_dir)
     t0 = time.time()
     summary = gt.run(a.seed, a.days, 5, out, cfg, scenario_id="exp_signal_jitter")
     meta_path = out / "generation_metadata.json"

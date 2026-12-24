@@ -126,8 +126,14 @@ class Dataset:
         return self.cols[name]
 
 
-def load(data_dir: Path = CANONICAL_DIR, extra_features: list[str] | None = None, with_derived_targets: bool = True) -> Dataset:
-    """Read the operational feature columns, speed / congestion targets and evaluation context columns."""
+def load(data_dir: Path = CANONICAL_DIR, extra_features: list[str] | None = None, with_derived_targets: bool = True,
+         days: tuple[int, int] | None = None, event_targets: Path | None = None,
+         extra_target_cols: list[str] | None = None) -> Dataset:
+    """Read the operational feature columns, speed / congestion targets and evaluation context columns.
+
+    ``days`` = (first, last + 1) loads a contiguous range of day row groups only (memory); arrays are preallocated
+    and filled per row group, so peak memory is the final size.
+    """
     data_dir = Path(data_dir)
     fpath, tpath = data_dir / "traffic_features.parquet", data_dir / "traffic_targets.parquet"
     for p in (fpath, tpath):
@@ -136,15 +142,20 @@ def load(data_dir: Path = CANONICAL_DIR, extra_features: list[str] | None = None
                                     f"scripts/preprocessing/build_features.py)")
     feats = operational_features() + list(extra_features or [])
     fcols = ["timestamp", "road_id", *dict.fromkeys(feats + ["is_junction_connector"])]
-    tcols = ["target_speed_5min", "target_speed_15min", "target_speed_30min", "target_congestion_15min"]
+    tcols = ["target_speed_5min", "target_speed_15min", "target_speed_30min", "target_congestion_15min",
+             *(extra_target_cols or [])]
     fpf, tpf = pq.ParquetFile(fpath), pq.ParquetFile(tpath)
     first = fpf.read_row_group(0, columns=["timestamp", "road_id"]).to_pandas()
     ts0 = first["timestamp"]
     n_edges = int((ts0 == ts0.iloc[0]).sum())
     road_ids = first["road_id"].to_numpy()[:n_edges]
-    parts: dict[str, list[np.ndarray]] = {c: [] for c in fcols[2:] + tcols}
+    d0, d1 = days or (0, fpf.num_row_groups)
+    per = fpf.metadata.row_group(d0).num_rows
+    n_rows = sum(fpf.metadata.row_group(rg).num_rows for rg in range(d0, d1))
+    cols = {c: np.empty(n_rows, dtype=np.float32) for c in fcols[2:] + tcols}
     stamps = []
-    for rg in range(fpf.num_row_groups):
+    pos = 0
+    for rg in range(d0, d1):
         ft = fpf.read_row_group(rg, columns=fcols)
         tt = tpf.read_row_group(rg, columns=["timestamp", "road_id", *tcols])
         rid = ft.column("road_id").to_numpy()
@@ -153,29 +164,34 @@ def load(data_dir: Path = CANONICAL_DIR, extra_features: list[str] | None = None
         if not (tt.column("road_id").to_numpy() == rid).all():
             raise ValueError(f"row group {rg}: targets not aligned with features")
         stamps.append(ft.column("timestamp").to_pandas().to_numpy()[::n_edges])
+        n = len(rid)
         for c in fcols[2:]:
-            parts[c].append(ft.column(c).to_numpy(zero_copy_only=False).astype(np.float32))
+            cols[c][pos:pos + n] = ft.column(c).to_numpy(zero_copy_only=False).astype(np.float32)
         for c in tcols:
-            parts[c].append(tt.column(c).to_pandas().astype("float32").to_numpy(na_value=np.nan))
-    cols = {c: np.concatenate(v) for c, v in parts.items()}
-    timestamps = pd.DatetimeIndex(np.concatenate(stamps)).tz_localize("UTC").tz_convert("Asia/Dhaka") \
-        if pd.DatetimeIndex(np.concatenate(stamps)).tz is None else pd.DatetimeIndex(np.concatenate(stamps))
+            cols[c][pos:pos + n] = tt.column(c).to_pandas().astype("float32").to_numpy(na_value=np.nan)
+        pos += n
+        del ft, tt
+    st = pd.DatetimeIndex(np.concatenate(stamps))
+    timestamps = st.tz_localize("UTC").tz_convert("Asia/Dhaka") if st.tz is None else st
     ds = Dataset(data_dir, n_edges, len(timestamps), road_ids, timestamps, cols,
                  json.loads((data_dir / "split_manifest.json").read_text(encoding="utf-8")))
+    ds.first_day = d0
     if with_derived_targets:
-        attach_event_targets(ds)
+        attach_event_targets(ds, event_targets or DERIVED_TARGETS, force=event_targets is not None)
     return ds
 
 
-def attach_event_targets(ds: Dataset, path: Path = DERIVED_TARGETS) -> None:
-    """Scatter datasets/derived/congestion_event_targets.parquet (canonical V2.1 only) into the row layout."""
-    if not path.is_file() or ds.data_dir.resolve() != CANONICAL_DIR.resolve():
+def attach_event_targets(ds: Dataset, path: Path = DERIVED_TARGETS, force: bool = False) -> None:
+    """Scatter event targets (canonical: datasets/derived/congestion_event_targets.parquet) into the row layout."""
+    if not path.is_file() or (not force and ds.data_dir.resolve() != CANONICAL_DIR.resolve()):
         return
     t = pd.read_parquet(path, columns=["timestamp", "road_id", "congestion_within_5min", "congestion_within_15min",
                                        "congestion_within_30min", "level_now_true"])
     e_of = {r: i for i, r in enumerate(ds.road_ids)}
     t0 = ds.timestamps[0]
     iv = ((t["timestamp"] - t0) // pd.Timedelta(minutes=5)).to_numpy().astype(np.int64)
+    keep = (iv >= 0) & (iv < ds.n_intervals)
+    t, iv = t[keep], iv[keep]
     idx = iv * ds.n_edges + t["road_id"].map(e_of).to_numpy().astype(np.int64)
     for c in ("congestion_within_5min", "congestion_within_15min", "congestion_within_30min"):
         arr = np.full(ds.n_rows, np.nan, dtype=np.float32)

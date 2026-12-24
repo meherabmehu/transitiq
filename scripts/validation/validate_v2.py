@@ -25,7 +25,8 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.common import PROCESSED, dataset_dirs, get_logger, load_config, read_json, write_json  # noqa: E402
+from scripts.common import PROCESSED, assert_canonical_pairing, dataset_dirs, get_logger, load_config, read_json  # noqa: E402
+from scripts.common import write_json as _write_json  # noqa: E402
 
 LOG = get_logger("validate_v2")
 VERSION = "v2"  # set by --version (v2 | v2.1)
@@ -38,6 +39,12 @@ CLASSES = {"free", "light", "moderate", "heavy", "severe", "closed", "unknown"}
 ROUND_HALF = 5e-4
 TOL_CONS = 5 * ROUND_HALF + 1e-4  # + float32 storage slack
 TOL_CARRY = 3 * ROUND_HALF + 1e-4
+
+
+def write_json(path: Path, payload: object) -> None:
+    """Guarded write: the output must belong to the dataset being validated (module SYN)."""
+    assert_canonical_pairing(SYN, path)
+    _write_json(path, payload)
 
 
 class Checks:
@@ -335,6 +342,7 @@ def write_report(chk: Checks, traffic: dict) -> None:
         d = str(i["detail"]) if i["detail"] is not None else ""
         lines.append(f"| {i['group']} | {i['check']} | {'PASS' if i['passed'] else 'FAIL'} | {d[:120].replace('|', '/')} |")
     lines += ["", f"Observed vs true congestion-class agreement: {traffic['observed_vs_true_class_agreement']:.3f}"]
+    assert_canonical_pairing(SYN, OUT / "quality_report.md")
     (OUT / "quality_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 

@@ -16,6 +16,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
+
+from ml import guard as G  # noqa: E402
 sys.path.insert(0, str(REPO / "backend"))
 
 from ml.evaluation import metrics as M  # noqa: E402
@@ -49,7 +51,7 @@ def main() -> None:
            "thresholds": "validation-F1 thresholds from prediction_results.json (unchanged)", "scores": {}}
     for n, s in scores.items():
         out["scores"][n] = M.classification(s.astype(np.float32), lab[rows], res[n]["threshold"])
-    (RESULTS / "classification_onset.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    G.write_text((RESULTS / "classification_onset.json"), json.dumps(out, indent=2))
     print(json.dumps({n: {k: v[k] for k in ("precision", "recall", "f1", "pr_auc_average_precision")} for n, v in out["scores"].items()}))
 
 

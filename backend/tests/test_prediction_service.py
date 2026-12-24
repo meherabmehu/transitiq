@@ -294,3 +294,47 @@ def test_predict_arrays_interface(ctx, artifact, tmp_path):
     assert (_time.perf_counter() - t0) / 100 < 0.005           # warm calls served from the cache
     empty = build_prediction_service(FakeContext(tmp_path, speed_fn=lambda t, e: np.nan), tmp_path / "none")
     assert empty.predict_arrays(10, 5) is None                 # nothing available -> None, never invented values
+
+
+def _patch_meta(art: Path, **extra) -> Path:
+    meta = json.loads((art / "metadata.json").read_text(encoding="utf-8"))
+    for k, v in extra.items():
+        if k == "val_mae":
+            meta["horizons"]["15"]["validation_mae_common_rows"] = v
+        else:
+            meta[k] = v
+    (art / "metadata.json").write_text(json.dumps(meta), encoding="utf-8")
+    return art
+
+
+def test_degraded_and_uncertainty_flags(tmp_path):
+    ctx = FakeContext(tmp_path, speed_fn=lambda t, e: np.nan if (e == 1 and t == IPD + 30) else 25.0)
+    svc = build_prediction_service(ctx, _patch_meta(write_ridge_artifact(tmp_path / "a"), val_mae=100.0))
+    svc.drift_min_errors = 10
+    ps = {p.road_id: p for p in svc.predict_at(IPD + 30, 15, None).predictions}
+    ok, stale, conn = ps["1_2_0"], ps["2_3_0"], ps["4_5_0"]
+    assert ok.degraded is False and ok.uncertainty_reliable is True and ok.ood is False
+    assert stale.degraded is True                               # observation missing at t (age > 0)
+    assert conn.degraded is True and conn.uncertainty_reliable is False
+    drift = svc.predict_interval(IPD + 30, 15)["drift"]
+    assert drift["drift_detected"] is False and drift["recent_mae_kph"] == pytest.approx(0.0)
+
+
+def test_drift_monitor_marks_uncertainty_unreliable(tmp_path):
+    # ridge predicts 25 km/h everywhere; observed speeds oscillate -> recent MAE far above a 0.1 km/h reference
+    svc = build_prediction_service(FakeContext(tmp_path), _patch_meta(write_ridge_artifact(tmp_path / "a"), val_mae=0.1))
+    svc.drift_min_errors = 10
+    arr = svc.predict_interval(IPD + 40, 15)
+    assert arr["drift"]["drift_detected"] is True
+    assert not arr["uncertainty_reliable"].any()
+    assert all(p.uncertainty_reliable is False for p in svc.predict_at(IPD + 40, 15, None).predictions)
+    early = svc.predict_interval(2, 15)["drift"]               # not enough history -> unknown, not invented
+    assert early["drift_detected"] is None
+
+
+def test_ood_flag_from_training_ranges(tmp_path):
+    ranges = {f: [-1e9, 1e9] for f in FEATURES}
+    ranges["speed_kph"] = [0.0, 10.0]                          # observed ~20-26 km/h is outside
+    svc = build_prediction_service(FakeContext(tmp_path), _patch_meta(write_ridge_artifact(tmp_path / "a"), feature_ranges=ranges))
+    p = svc.predict_at(IPD + 10, 15, ["1_2_0"]).predictions[0]
+    assert p.ood is True and p.uncertainty_reliable is False and p.predicted_speed_kph is not None

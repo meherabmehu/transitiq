@@ -69,6 +69,44 @@ def dataset_dirs(version: str = "v1") -> dict[str, Path]:
     return {"synthetic": SYNTHETIC / sub, "validation": VALIDATION / sub, "samples": SAMPLES / sub}
 
 
+class CanonicalWriteError(RuntimeError):
+    """Raised when a write would land in a canonical dataset directory it does not belong to."""
+
+
+def canonical_roots() -> list[Path]:
+    """Directories whose contents belong to the canonical datasets (V1, V2, V2.1 and shared inputs)."""
+    data = SYNTHETIC.parent
+    return [VALIDATION, SYNTHETIC / "v2", SYNTHETIC / "v2_1", data / "derived", data / "scenarios",
+            data / "processed", data / "supplementary", data / "manifests", data / "calibration"]
+
+
+def is_canonical_path(path: Path) -> bool:
+    """True if ``path`` is inside a canonical dataset directory (V1 files sit directly in
+    datasets/synthetic/, experimental namespaces such as datasets/synthetic/v2_1_exp_* do not)."""
+    p = Path(path).resolve()
+    if p.parent == SYNTHETIC.resolve() and p.suffix:  # a V1 file (sibling folders are other namespaces)
+        return True
+    return any(p == r.resolve() or r.resolve() in p.parents for r in canonical_roots())
+
+
+def assert_canonical_pairing(synthetic_dir: Path, output_path: Path) -> None:
+    """Refuse to write a validation artifact of one dataset into another dataset's canonical
+    validation directory (for example an experimental dataset validated with the default output)."""
+    out = Path(output_path).resolve()
+    syn = Path(synthetic_dir).resolve()
+    for version in DATASET_VERSIONS:
+        d = dataset_dirs(version)
+        vdir = d["validation"].resolve()
+        if out == vdir or out.parent == vdir:
+            if syn != d["synthetic"].resolve():
+                raise CanonicalWriteError(
+                    f"refusing to write {out} (canonical {version} validation) for dataset {syn}; "
+                    "write experimental validation output inside the experimental dataset directory")
+            return
+    if is_canonical_path(out) and not is_canonical_path(syn):
+        raise CanonicalWriteError(f"refusing to write {out}: canonical directory, experimental dataset {syn}")
+
+
 def get_logger(name: str) -> logging.Logger:
     """Return a consistently formatted logger."""
     logger = logging.getLogger(name)

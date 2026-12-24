@@ -49,6 +49,8 @@ SIMULATOR_ONLY = frozenset({
     "running_vehicles", "inflow_5min", "outflow_5min", "target_true_speed_15min",
 })
 RATIO_BANDS = ((0.75, 9.0), (0.5, 0.75), (0.3, 0.5), (-1.0, 0.3))   # interval groups 0-3, 4 = speed missing at t
+DRIFT_WINDOW = 6       # intervals of recent forecasts checked by the drift monitor
+DRIFT_FACTOR = 1.5     # recent MAE above 1.5 x validation MAE => measured coverage no longer applies
 PERSISTENCE_COLS = ("speed_kph", "speed_lag_5min", "speed_lag_10min", "speed_lag_15min")
 
 
@@ -100,6 +102,7 @@ class CongestionPredictionModelService:
     """Model-backed implementation of ``CongestionPredictionService``."""
 
     info = PREDICTION_INFO
+    drift_min_errors = 100   # minimum recent model errors before the drift monitor decides
 
     def __init__(self, ctx: Any, artifact_dir: Path | None = None, cache_size: int = 64) -> None:
         self.ctx = ctx
@@ -231,7 +234,51 @@ class CongestionPredictionModelService:
 
     # ---- inference ---------------------------------------------------------------------------------------------
     def predict_interval(self, interval: int, horizon: int) -> dict[str, np.ndarray]:
-        """Arrays (length n_edges, sim order): speed, lower, upper, source code, reliability code."""
+        """Arrays (length n_edges, sim order): speed, lower, upper, source, reliability, degraded, ood,
+        uncertainty_reliable (row flags combined with the drift monitor), plus ``label`` and ``drift``."""
+        base = self._base(interval, horizon)
+        drift = self.drift_status(int(interval), int(horizon))
+        out = dict(base)
+        ur = base["uncertainty_reliable_row"] & (drift["drift_detected"] is not True)
+        ur.setflags(write=False)
+        out["uncertainty_reliable"] = ur
+        out["drift"] = drift
+        return out
+
+    def drift_status(self, interval: int, horizon: int, window: int = DRIFT_WINDOW) -> dict[str, Any]:
+        """Online check of recent skill: MAE of the forecasts issued ``horizon`` minutes before each of the last
+        ``window`` intervals (model rows only) against the observed speed, versus ``DRIFT_FACTOR`` x the validation MAE
+        of the artifact. Detects conditions where the measured coverage does not apply (e.g. jitter-like signal
+        timing, Issue 13). ``drift_detected`` is None when there is not enough history or no model."""
+        k = HORIZON_INTERVALS[int(horizon)]
+        key = ("drift", self.ctx.version, self.model_version, int(interval), int(horizon))
+        with self._lock:
+            hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        ref = None
+        if self.metadata and int(horizon) in self.models:
+            ref = self.metadata["horizons"][str(horizon)].get("validation_mae_common_rows")
+        res: dict[str, Any] = {"drift_detected": None, "recent_mae_kph": None, "reference_mae_kph": ref,
+                               "factor": DRIFT_FACTOR, "window_intervals": window}
+        if ref and interval - k - window + 1 >= 0:
+            errs = []
+            for j in range(window):
+                t = interval - j
+                b = self._base(t - k, horizon)
+                obs = self.ctx.read_interval("traffic_features", t, ["speed_kph"])["speed_kph"].to_numpy(np.float64)
+                m = b["is_model"] & np.isfinite(obs) & np.isfinite(b["speed"])
+                errs.append(np.abs(b["speed"][m] - obs[m]))
+            e = np.concatenate(errs) if errs else np.array([])
+            if len(e) >= self.drift_min_errors:
+                res["recent_mae_kph"] = round(float(e.mean()), 4)
+                res["drift_detected"] = bool(e.mean() > DRIFT_FACTOR * float(ref))
+        with self._lock:
+            self._cache[key] = res
+        return res
+
+    def _base(self, interval: int, horizon: int) -> dict[str, np.ndarray]:
+        """Cached per-row predictions and flags that do not depend on the drift monitor."""
         if horizon not in HORIZON_INTERVALS:
             raise AppError(422, "VALIDATION_ERROR", "horizon must be 5, 15 or 30 minutes", {"horizon": horizon})
         if not 0 <= int(interval) < self.ctx.n_intervals:
@@ -282,11 +329,24 @@ class CongestionPredictionModelService:
         rel = np.where(is_model & (age > 2), "low", rel)
         rel = np.where(source == "fallback:persistence", "low", rel)
         rel = np.where(aux["is_junction_connector"] | closed, "low", rel)
+        ood = np.zeros(n, bool)
+        rng_ = (self.metadata or {}).get("feature_ranges")
+        if rng_:
+            lo_r = np.array([rng_.get(f, [-np.inf, np.inf])[0] for f in self.features], dtype=np.float32)
+            hi_r = np.array([rng_.get(f, [-np.inf, np.inf])[1] for f in self.features], dtype=np.float32)
+            with np.errstate(invalid="ignore"):
+                ood = ((X < lo_r) | (X > hi_r)).any(axis=1)
+        incident = aux["incident_active"] > 0
+        degraded = ~is_model | (age > 0) | incident | closed | aux["is_junction_connector"]
+        # bounds are supported by measured coverage only for model rows without incident, closure, OOD input or an
+        # observation older than 10 min (missing / delayed sensors up to 10 min kept ~0.89-0.90 coverage)
+        ur_row = is_model & ~np.isnan(lower) & ~incident & ~closed & ~ood & (age <= 2) & ~aux["is_junction_connector"]
         n_fb = int(sum(str(s).startswith("fallback") for s in source))
         label = f"{self.selected(horizon)}@{self.model_version}" + (f"+fallback({n_fb} roads)" if n_fb else "")
         out = {"speed": speed, "lower": lower, "upper": upper, "source": source, "reliability": rel,
-               "level": congestion_level(speed, ffs), "label": label}
-        for k in ("speed", "lower", "upper"):
+               "level": congestion_level(speed, ffs), "label": label, "is_model": is_model, "degraded": degraded,
+               "ood": ood, "uncertainty_reliable_row": ur_row}
+        for k in ("speed", "lower", "upper", "is_model", "degraded", "ood", "uncertainty_reliable_row"):
             out[k].setflags(write=False)   # cached arrays are shared with callers
         with self._lock:
             self._cache[key] = out
@@ -324,7 +384,8 @@ class CongestionPredictionModelService:
                 upper_kph=None if np.isnan(arr["upper"][i]) else round(float(arr["upper"][i]), 3),
                 predicted_congestion_level=None if lvl < 0 else lvl,
                 model=f"{arr['source'][i]}@{self.model_version}" if not str(arr["source"][i]).startswith("none") else "unavailable",
-                reliability=str(arr["reliability"][i])))
+                reliability=str(arr["reliability"][i]), degraded=bool(arr["degraded"][i]),
+                uncertainty_reliable=bool(arr["uncertainty_reliable"][i]), ood=bool(arr["ood"][i])))
         as_of = self.ctx.timestamp_of(interval).to_pydatetime()
         return PredictionSet(**compute_freshness(as_of, now=as_of), horizon_min=PredictionHorizon(h), predictions=preds)
 
