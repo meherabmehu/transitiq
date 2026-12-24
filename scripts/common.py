@@ -1,0 +1,108 @@
+"""Shared helpers for the TransitIQ Phase 1 data pipeline.
+
+All paths are resolved relative to the repository root so that every script
+can be executed from the root directory on any platform.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import math
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+REPO_ROOT: Path = Path(__file__).resolve().parents[1]
+CONFIG_PATH: Path = REPO_ROOT / "config" / "data_pipeline.yaml"
+
+DATASETS = REPO_ROOT / "datasets"
+RAW_OSM = DATASETS / "raw" / "osm"
+RAW_EXTERNAL = DATASETS / "raw" / "external"
+PROCESSED = DATASETS / "processed"
+SYNTHETIC = DATASETS / "synthetic"
+SAMPLES = DATASETS / "samples"
+VALIDATION = DATASETS / "validation"
+SCENARIO_DIR = REPO_ROOT / "simulation" / "scenarios"
+
+
+def load_config(path: Path | None = None) -> dict[str, Any]:
+    """Load the YAML pipeline configuration."""
+    cfg_path = path or CONFIG_PATH
+    if not cfg_path.exists():
+        raise FileNotFoundError(f"Configuration file not found: {cfg_path}")
+    with cfg_path.open("r", encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+def get_logger(name: str) -> logging.Logger:
+    """Return a consistently formatted logger."""
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s", "%H:%M:%S"))
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+    return logger
+
+
+def ensure_dirs(*dirs: Path) -> None:
+    """Create directories if they do not exist."""
+    for d in dirs:
+        d.mkdir(parents=True, exist_ok=True)
+
+
+def sha256_file(path: Path, chunk_size: int = 1 << 20) -> str:
+    """Compute the SHA-256 checksum of a file."""
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(chunk_size), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _json_safe(value: Any) -> Any:
+    """Convert values that JSON cannot represent (NaN, inf, numpy types)."""
+    try:
+        import numpy as np  # local import keeps this module light
+    except ImportError:  # pragma: no cover
+        np = None  # type: ignore[assignment]
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v) for v in value]
+    if np is not None:
+        if isinstance(value, np.generic):
+            value = value.item()
+        elif isinstance(value, np.ndarray):
+            return [_json_safe(v) for v in value.tolist()]
+    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
+        return None
+    if hasattr(value, "isoformat") and not isinstance(value, (str, int, float, bool)):
+        return value.isoformat()
+    if isinstance(value, Path):
+        return value.as_posix()
+    return value
+
+
+def write_json(path: Path, payload: Any) -> None:
+    """Write JSON with NaN/inf converted to null (never stores infinity)."""
+    ensure_dirs(path.parent)
+    with path.open("w", encoding="utf-8") as fh:
+        json.dump(_json_safe(payload), fh, indent=2, ensure_ascii=False, allow_nan=False)
+        fh.write("\n")
+
+
+def read_json(path: Path) -> Any:
+    with path.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def rel(path: Path) -> str:
+    """Repository-relative POSIX path for documentation and manifests."""
+    try:
+        return path.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()

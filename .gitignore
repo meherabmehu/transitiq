@@ -1,0 +1,44 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Node / frontend (later phases)
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Datasets: large or reproducible files stay local (see datasets/validation/dataset_manifest.json)
+datasets/raw/osm/cache/
+datasets/raw/external/dhatrax/Traffic_Analysis/
+datasets/synthetic/historical_traffic.parquet
+datasets/synthetic/traffic_features.parquet
+datasets/synthetic/traffic_targets.parquet
+datasets/synthetic_*/
+experiments/results/*
+!experiments/results/README.md
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/

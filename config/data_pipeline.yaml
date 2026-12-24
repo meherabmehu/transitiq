@@ -1,0 +1,180 @@
+# TransitIQ Phase 1 data pipeline configuration.
+# Every numeric value below that is NOT marked "measured" is an engineering
+# assumption documented in docs/assumptions.md. None of them are calibrated
+# Dhaka parameters unless explicitly stated.
+
+project:
+  name: TransitIQ
+  timezone: Asia/Dhaka
+  default_seed: 42
+
+network:
+  # Study-area centre (approx. Agargaon / Sher-e-Bangla Nagar), WGS84.
+  center_lat: 23.7772
+  center_lon: 90.3800
+  # Half-width of the square bounding box passed to OSMnx graph_from_point (m).
+  dist_m: 3000
+  network_type: drive
+  simplify: true
+  retain_all: false          # keep only the largest weakly connected component
+  projected_crs: EPSG:32646  # WGS 84 / UTM zone 46N (metric calculations)
+  web_crs: EPSG:4326
+  overpass_max_retries: 4
+  overpass_backoff_s: 20
+  landmarks:                 # Approximate coordinates used only for coverage checks.
+    Agargaon: [23.7781, 90.3796]
+    Farmgate: [23.7577, 90.3897]
+    Bijoy Sarani: [23.7645, 90.3889]
+    Shyamoli: [23.7745, 90.3655]
+    Mohakhali: [23.7792, 90.4005]   # centre of OSM features "Mohakhali Flyover", "Mohakhali Kacha Bazar", DGHS
+  landmark_max_snap_m: 400
+
+road_attributes:
+  # Free-flow speed by OSM highway class (km/h). Assumption, informed by the
+  # 85th-percentile low-flow speeds observed in DhaTraX (see docs/assumptions.md).
+  free_flow_speed_kph:
+    motorway: 60
+    trunk: 40
+    primary: 35
+    secondary: 30
+    tertiary: 25
+    unclassified: 20
+    residential: 18
+    living_street: 10
+    default: 20
+  link_speed_factor: 0.8      # *_link roads use 80 % of the parent class speed
+  maxspeed_cap_factor: 1.0    # never exceed the posted OSM maxspeed when present
+  # Directional lanes when OSM `lanes` is missing.
+  default_lanes_per_direction:
+    motorway: 3
+    trunk: 3
+    primary: 3
+    secondary: 2
+    tertiary: 1
+    unclassified: 1
+    residential: 1
+    living_street: 1
+    default: 1
+  max_lanes_per_direction: 6
+  # Effective mixed-traffic discharge capacity per lane (veh/h/lane), including
+  # intersection and side friction. Assumption; sensitivity range +/- 25 %.
+  capacity_per_lane_vph:
+    motorway: 1600
+    trunk: 900
+    primary: 800
+    secondary: 700
+    tertiary: 600
+    unclassified: 500
+    residential: 450
+    living_street: 300
+    default: 450
+  link_capacity_factor: 0.8
+  jam_spacing_m: 7.0          # average effective jam spacing per vehicle (mixed traffic)
+  min_storage_vehicles: 3
+  bpr_alpha: 0.15             # provisional, uncalibrated (BPR 1964)
+  bpr_beta: 4.0
+
+subnetwork:
+  # Representative simulation subnetwork for synthetic traffic generation.
+  highway_classes: [trunk, trunk_link, primary, primary_link, secondary, secondary_link]
+  # Core bounding box covering Agargaon, Farmgate, Bijoy Sarani, Shyamoli and
+  # Mohakhali: [south, north, west, east] in WGS84 degrees.
+  bbox: [23.752, 23.786, 90.360, 90.410]
+  min_edges: 200
+  max_edges: 900
+  connectivity: strong        # keep the largest strongly connected component
+
+demand:
+  n_internal_zones: 18
+  n_gateway_zones: 8          # boundary zones that represent through/external traffic
+  loading_nodes_per_zone: 3   # trips of a zone enter/leave through up to 3 nodes
+  loading_node_separation_m: 150
+  base_daily_trips: 130000   # selected by scripts/generation/calibrate_demand.py (see datasets/validation/demand_calibration.json)
+  gateway_share: 0.35         # share of trips with at least one external (gateway) end
+  background_share: 0.15      # share of trips with no directional commuting bias
+  # Hour-of-day demand weights (00..23). Assumed shape, not observed Dhaka data.
+  weekday_hourly_profile: [0.15, 0.10, 0.08, 0.08, 0.12, 0.25, 0.55, 0.90, 1.00, 1.00, 0.95, 0.80,
+                           0.75, 0.75, 0.75, 0.80, 0.90, 1.00, 1.00, 0.95, 0.75, 0.55, 0.35, 0.22]
+  weekend_hourly_profile: [0.15, 0.10, 0.08, 0.08, 0.10, 0.15, 0.25, 0.40, 0.55, 0.65, 0.70, 0.72,
+                           0.72, 0.70, 0.70, 0.72, 0.75, 0.78, 0.78, 0.72, 0.60, 0.45, 0.30, 0.20]
+  weekend_days: [Friday, Saturday]   # Bangladesh official weekend (configurable)
+  weekend_volume_factor: 0.75
+  morning_peak_hours: [8, 11]        # [start, end) local time
+  evening_peak_hours: [16, 20]
+  directional_peak_bias: 0.65        # share of peak commuting trips following the residential->commercial direction
+  day_to_day_sigma: 0.06             # lognormal sigma of daily demand multiplier
+  day_to_day_ar1: 0.5                # autocorrelation of daily multiplier
+  special_event_prob_per_day: 0.10
+  special_event_multiplier: 2.5      # trips attracted to one zone during the event window
+  special_event_duration_h: [2, 4]
+  surge_prob_per_day: 0.10
+  surge_multiplier: 2.0
+  surge_duration_h: [1, 2]
+
+routing:
+  k_paths: 4
+  max_candidates: 15          # Yen candidates scanned per OD pair
+  max_overlap: 0.8            # reject candidates sharing > 80 % of length with an accepted path
+  max_detour_ratio: 1.6       # discard candidate paths > 1.6 x the free-flow shortest time
+  theta_per_min: 0.8          # logit sensitivity to travel-time difference (1/min)
+  habitual_share: 0.2         # share of drivers who always use the free-flow shortest path
+  information_lag_intervals: 1
+
+simulation:
+  start_date: "2026-09-01"    # synthetic calendar (not real observations)
+  days: 30
+  interval_minutes: 5
+  substep_seconds: 30
+  max_edge_travel_time_s: 3600
+  # Numerical floor: every edge can store at least this many seconds of its
+  # discharge capacity (prevents very short OSM edges from acting as
+  # artificial bottlenecks when substep > edge free-flow time).
+  storage_floor_seconds_of_capacity: 60
+  min_outflow_rate_for_delay_vps: 0.02
+  gridlock_release_minutes: 10   # queues on full, starved edges longer than this divert off-network
+  gridlock_outflow_ratio: 0.1    # "starved" = outflow below 10 % of discharge capacity
+  multilane_relaxation: 1.0      # share of unused discharge re-offered to unblocked vehicles (0 = strict FIFO)
+  storage_multiplier: 2.0        # physical storage x multiplier: queue space on side streets / junction
+                                 # areas (partial spillback; sensitivity parameter, see docs/assumptions.md)
+  min_running_speed_ratio: 0.5   # running speed at jam density, as a share of free-flow speed
+  density_speed_exponent: 2.0    # convex speed-density relation (mild at low density)
+
+incidents:
+  rate_per_day: 3.0
+  types:
+    minor_accident: {prob: 0.45, capacity_multiplier: 0.6, median_duration_min: 25}
+    major_accident: {prob: 0.15, capacity_multiplier: 0.3, median_duration_min: 50}
+    vehicle_breakdown: {prob: 0.25, capacity_multiplier: 0.7, median_duration_min: 20}
+    road_works: {prob: 0.10, capacity_multiplier: 0.5, median_duration_min: 180}
+    road_closure: {prob: 0.05, capacity_multiplier: 0.0, median_duration_min: 60}
+  duration_sigma: 0.5
+
+weather:
+  rain_day_prob: 0.30
+  rain_episode_duration_h: [1, 4]
+  # Capacity and free-flow speed multipliers under rain. Heavy-rain values
+  # follow the HCM-reported ~14 % capacity reduction; Dhaka waterlogging is
+  # not modelled explicitly. Assumption.
+  light_rain: {intensity_mm_h: [0.5, 4.0], capacity_multiplier: 0.95, speed_multiplier: 0.95}
+  heavy_rain: {intensity_mm_h: [4.0, 30.0], capacity_multiplier: 0.86, speed_multiplier: 0.90}
+  heavy_share: 0.35
+
+observation:
+  random_missing_rate: 0.015
+  outage_prob_per_road_day: 0.01
+  outage_duration_intervals: [6, 24]
+  speed_noise_cv: 0.03
+  flow_noise_cv: 0.05
+
+congestion_levels:            # ratio of observed speed to free-flow speed
+  free: 0.75                  # >= 0.75 -> 0
+  light: 0.50                 # [0.50, 0.75) -> 1
+  moderate: 0.30              # [0.30, 0.50) -> 2
+                              # < 0.30 -> 3 (severe)
+
+ml:
+  horizons_intervals: {speed_5min: 1, speed_15min: 3, speed_30min: 6}
+  train_days: 21
+  validation_days: 4
+  test_days: 5
+  boundary_gap_intervals: 6

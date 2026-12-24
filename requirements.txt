@@ -1,0 +1,18 @@
+# Tested with Python 3.12.10 on Windows 11 (2026-12-24).
+# Phase 1: data collection, generation, validation.
+osmnx==2.2.0
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+networkx==3.7
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==27.0.0
+scipy==1.18.1
+scikit-learn==1.10.0
+PyYAML==6.0.5
+requests==2.34.2
+matplotlib==3.11.2
+pytest==9.2.0
+# Planned for Phase 4 (prediction); installed and import-tested in Phase 1.
+xgboost==3.5.0
