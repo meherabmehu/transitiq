@@ -60,6 +60,43 @@
     }
    }
   },
+  "/api/v1/system/session": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Who the bearer token belongs to (role only; the token is never echoed)",
+    "description": "Lets a client show role-appropriate controls. Authorization stays on every protected route.",
+    "operationId": "session_info_api_v1_system_session_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionInfo"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "UNAUTHORIZED",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
   "/api/v1/system/services": {
    "get": {
     "tags": [
@@ -2941,7 +2978,7 @@
     "tags": [
      "analytics (provisional)"
     ],
-    "summary": "One stored result file (JSON)",
+    "summary": "One stored result file (JSON; CSV results are returned as JSON rows)",
     "operationId": "get_artifact_api_v1_evaluation_artifacts__folder___name__get",
     "parameters": [
      {
@@ -2950,7 +2987,7 @@
       "required": true,
       "schema": {
        "type": "string",
-       "pattern": "^(experiments|ml)$",
+       "pattern": "^(experiments|hardening|engineering|ml)$",
        "title": "Folder"
       }
      },
@@ -2960,7 +2997,7 @@
       "required": true,
       "schema": {
        "type": "string",
-       "pattern": "^[A-Za-z0-9_.-]{1,100}\\.json$",
+       "pattern": "^[A-Za-z0-9_.-]{1,100}\\.(json|csv)$",
        "title": "Name"
       }
      }
@@ -9227,6 +9264,34 @@
      "challenges"
     ],
     "title": "ServiceStatusRow"
+   },
+   "SessionInfo": {
+    "properties": {
+     "authenticated": {
+      "type": "boolean",
+      "title": "Authenticated"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "auth_configured": {
+      "type": "boolean",
+      "title": "Auth Configured"
+     }
+    },
+    "type": "object",
+    "required": [
+     "authenticated",
+     "name",
+     "role",
+     "auth_configured"
+    ],
+    "title": "SessionInfo"
    },
    "SimulationStartRequest": {
     "properties": {

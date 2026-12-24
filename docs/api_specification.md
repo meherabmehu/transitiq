@@ -1,6 +1,8 @@
 # API Specification (contract for Phase 2+)
 
-Status: **planned, not implemented**. All example values are **illustrative**.
+> **Superseded.** This was the Phase 1 plan, written before the backend existed. The implemented API is described by [`frontend_integration/openapi.json`](frontend_integration/openapi.json) (generated from the running code, 78 paths), real responses in [`frontend_integration/examples/`](frontend_integration/examples/), and the endpoint-to-feature map in [`../backend/docs/api_feature_mapping.md`](../backend/docs/api_feature_mapping.md). Interactive docs: `http://127.0.0.1:8900/api/v1/docs`.
+
+Original status: **planned, not implemented**. All example values are **illustrative**.
 
 ## Conventions
 
