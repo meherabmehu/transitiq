@@ -16,8 +16,13 @@
 | file used | `Traffic_Analysis.zip` (6,765,847 bytes), giving `combined_traffic_5min.csv` and `vehicle_crossing_events.csv` |
 | not downloaded | raw trajectory archives `BM/BS/INT_realXY.zip` (0.44–0.55 GB each) and `DhaTrxOutput_raw.zip` (1.1 GB) |
 
-The repository commits only the derived aggregates in `datasets/calibration/`, with attribution. The raw zip stays local
-(`datasets/raw/external/`, git-ignored).
+The repository commits, with attribution under CC BY 4.0:
+- the derived aggregates in `datasets/calibration/`
+- the downloaded `Traffic_Analysis.zip` (6.8 MB)
+- `world_transform_summary.csv`
+
+Only the extracted folder `datasets/raw/external/dhatrax/Traffic_Analysis/` is git-ignored. It is reproducible from the zip.
+Correction made in Phase 1.6: an earlier version of this paragraph said the zip was git-ignored. See `docs/research/dhatrax_provenance.md`.
 
 ## 2. Coverage
 
