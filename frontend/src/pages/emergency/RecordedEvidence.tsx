@@ -43,7 +43,8 @@ export function useEmergencyEvidence() {
     const mean = (s: string) => (all3.length ? all3.reduce((a, r) => a + t(r, s), 0) / all3.length : null);
     const save32 = all3.map((r) => t(r, "E2") - t(r, "E3"));
     const diff21 = all3.map((r) => t(r, "E2") - t(r, "E1"));
-    const otherCost = rows.reduce((a, r) => a + (num(r.delta_TSTT_other_veh_h) ?? 0), 0);
+    // Same requests as the median saving: those reached by E1, E2 and E3.
+    const otherCost = all3.reduce((a, r) => a + (num(r.delta_TSTT_other_veh_h) ?? 0), 0);
     const recov = rows.map((r) => num(r.recovery_min_after_E3_arrival)).filter((v): v is number => v !== null);
     const scenarios = [...new Set(rows.map((r) => String(r.scenario_id)))].sort();
     return {
@@ -89,12 +90,12 @@ export function RecordedEvidence() {
             <div className="rounded-[var(--radius-md)] border border-good/25 bg-good-soft/50 px-3 py-2">
               <div className="text-[12px] text-ink-3">Benefit for the emergency vehicle</div>
               <div className="num mt-0.5 text-[20px] font-semibold text-good">{s.medianSaving != null ? `−${fmtDuration(s.medianSaving)}` : "—"}</div>
-              <div className="text-[11.5px] text-ink-3">median trip time saved vs emergency-aware routing</div>
+              <div className="text-[11.5px] text-ink-3">median trip time saved vs emergency-aware routing, {s.nAll3} requests reached by all methods</div>
             </div>
             <div className="rounded-[var(--radius-md)] border border-bad/25 bg-bad-soft/50 px-3 py-2">
               <div className="text-[12px] text-ink-3">Cost for other traffic</div>
               <div className="num mt-0.5 text-[20px] font-semibold text-bad">+{fmtNum(s.otherCost, 1)}</div>
-              <div className="text-[11.5px] text-ink-3">extra vehicle-hours in total, all {s.n} requests</div>
+              <div className="text-[11.5px] text-ink-3">extra vehicle-hours in total, same {s.nAll3} requests</div>
             </div>
           </div>
           <p className="px-4 pb-3 text-[12.5px] text-ink-2">
