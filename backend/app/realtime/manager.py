@@ -67,13 +67,25 @@ CLOSE_FORBIDDEN = 4403
 CLOSE_TIMEOUT = 4408
 
 
-def origin_allowed(origin: str | None, allowed: list[str]) -> bool:
-    """Browsers always send Origin; non-browser clients may omit it (allowed)."""
+def origin_allowed(origin: str | None, allowed: list[str], host: str | None = None) -> bool:
+    """Browsers always send Origin; non-browser clients may omit it (allowed).
+
+    Same-origin pages are always allowed: when the backend serves the built web app itself, the
+    page's Origin host equals the request's Host header, and that origin need not be listed in
+    the CORS origins. Other origins must be listed.
+    """
     if origin is None:
         return True
     if "*" in allowed:
         return True
-    return origin.rstrip("/") in allowed
+    if origin.rstrip("/") in allowed:
+        return True
+    if host:
+        from urllib.parse import urlsplit
+
+        parts = urlsplit(origin)
+        return parts.scheme in ("http", "https") and parts.netloc.lower() == host.strip().lower()
+    return False
 
 
 @dataclass(eq=False)
@@ -162,7 +174,7 @@ class ConnectionManager:
 
     async def serve(self, websocket: WebSocket, initial_channels: set[Channel]) -> None:
         origin = websocket.headers.get("origin")
-        if not origin_allowed(origin, self.settings.cors_origins):
+        if not origin_allowed(origin, self.settings.cors_origins, websocket.headers.get("host")):
             logger.warning("websocket origin rejected", extra={"origin": origin})
             await websocket.close(code=CLOSE_POLICY_VIOLATION, reason="origin not allowed")
             return

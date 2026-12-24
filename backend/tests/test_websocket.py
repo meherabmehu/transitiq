@@ -159,6 +159,16 @@ def test_disallowed_origin_is_rejected(make_client: Callable[..., TestClient]) -
         _ack(ws)
 
 
+def test_same_origin_page_is_allowed_without_listing_it(make_client: Callable[..., TestClient]) -> None:
+    """The backend serving the built web app: Origin equals Host, so no CORS entry is needed."""
+    client = make_client(cors_origins=["http://localhost:5173"])
+    with client.websocket_connect("/api/v1/ws", headers={"Origin": "http://127.0.0.1:8900", "Host": "127.0.0.1:8900"}) as ws:
+        assert _ack(ws)["type"] == "connection.ack"
+    with pytest.raises(WebSocketDisconnect):  # a different site is still refused
+        with client.websocket_connect("/api/v1/ws", headers={"Origin": "http://evil.example", "Host": "127.0.0.1:8900"}):
+            pass
+
+
 def test_unknown_channel_path_is_rejected(client: TestClient) -> None:
     with pytest.raises(WebSocketDisconnect) as excinfo:
         with client.websocket_connect("/api/v1/ws/weather"):
