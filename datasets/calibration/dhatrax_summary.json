@@ -1,0 +1,174 @@
+{
+  "source": {
+    "title": "DhaTraX",
+    "authors": [
+      "Arnob Protim Roy",
+      "Annesha Enam"
+    ],
+    "publication_date": "2026-09",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.22157752",
+    "license": "CC BY 4.0",
+    "file_used": "Traffic_Analysis.zip (6,765,847 bytes) -> combined_traffic_5min.csv, vehicle_crossing_events.csv",
+    "not_downloaded": {
+      "BM_realXY.zip": 552576468,
+      "BS_realXY.zip": 455990539,
+      "INT_realXY.zip": 438255797,
+      "DhaTrxOutput_raw.zip": 1099194631,
+      "Homography.zip": 4976332
+    },
+    "provenance_note": "CCTV recordings from the Dhaka Traffic Signal Project (per the record's acknowledgement): signal-controlled intersection approaches.",
+    "calibration_validated_flag_in_data": false
+  },
+  "sites": {
+    "BM": {
+      "name": "Bangla Motors",
+      "date": "2026-04-20",
+      "weekday": "Monday",
+      "location_note": "Bangla Motors area, central Dhaka; exact camera coordinates not published"
+    },
+    "BS": {
+      "name": "BS (name not expanded in the record)",
+      "date": "2026-04-06",
+      "weekday": "Monday",
+      "location_note": "not published"
+    },
+    "INT": {
+      "name": "INT (name not expanded in the record)",
+      "date": "2026-04-19",
+      "weekday": "Sunday (working day in Bangladesh)",
+      "location_note": "not published"
+    }
+  },
+  "measurement_definitions": {
+    "median_speed_pts_kmh": "per-interval median of per-vehicle speeds over a 1 s window at the counting line (time-mean spot speed of crossing vehicles; stopped vehicles excluded)",
+    "space_mean_speed_kmh": "derived here: flow_rate_veh_per_hour / density_veh_per_km (includes stopped vehicles in the ~62 m zone)",
+    "flow": "crossings per hour, all vehicle classes, unweighted (vehicles, not PCU)",
+    "direction": "one approach per site (98.8-99.1 % of tracks in the configured direction)"
+  },
+  "rows": {
+    "all_5min": 458,
+    "complete_5min": 421,
+    "complete_07_19": 386
+  },
+  "phase1_reported_daytime_median_spot_kmh_reproduced": 11.401933346330097,
+  "daytime_07_19": {
+    "interval_median_spot_speed_kmh": {
+      "n": 386,
+      "mean": 12.579517901703364,
+      "median": 11.401933346330097,
+      "p25": 8.607448194904062,
+      "p75": 16.495991895918042,
+      "p05": 6.474169734787198,
+      "p95": 20.234689992242252,
+      "min": 0.1417317925154488,
+      "max": 29.415943770490152
+    },
+    "space_mean_speed_kmh": {
+      "n": 386,
+      "mean": 7.085184638964201,
+      "median": 5.954038103416274,
+      "p25": 4.584282663428464,
+      "p75": 8.020014780608149,
+      "p05": 2.532835625018113,
+      "p95": 16.631556006752774,
+      "min": 0.23185714192910106,
+      "max": 34.88336048408698
+    },
+    "flow_veh_h": {
+      "n": 386,
+      "mean": 1882.8333213988133,
+      "median": 1776.0,
+      "p25": 1407.0,
+      "p75": 2205.0,
+      "p05": 804.0,
+      "p95": 3264.0,
+      "min": 84.0,
+      "max": 5092.0736550390875
+    },
+    "density_veh_km": {
+      "n": 386,
+      "mean": 313.40783873068494,
+      "median": 325.0954314470117,
+      "p25": 243.40026044547014,
+      "p75": 395.3658915490049,
+      "p05": 95.43509520051079,
+      "p95": 494.195178258093,
+      "min": 33.48186029294095,
+      "max": 592.2785742771737
+    }
+  },
+  "periods": {
+    "morning_08_11": {
+      "interval_median_spot_speed_kmh": 11.79557438640063,
+      "space_mean_speed_kmh": 5.668327454059096,
+      "flow_veh_h": 1866.0,
+      "n": 100
+    },
+    "midday_11_16": {
+      "interval_median_spot_speed_kmh": 10.989699481969284,
+      "space_mean_speed_kmh": 6.11474425470594,
+      "flow_veh_h": 1806.0,
+      "n": 166
+    },
+    "evening_16_19": {
+      "interval_median_spot_speed_kmh": 11.24125593987109,
+      "space_mean_speed_kmh": 5.2775049741043585,
+      "flow_veh_h": 1614.8602945982325,
+      "n": 84
+    }
+  },
+  "vehicle_class_spot_speed_07_19": {
+    "Ambulance": {
+      "n": 243,
+      "median_kmh": 11.181355463061683,
+      "mean_kmh": 13.526885816978174
+    },
+    "Bicycle": {
+      "n": 145,
+      "median_kmh": 11.16248785578911,
+      "mean_kmh": 11.941218900974834
+    },
+    "Bus_Minibus": {
+      "n": 1692,
+      "median_kmh": 10.195797833904063,
+      "mean_kmh": 12.673980052121063
+    },
+    "CNG": {
+      "n": 8492,
+      "median_kmh": 11.745569425145082,
+      "mean_kmh": 13.799878743857557
+    },
+    "Car_Micro": {
+      "n": 12723,
+      "median_kmh": 11.35372745775588,
+      "mean_kmh": 12.829877803596375
+    },
+    "Motor_Cycle": {
+      "n": 11355,
+      "median_kmh": 13.304822939478838,
+      "mean_kmh": 14.599613799258204
+    },
+    "Pickup_Truck": {
+      "n": 1171,
+      "median_kmh": 13.606224649751422,
+      "mean_kmh": 14.809935005645638
+    },
+    "Rickshaw": {
+      "n": 1735,
+      "median_kmh": 10.134699398009865,
+      "mean_kmh": 10.931481436354417
+    },
+    "Special_Purpose": {
+      "n": 176,
+      "median_kmh": 11.904597057681912,
+      "mean_kmh": 13.62856533674894
+    },
+    "Van": {
+      "n": 385,
+      "median_kmh": 11.209428055832053,
+      "mean_kmh": 12.033621945505654
+    }
+  },
+  "sites_table": "datasets/calibration/dhatrax_site_statistics.csv"
+}

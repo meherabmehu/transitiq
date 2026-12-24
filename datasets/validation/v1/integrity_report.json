@@ -1,0 +1,51 @@
+{
+  "dataset_version": "v1",
+  "file": "datasets\\synthetic\\historical_traffic.parquet",
+  "readable": true,
+  "rows": 4466880,
+  "expected_rows_517x30x288": 4466880,
+  "rows_match_expected": true,
+  "columns": 37,
+  "unique_timestamps": 8640,
+  "unique_roads": 517,
+  "timezone": "Asia/Dhaka",
+  "interval_minutes_unique": [
+    5.0
+  ],
+  "duplicate_timestamp_road_pairs": 0,
+  "road_ids_not_in_sim_network": 0,
+  "null_counts": {
+    "congestion_level": 69613,
+    "vehicle_count_5min": 69562,
+    "flow_vph": 69562,
+    "avg_speed_kph": 69613,
+    "travel_time_sec": 69613,
+    "queue_length_vehicles": 69562,
+    "volume_capacity_ratio": 69613
+  },
+  "infinite_values": {},
+  "negative_values": {},
+  "zero_travel_time_rows": 0,
+  "travel_time_below_free_flow_rows": 1889389,
+  "travel_time_below_free_flow_explanation": "observed speed = true speed x (1 + N(0, speed_noise_cv)) clipped to 1.1 x free-flow speed; sensor noise can therefore report travel times up to ~9 % below free-flow time",
+  "travel_time_at_cap_rows": 0,
+  "speed_above_1_1_ffs_rows": 0,
+  "congestion_level_values": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "data_quality_flag_values": {
+    "ok": 4397267,
+    "missing_random": 67221,
+    "sensor_outage": 2340,
+    "road_closed": 52
+  },
+  "travel_time_vs_length_over_speed_max_rel_diff": 0.0031126974991599887,
+  "speed_exactly_equal_to_ffs_share": 0.00036804212336127227,
+  "od_zone_refs_valid": true,
+  "incident_road_refs_valid": true,
+  "od_total_trips": 3633673,
+  "incidents": 88
+}

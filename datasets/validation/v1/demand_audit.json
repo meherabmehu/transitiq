@@ -1,0 +1,78 @@
+{
+  "zones": {
+    "internal": 18,
+    "gateway": 8
+  },
+  "total_trips": 3633673,
+  "daily_trips": {
+    "mean": 121122.43333333333,
+    "min": 88161.0,
+    "max": 143760.0
+  },
+  "production_share_max": 0.08478858719538054,
+  "attraction_share_max": 0.08424836246960032,
+  "production_share_top5": {
+    "Z10": 0.0848,
+    "Z12": 0.0702,
+    "Z09": 0.0638,
+    "Z11": 0.0606,
+    "Z06": 0.0588
+  },
+  "attraction_share_top5": {
+    "Z10": 0.0842,
+    "Z12": 0.0691,
+    "Z09": 0.0623,
+    "Z11": 0.0602,
+    "Z06": 0.0574
+  },
+  "gateway_trip_shares": {
+    "internal_internal": 0.6503177363510696,
+    "gateway_involved": 0.34968226364893046,
+    "gateway_gateway": 0.22221729913506252
+  },
+  "intrazonal_trips": 0,
+  "shortest_path_length_km_trip_weighted": {
+    "p25": 2.4958340000000003,
+    "median": 3.5787540000000004,
+    "p75": 4.855957999999999,
+    "p95": 5.822837
+  },
+  "shortest_path_free_flow_min_trip_weighted": {
+    "median": 5.936166666666667,
+    "p95": 10.011500000000002
+  },
+  "hourly_share": {
+    "0": 0.0108,
+    "1": 0.0071,
+    "2": 0.0057,
+    "3": 0.0057,
+    "4": 0.0082,
+    "5": 0.016,
+    "6": 0.0341,
+    "7": 0.0555,
+    "8": 0.0638,
+    "9": 0.0655,
+    "10": 0.0639,
+    "11": 0.0564,
+    "12": 0.0534,
+    "13": 0.0532,
+    "14": 0.0531,
+    "15": 0.0562,
+    "16": 0.0621,
+    "17": 0.0681,
+    "18": 0.0682,
+    "19": 0.0642,
+    "20": 0.0511,
+    "21": 0.0376,
+    "22": 0.0244,
+    "23": 0.0155
+  },
+  "weekday_vs_weekend_mean_daily": {
+    "False": 130107.81818181818,
+    "True": 96412.625
+  },
+  "notes": [
+    "Zone weights come from OSM POI counts (proxy); no observed OD survey is used.",
+    "Trip lengths are inside the ~4 km simulation window; through-trips enter/leave at gateway zones."
+  ]
+}

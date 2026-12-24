@@ -1,0 +1,125 @@
+{
+  "dataset_version": "v1",
+  "sample": "row groups (10, 11) (days 11-12) for association checks; all rows for per-split statistics",
+  "n_feature_columns": 29,
+  "n_target_columns": 5,
+  "key_columns": [
+    "timestamp",
+    "road_id"
+  ],
+  "feature_columns": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "queue_vehicles",
+    "capacity_utilization",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "downstream_queue_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m"
+  ],
+  "target_columns": [
+    "target_speed_5min",
+    "target_speed_15min",
+    "target_speed_30min",
+    "target_travel_time_15min",
+    "target_congestion_15min"
+  ],
+  "derived_target_travel_time_max_rel_diff": 0.0030429959297180176,
+  "derived_target_congestion_agreement": 1.0,
+  "spearman_with_target_speed_15min": {
+    "free_flow_speed_kph": 0.9577220280775267,
+    "speed_roll_mean_60min": 0.9288935837148337,
+    "speed_roll_mean_15min": 0.9282378580014169,
+    "speed_hist_same_slot": 0.9247589186202436,
+    "speed_kph": 0.9234530726682494,
+    "speed_lag_10min": 0.9233206095946273,
+    "speed_lag_5min": 0.9230472404774559,
+    "speed_lag_15min": 0.9230279370117607,
+    "capacity_vph": 0.7186009913350409,
+    "lanes": 0.4922645574595059,
+    "flow_lag_5min": 0.47828703544893997,
+    "flow_vph": 0.4781195749414883,
+    "capacity_utilization": 0.3221456912610479,
+    "road_type_code": 0.2716850441453887,
+    "length_m": 0.16146686594837736,
+    "queue_vehicles": -0.02747826988324071,
+    "downstream_speed_ratio_mean": -0.016462714992037074,
+    "upstream_speed_ratio_mean": -0.012327019655776334,
+    "speed_ratio": -0.011703776944632687,
+    "hour_sin": 0.01093163911786923,
+    "hour_cos": 0.010421323079128268,
+    "is_peak_hour": -0.010082804294831474,
+    "incident_active": -0.007109216502676806,
+    "downstream_queue_mean": -0.006233821064408469,
+    "day_of_week": -0.00286558636629078,
+    "is_observation_missing": -0.0004750520880184307
+  },
+  "observed_queue_minus_true_queue_max_abs": 0.0009999871253967285,
+  "per_split": {
+    "train": {
+      "rows_with_target": 3075170,
+      "v1_congestion_level_share": {
+        "0": 0.9772806056250549,
+        "1": 0.0011400995717309938,
+        "2": 0.0020603738980284015,
+        "3": 0.01951892090518573
+      },
+      "mae_persistence_kph": 1.2139911651611328,
+      "mae_same_slot_history_kph": 1.198596477508545,
+      "mae_free_flow_speed_kph": 1.5895053148269653,
+      "target_speed_std_kph": 6.4557342529296875
+    },
+    "validation": {
+      "rows_with_target": 583135,
+      "v1_congestion_level_share": {
+        "0": 0.9855796685158669,
+        "1": 0.0007614017337323262,
+        "2": 0.0012295609078515266,
+        "3": 0.012429368842549323
+      },
+      "mae_persistence_kph": 1.1955275535583496,
+      "mae_same_slot_history_kph": 1.273240566253662,
+      "mae_free_flow_speed_kph": 1.3726304769515991,
+      "target_speed_std_kph": 5.863025188446045
+    },
+    "test": {
+      "rows_with_target": 731318,
+      "v1_congestion_level_share": {
+        "0": 0.9773860345294386,
+        "1": 0.0011349371955838637,
+        "2": 0.0021427067294938727,
+        "3": 0.019336321545483634
+      },
+      "mae_persistence_kph": 1.208194613456726,
+      "mae_same_slot_history_kph": 1.050071120262146,
+      "mae_free_flow_speed_kph": 1.5457104444503784,
+      "target_speed_std_kph": 6.444286346435547
+    }
+  },
+  "interpretation": [
+    "target_travel_time_15min and target_congestion_15min are deterministic functions of target_speed_15min (and static length / free-flow speed); they are not independent prediction tasks.",
+    "queue_length_vehicles / queue_vehicles is the simulator queue rounded to 0.01 with only missingness applied: a noiseless privileged signal no real sensor provides.",
+    "A static feature (free_flow_speed_kph) whose rank correlation with the target is close to 1 means the target is dominated by between-road differences, not by congestion dynamics."
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "dataset_version": "v1",
+  "files": {
+    "candidate_paths.parquet": {
+      "rows": 1680,
+      "columns": 7,
+      "row_groups": 1,
+      "size_bytes": 193567,
+      "compression": "SNAPPY",
+      "schema": {
+        "path_id": "int64",
+        "origin_zone": "large_string",
+        "destination_zone": "large_string",
+        "rank": "int8",
+        "free_flow_time_sec": "double",
+        "n_edges": "int64",
+        "road_ids": "large_string"
+      }
+    },
+    "demand_events.parquet": {
+      "rows": 6,
+      "columns": 7,
+      "row_groups": 1,
+      "size_bytes": 4745,
+      "compression": "SNAPPY",
+      "schema": {
+        "day": "int64",
+        "event_type": "large_string",
+        "zone_row": "int64",
+        "start_interval": "int64",
+        "end_interval": "int64",
+        "multiplier": "double",
+        "zone_id": "large_string"
+      }
+    },
+    "demand_zones.parquet": {
+      "rows": 26,
+      "columns": 18,
+      "row_groups": 1,
+      "size_bytes": 14007,
+      "compression": "SNAPPY",
+      "schema": {
+        "zone_id": "large_string",
+        "zone_type": "large_string",
+        "node_id": "int64",
+        "loading_nodes": "large_string",
+        "n_loading_nodes": "int64",
+        "loading_capacity_vph": "double",
+        "lat": "double",
+        "lon": "double",
+        "x": "double",
+        "y": "double",
+        "residential_score": "double",
+        "commercial_score": "double",
+        "education_score": "double",
+        "health_score": "double",
+        "hub_score": "double",
+        "production_weight": "double",
+        "attraction_weight": "double",
+        "weight_source": "large_string"
+      }
+    },
+    "historical_traffic.parquet": {
+      "rows": 4466880,
+      "columns": 37,
+      "row_groups": 30,
+      "size_bytes": 92140537,
+      "compression": "ZSTD",
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "road_id": "large_string",
+        "source_node": "int64",
+        "target_node": "int64",
+        "edge_key": "int16",
+        "road_type": "large_string",
+        "length_m": "float",
+        "lanes": "int8",
+        "free_flow_speed_kph": "float",
+        "capacity_vph": "float",
+        "effective_capacity_vph": "float",
+        "vehicle_count_5min": "int32",
+        "flow_vph": "float",
+        "inflow_5min": "float",
+        "outflow_5min": "float",
+        "occupancy_start_vehicles": "float",
+        "running_vehicles": "float",
+        "avg_speed_kph": "float",
+        "free_flow_time_sec": "float",
+        "travel_time_sec": "float",
+        "volume_capacity_ratio": "float",
+        "queue_length_vehicles": "float",
+        "true_queue_vehicles": "float",
+        "congestion_level": "int8",
+        "hour": "int8",
+        "minute": "int8",
+        "day_of_week": "int8",
+        "is_weekend": "bool",
+        "is_peak_hour": "bool",
+        "rain_intensity": "float",
+        "incident_active": "bool",
+        "incident_type": "large_string",
+        "road_closed": "bool",
+        "data_quality_flag": "large_string",
+        "data_source": "large_string",
+        "simulation_seed": "int32",
+        "scenario_id": "large_string"
+      }
+    },
+    "incidents.parquet": {
+      "rows": 88,
+      "columns": 12,
+      "row_groups": 1,
+      "size_bytes": 11492,
+      "compression": "SNAPPY",
+      "schema": {
+        "incident_id": "large_string",
+        "incident_type": "large_string",
+        "sim_edge_index": "int64",
+        "road_id": "large_string",
+        "start_time": "timestamp[us, tz=Asia/Dhaka]",
+        "end_time": "timestamp[us, tz=Asia/Dhaka]",
+        "duration_min": "int64",
+        "capacity_multiplier": "double",
+        "road_closed": "bool",
+        "known_in_advance": "bool",
+        "scenario_id": "large_string",
+        "simulation_seed": "int64"
+      }
+    },
+    "network_state.parquet": {
+      "rows": 8640,
+      "columns": 12,
+      "row_groups": 1,
+      "size_bytes": 428227,
+      "compression": "SNAPPY",
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "trips_generated_interval": "double",
+        "cum_generated": "double",
+        "cum_entered": "double",
+        "cum_completed": "double",
+        "cum_diverted_closure": "double",
+        "cum_diverted_gridlock": "double",
+        "cum_unserved": "double",
+        "cum_waiting_at_origin": "double",
+        "cum_in_network": "double",
+        "rain_intensity": "double",
+        "active_incidents": "int64"
+      }
+    },
+    "od_demand.parquet": {
+      "rows": 1953369,
+      "columns": 5,
+      "row_groups": 30,
+      "size_bytes": 4384744,
+      "compression": "ZSTD",
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "origin_zone": "large_string",
+        "destination_zone": "large_string",
+        "expected_trips": "float",
+        "realized_trips": "int32"
+      }
+    },
+    "traffic_features.parquet": {
+      "rows": 4466880,
+      "columns": 31,
+      "row_groups": 30,
+      "size_bytes": 145207819,
+      "compression": "ZSTD",
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "road_id": "large_string",
+        "speed_kph": "float",
+        "speed_ratio": "float",
+        "flow_vph": "float",
+        "queue_vehicles": "float",
+        "capacity_utilization": "float",
+        "speed_lag_5min": "float",
+        "speed_lag_10min": "float",
+        "speed_lag_15min": "float",
+        "flow_lag_5min": "float",
+        "speed_roll_mean_15min": "float",
+        "speed_roll_mean_60min": "float",
+        "speed_hist_same_slot": "float",
+        "upstream_speed_ratio_mean": "float",
+        "downstream_speed_ratio_mean": "float",
+        "downstream_queue_mean": "float",
+        "incident_active": "float",
+        "road_closed": "float",
+        "rain_intensity": "float",
+        "is_observation_missing": "float",
+        "hour_sin": "float",
+        "hour_cos": "float",
+        "day_of_week": "int8",
+        "is_weekend": "bool",
+        "is_peak_hour": "bool",
+        "road_type_code": "int8",
+        "free_flow_speed_kph": "float",
+        "capacity_vph": "float",
+        "lanes": "int8",
+        "length_m": "float"
+      }
+    },
+    "traffic_targets.parquet": {
+      "rows": 4466880,
+      "columns": 7,
+      "row_groups": 30,
+      "size_bytes": 45228752,
+      "compression": "ZSTD",
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "road_id": "large_string",
+        "target_speed_5min": "float",
+        "target_speed_15min": "float",
+        "target_speed_30min": "float",
+        "target_travel_time_15min": "float",
+        "target_congestion_15min": "int8"
+      }
+    },
+    "weather.parquet": {
+      "rows": 8640,
+      "columns": 2,
+      "row_groups": 1,
+      "size_bytes": 70622,
+      "compression": "SNAPPY",
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "rain_intensity_mm_h": "float"
+      }
+    }
+  }
+}

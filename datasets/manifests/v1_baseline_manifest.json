@@ -1,0 +1,523 @@
+{
+  "dataset_version": "v1",
+  "description": "Phase 1 dataset, frozen before Phase 1.5 changes. Synthetic traffic from queue model v1.",
+  "recorded_utc": "2026-12-24T04:10:30+00:00",
+  "baseline_git_commit": "af39fd652cea0a14e5be0e82188d469ec6595a87",
+  "config_file": "config/data_pipeline.yaml",
+  "config_sha256": "7bae872af8850ffa21c6d556446690a1e4f4e2b7c98682fbdf749f38af4cddb7",
+  "seed": 42,
+  "reproduction_command": "python scripts/prepare_data.py --version v1 --seed 42",
+  "python": "3.12.10",
+  "dependency_versions": {
+    "osmnx": "2.2.0",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "networkx": "3.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "pyarrow": "27.0.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "PyYAML": "6.0.5",
+    "requests": "2.34.2",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "xgboost": "3.5.0"
+  },
+  "n_files": 39,
+  "checksum_comparison_with_phase1_manifest": {
+    "compared": 37,
+    "mismatches": []
+  },
+  "files": [
+    {
+      "relative_path": "datasets/processed/road_capacity.parquet",
+      "file_size_bytes": 397469,
+      "sha256": "00ed51f14d6d8232a3afc9b926282a962dcb66dd58dc35143e6f40923b429ef2",
+      "record_count": 14981,
+      "column_count": 21,
+      "schema": {
+        "road_id": "large_string",
+        "highway_class": "large_string",
+        "length_m": "double",
+        "lanes": "int64",
+        "lanes_original": "double",
+        "lanes_imputed": "bool",
+        "lanes_method": "large_string",
+        "free_flow_speed_kph": "double",
+        "maxspeed_original_kph": "double",
+        "speed_imputed": "bool",
+        "speed_method": "large_string",
+        "capacity_per_lane_vph": "double",
+        "capacity_vph": "double",
+        "capacity_method": "large_string",
+        "capacity_imputed": "bool",
+        "free_flow_time_sec": "double",
+        "storage_capacity_veh": "double",
+        "attribute_quality": "large_string",
+        "attribute_source": "large_string",
+        "in_sim_subnetwork": "bool",
+        "sim_edge_index": "int32"
+      }
+    },
+    {
+      "relative_path": "datasets/processed/road_edges.geojson",
+      "file_size_bytes": 8460390,
+      "sha256": "810f656c617cbad3a34dc4e2ee4c9c3392d1fc287a3e2aabdc2f8d8547a219a3"
+    },
+    {
+      "relative_path": "datasets/processed/road_edges.parquet",
+      "file_size_bytes": 1362481,
+      "sha256": "360f07ebdbdb4af013063837fb6bf9639727122dd7c53e0e36f2542f07021b9b",
+      "record_count": 14981,
+      "column_count": 42,
+      "schema": {
+        "road_id": "large_string",
+        "source_node": "int64",
+        "target_node": "int64",
+        "edge_key": "int32",
+        "osm_way_id": "int64",
+        "osm_way_ids": "large_string",
+        "road_name": "large_string",
+        "highway_raw": "large_string",
+        "highway_class": "large_string",
+        "road_type": "large_string",
+        "length_m": "double",
+        "oneway": "bool",
+        "reversed": "bool",
+        "lanes_osm": "double",
+        "maxspeed_osm_kph": "double",
+        "access": "large_string",
+        "surface": "large_string",
+        "is_bridge": "bool",
+        "is_tunnel": "bool",
+        "junction": "large_string",
+        "is_restricted": "bool",
+        "routable": "bool",
+        "geometry": "binary",
+        "length_projected_m": "double",
+        "lanes": "int64",
+        "lanes_original": "double",
+        "lanes_imputed": "bool",
+        "lanes_method": "large_string",
+        "free_flow_speed_kph": "double",
+        "maxspeed_original_kph": "double",
+        "speed_imputed": "bool",
+        "speed_method": "large_string",
+        "capacity_per_lane_vph": "double",
+        "capacity_vph": "double",
+        "capacity_method": "large_string",
+        "capacity_imputed": "bool",
+        "free_flow_time_sec": "double",
+        "storage_capacity_veh": "double",
+        "attribute_quality": "large_string",
+        "attribute_source": "large_string",
+        "in_sim_subnetwork": "bool",
+        "sim_edge_index": "int32"
+      }
+    },
+    {
+      "relative_path": "datasets/processed/road_network_metadata.json",
+      "file_size_bytes": 1203,
+      "sha256": "12bfea315a9436bd92d55ec7ec37fdb12a3b737757c2b19a087cd9b0f62d2845"
+    },
+    {
+      "relative_path": "datasets/processed/road_nodes.geojson",
+      "file_size_bytes": 1684731,
+      "sha256": "4565d0c362c5f16e4776a54d3dd4145e12689680b007342a706912496755071b"
+    },
+    {
+      "relative_path": "datasets/processed/road_nodes.parquet",
+      "file_size_bytes": 286529,
+      "sha256": "bd4797fd6425754519460df2bfc609462bf1c56c7ba913603ce942fb70ed4852",
+      "record_count": 6267,
+      "column_count": 8,
+      "schema": {
+        "node_id": "int64",
+        "lat": "double",
+        "lon": "double",
+        "street_count": "double",
+        "highway_tag": "large_string",
+        "geometry": "binary",
+        "in_sim_subnetwork": "bool",
+        "is_junction": "bool"
+      }
+    },
+    {
+      "relative_path": "datasets/processed/sim_edges.geojson",
+      "file_size_bytes": 304542,
+      "sha256": "62aa0c8f2b4534aa4f69cc43634b720d9dc817d60b1043194929e2e481397052"
+    },
+    {
+      "relative_path": "datasets/raw/external/dhatrax/Traffic_Analysis.zip",
+      "file_size_bytes": 6765847,
+      "sha256": "0440ebd9a9ae6ef9a97b027cd88c59c9043933f5bd9f66b00377b176c845d0c4"
+    },
+    {
+      "relative_path": "datasets/raw/external/dhatrax/world_transform_summary.csv",
+      "file_size_bytes": 26361,
+      "sha256": "bf8f5a5d678d2dbb776948a9f98c3a16c1718dfbf4fd90ea128b83d871600285",
+      "record_count": 37,
+      "column_count": 24
+    },
+    {
+      "relative_path": "datasets/raw/osm/dhaka_landuse_pois.geojson",
+      "file_size_bytes": 418503,
+      "sha256": "934b7480cf5ef9ef0705bf8342c6012907fdb4844e5c452a32ce97f6cc28d37a"
+    },
+    {
+      "relative_path": "datasets/raw/osm/dhaka_network.graphml",
+      "file_size_bytes": 6776577,
+      "sha256": "353e800e382c456baff0c6cf7300627ce47e4a3235068270e64907b06cc866bb"
+    },
+    {
+      "relative_path": "datasets/raw/osm/download_metadata.json",
+      "file_size_bytes": 411,
+      "sha256": "7a50e00fb2763cc39aa37568710fbff13240dda4f874e7b0e5b7f01e8a72aea4"
+    },
+    {
+      "relative_path": "datasets/samples/demand_sample.csv",
+      "file_size_bytes": 140840,
+      "sha256": "88edbe13e88dff4e9950501e0ac15ab6498ec58f0d3152f0e1c1eb4a0e80e2f6",
+      "record_count": 3000,
+      "column_count": 5
+    },
+    {
+      "relative_path": "datasets/samples/demand_zones.csv",
+      "file_size_bytes": 5825,
+      "sha256": "9d5b7a50d2c5fd6a977ea898e7bb289888f730b85653e1d95e28f29ad9fa5737",
+      "record_count": 26,
+      "column_count": 18
+    },
+    {
+      "relative_path": "datasets/samples/features_sample.csv",
+      "file_size_bytes": 283590,
+      "sha256": "05b160c04772d972663534e53b78997c0e8d2fee6edc1ef48c6c4139b9aade45",
+      "record_count": 1200,
+      "column_count": 31
+    },
+    {
+      "relative_path": "datasets/samples/historical_traffic_sample.csv",
+      "file_size_bytes": 405909,
+      "sha256": "5910b919258afb17db5fc291cce28a20ba059ab8e65f8b44861398edf532439e",
+      "record_count": 1500,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/incidents_sample.csv",
+      "file_size_bytes": 13003,
+      "sha256": "e8bd242aee60c61f7b2cd72b828b4dbbd893f22ed26affc2c484f3dcebbb1adb",
+      "record_count": 88,
+      "column_count": 12
+    },
+    {
+      "relative_path": "datasets/samples/road_edges_sample.csv",
+      "file_size_bytes": 82094,
+      "sha256": "4472b1c3b3abd015ec81b4bce567690bd2439053a912a8e0978dd2fb9528b70c",
+      "record_count": 200,
+      "column_count": 41
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S01_normal_traffic_sample.csv",
+      "file_size_bytes": 528703,
+      "sha256": "cdbfcad861de5f65aa9fb3a51bdf2b84bba536493c4993a95b1ed0665a8f5f07",
+      "record_count": 2000,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S02_morning_rush_sample.csv",
+      "file_size_bytes": 525990,
+      "sha256": "3702addf500ff63f7bd8a8e5a6b021640a0e7dd3392e317ba27133bf1dfa0b3d",
+      "record_count": 2000,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S03_evening_rush_sample.csv",
+      "file_size_bytes": 525755,
+      "sha256": "fa9d3ba3b78b473bcef03aa6adc99e4a30ecc06befdb62c55d21c7b958ba0134",
+      "record_count": 2000,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S04_road_accident_sample.csv",
+      "file_size_bytes": 78845,
+      "sha256": "4326e1c39c8012f73b45d0b164eaa99b16c05a92df56737f39146420ffcdf6f3",
+      "record_count": 288,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S05_road_closure_sample.csv",
+      "file_size_bytes": 75958,
+      "sha256": "cdb6ec0a8d78d602b6662c29c96b9769886440ffcd4a67e312750b839067740b",
+      "record_count": 288,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S06_heavy_rainfall_sample.csv",
+      "file_size_bytes": 532904,
+      "sha256": "7119e184c5a9f22c049ac8ffc4e746541ffea61936a9a8cf2b97a9fa455ff269",
+      "record_count": 2000,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S07_demand_surge_sample.csv",
+      "file_size_bytes": 525755,
+      "sha256": "b9c51ebb99a73cbcff6b7550086d97ae55df2bb33a424f37e387656ebb8d1ac5",
+      "record_count": 2000,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/scenarios/S08_missing_observations_sample.csv",
+      "file_size_bytes": 535746,
+      "sha256": "2b784ea6ec2e39e9225766c2f7dc2f97cb143186f23faa4c819bcfc167b48f8f",
+      "record_count": 2000,
+      "column_count": 37
+    },
+    {
+      "relative_path": "datasets/samples/targets_sample.csv",
+      "file_size_bytes": 95204,
+      "sha256": "387a3a22b490352018c73f0922105ab1fb33cffe26fbbe975269fd1dc5d64847",
+      "record_count": 1200,
+      "column_count": 7
+    },
+    {
+      "relative_path": "datasets/synthetic/candidate_paths.parquet",
+      "file_size_bytes": 193567,
+      "sha256": "ec17af0729dd684037a8c13971cbbeb9943f27f6af49f9c50debc196a5f75652",
+      "record_count": 1680,
+      "column_count": 7,
+      "schema": {
+        "path_id": "int64",
+        "origin_zone": "large_string",
+        "destination_zone": "large_string",
+        "rank": "int8",
+        "free_flow_time_sec": "double",
+        "n_edges": "int64",
+        "road_ids": "large_string"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/demand_events.parquet",
+      "file_size_bytes": 4745,
+      "sha256": "f423e7aa9bf70a7f7bd57d51e7422f420ffc042f8d57efbda0c53b914bc57fc2",
+      "record_count": 6,
+      "column_count": 7,
+      "schema": {
+        "day": "int64",
+        "event_type": "large_string",
+        "zone_row": "int64",
+        "start_interval": "int64",
+        "end_interval": "int64",
+        "multiplier": "double",
+        "zone_id": "large_string"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/demand_zones.parquet",
+      "file_size_bytes": 14007,
+      "sha256": "88be8eb51dca316d35a0c15f142c331ea09b533c7ea3ed1da5a6415147540c5e",
+      "record_count": 26,
+      "column_count": 18,
+      "schema": {
+        "zone_id": "large_string",
+        "zone_type": "large_string",
+        "node_id": "int64",
+        "loading_nodes": "large_string",
+        "n_loading_nodes": "int64",
+        "loading_capacity_vph": "double",
+        "lat": "double",
+        "lon": "double",
+        "x": "double",
+        "y": "double",
+        "residential_score": "double",
+        "commercial_score": "double",
+        "education_score": "double",
+        "health_score": "double",
+        "hub_score": "double",
+        "production_weight": "double",
+        "attraction_weight": "double",
+        "weight_source": "large_string"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/generation_metadata.json",
+      "file_size_bytes": 7672,
+      "sha256": "f90a60235806f430fedb2b8c1adbf837e677e6d0022059fe4ada612fc2e02908"
+    },
+    {
+      "relative_path": "datasets/synthetic/historical_traffic.parquet",
+      "file_size_bytes": 92140537,
+      "sha256": "a725b8c653c4fcb862b854238cc3007968ab6a95c735443c8602b837e0960209",
+      "record_count": 4466880,
+      "column_count": 37,
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "road_id": "large_string",
+        "source_node": "int64",
+        "target_node": "int64",
+        "edge_key": "int16",
+        "road_type": "large_string",
+        "length_m": "float",
+        "lanes": "int8",
+        "free_flow_speed_kph": "float",
+        "capacity_vph": "float",
+        "effective_capacity_vph": "float",
+        "vehicle_count_5min": "int32",
+        "flow_vph": "float",
+        "inflow_5min": "float",
+        "outflow_5min": "float",
+        "occupancy_start_vehicles": "float",
+        "running_vehicles": "float",
+        "avg_speed_kph": "float",
+        "free_flow_time_sec": "float",
+        "travel_time_sec": "float",
+        "volume_capacity_ratio": "float",
+        "queue_length_vehicles": "float",
+        "true_queue_vehicles": "float",
+        "congestion_level": "int8",
+        "hour": "int8",
+        "minute": "int8",
+        "day_of_week": "int8",
+        "is_weekend": "bool",
+        "is_peak_hour": "bool",
+        "rain_intensity": "float",
+        "incident_active": "bool",
+        "incident_type": "large_string",
+        "road_closed": "bool",
+        "data_quality_flag": "large_string",
+        "data_source": "large_string",
+        "simulation_seed": "int32",
+        "scenario_id": "large_string"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/incidents.parquet",
+      "file_size_bytes": 11492,
+      "sha256": "bf1c5b98ea9bb5291e83c2d35c44c4f53e41571818b6c9b71a11978477d853f9",
+      "record_count": 88,
+      "column_count": 12,
+      "schema": {
+        "incident_id": "large_string",
+        "incident_type": "large_string",
+        "sim_edge_index": "int64",
+        "road_id": "large_string",
+        "start_time": "timestamp[us, tz=Asia/Dhaka]",
+        "end_time": "timestamp[us, tz=Asia/Dhaka]",
+        "duration_min": "int64",
+        "capacity_multiplier": "double",
+        "road_closed": "bool",
+        "known_in_advance": "bool",
+        "scenario_id": "large_string",
+        "simulation_seed": "int64"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/network_state.parquet",
+      "file_size_bytes": 428227,
+      "sha256": "86fc9a25bf1d1553754794932d485a6999d2669c67a178ab46bc75caf5c696f6",
+      "record_count": 8640,
+      "column_count": 12,
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "trips_generated_interval": "double",
+        "cum_generated": "double",
+        "cum_entered": "double",
+        "cum_completed": "double",
+        "cum_diverted_closure": "double",
+        "cum_diverted_gridlock": "double",
+        "cum_unserved": "double",
+        "cum_waiting_at_origin": "double",
+        "cum_in_network": "double",
+        "rain_intensity": "double",
+        "active_incidents": "int64"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/od_demand.parquet",
+      "file_size_bytes": 4384744,
+      "sha256": "6f6024f3318d83df1e7c81c09c7f95e6e9a6ba673bfa4e4ddf4e583c11134789",
+      "record_count": 1953369,
+      "column_count": 5,
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "origin_zone": "large_string",
+        "destination_zone": "large_string",
+        "expected_trips": "float",
+        "realized_trips": "int32"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/split_manifest.json",
+      "file_size_bytes": 2364,
+      "sha256": "90971ec46379c8a33eeb384871b66fe3fb091a23eab4cb309ea036c0204669a3"
+    },
+    {
+      "relative_path": "datasets/synthetic/traffic_features.parquet",
+      "file_size_bytes": 145207819,
+      "sha256": "dbeaf9b044936a5cb6fb6288a2d1e2d2791094fc6de96826c7682eace345710b",
+      "record_count": 4466880,
+      "column_count": 31,
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "road_id": "large_string",
+        "speed_kph": "float",
+        "speed_ratio": "float",
+        "flow_vph": "float",
+        "queue_vehicles": "float",
+        "capacity_utilization": "float",
+        "speed_lag_5min": "float",
+        "speed_lag_10min": "float",
+        "speed_lag_15min": "float",
+        "flow_lag_5min": "float",
+        "speed_roll_mean_15min": "float",
+        "speed_roll_mean_60min": "float",
+        "speed_hist_same_slot": "float",
+        "upstream_speed_ratio_mean": "float",
+        "downstream_speed_ratio_mean": "float",
+        "downstream_queue_mean": "float",
+        "incident_active": "float",
+        "road_closed": "float",
+        "rain_intensity": "float",
+        "is_observation_missing": "float",
+        "hour_sin": "float",
+        "hour_cos": "float",
+        "day_of_week": "int8",
+        "is_weekend": "bool",
+        "is_peak_hour": "bool",
+        "road_type_code": "int8",
+        "free_flow_speed_kph": "float",
+        "capacity_vph": "float",
+        "lanes": "int8",
+        "length_m": "float"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/traffic_targets.parquet",
+      "file_size_bytes": 45228752,
+      "sha256": "1e0f3c30f20ece15e67df2864e84da374080ddeca25d44a6a946ba0d84a51e19",
+      "record_count": 4466880,
+      "column_count": 7,
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "road_id": "large_string",
+        "target_speed_5min": "float",
+        "target_speed_15min": "float",
+        "target_speed_30min": "float",
+        "target_travel_time_15min": "float",
+        "target_congestion_15min": "int8"
+      }
+    },
+    {
+      "relative_path": "datasets/synthetic/weather.parquet",
+      "file_size_bytes": 70622,
+      "sha256": "2eaa4ba2df0f36221a85b7aff0b90a8d79182f2bfa7511f3c2bec4530e718d91",
+      "record_count": 8640,
+      "column_count": 2,
+      "schema": {
+        "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+        "rain_intensity_mm_h": "float"
+      }
+    }
+  ]
+}

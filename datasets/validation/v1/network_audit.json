@@ -1,0 +1,300 @@
+{
+  "full_network": {
+    "nodes": 6267,
+    "edges": 14981,
+    "strong_components": 43,
+    "largest_scc_nodes": 6208,
+    "largest_scc_share": 0.9905856071485559,
+    "weak_components": 1,
+    "largest_wcc_nodes": 6267,
+    "routable": {
+      "nodes": 6263,
+      "edges": 14955,
+      "strong_components": 43,
+      "largest_scc_nodes": 6204,
+      "largest_scc_share": 0.9905795944435574,
+      "weak_components": 1,
+      "largest_wcc_nodes": 6263
+    },
+    "highway_class_counts": {
+      "residential": 10501,
+      "living_street": 1481,
+      "tertiary": 952,
+      "unclassified": 650,
+      "secondary": 414,
+      "primary": 399,
+      "trunk": 293,
+      "secondary_link": 72,
+      "tertiary_link": 72,
+      "primary_link": 64,
+      "trunk_link": 57,
+      "motorway_link": 14,
+      "motorway": 10,
+      "road": 2
+    }
+  },
+  "simulation_subnetwork": {
+    "nodes": 367,
+    "edges": 517,
+    "strong_components": 1,
+    "largest_scc_nodes": 367,
+    "largest_scc_share": 1.0,
+    "weak_components": 1,
+    "largest_wcc_nodes": 367,
+    "bbox_s_n_w_e": null,
+    "total_length_km": 53.972362999999994,
+    "highway_class_counts": {
+      "primary": 173,
+      "trunk": 147,
+      "secondary": 112,
+      "primary_link": 35,
+      "trunk_link": 31,
+      "secondary_link": 19
+    },
+    "length_m": {
+      "p05": 8.942400000000001,
+      "p25": 16.901,
+      "median": 57.253,
+      "p75": 134.556,
+      "p95": 352.2983999999998
+    },
+    "edges_shorter_than_20m": 148,
+    "edges_shorter_than_25m": 180,
+    "edges_shorter_than_40m": 221,
+    "edges_free_flow_time_below_10s": 337,
+    "edges_free_flow_time_below_30s": 479,
+    "in_degree_counts": {
+      "1": 225,
+      "2": 135,
+      "3": 7
+    },
+    "out_degree_counts": {
+      "1": 222,
+      "2": 141,
+      "3": 4
+    },
+    "undirected_leg_counts": {
+      "2": 195,
+      "3": 145,
+      "4": 26,
+      "5": 1
+    },
+    "dead_end_nodes_out_degree_0": 0,
+    "source_only_nodes_in_degree_0": 0,
+    "nodes_tagged_traffic_signals": 16,
+    "attribute_imputation_share": {
+      "lanes_imputed": 0.2205029013539652,
+      "speed_imputed": 1.0,
+      "capacity_imputed": 1.0
+    },
+    "lanes_method_counts": {
+      "osm_lanes_oneway": 379,
+      "class_default": 114,
+      "osm_lanes_total_div2_ceil": 24
+    },
+    "speed_method_counts": {
+      "class_default": 514,
+      "osm_maxspeed_cap": 3
+    },
+    "capacity_method_counts": {
+      "lanes_x_class_per_lane_capacity": 517
+    },
+    "attribute_quality_counts": {
+      "partial_osm": 403,
+      "estimated": 114
+    },
+    "oneway_share": 0.8104448742746615
+  },
+  "centrality": {
+    "edge_betweenness_top15": [
+      {
+        "road_id": "10027077018_4926544729_0",
+        "road_name": "বিজয় সরণী",
+        "highway_class": "primary",
+        "length_m": 63.297,
+        "betweenness": 0.25887047542472563
+      },
+      {
+        "road_id": "4926544729_9993222692_0",
+        "road_name": "বিজয় সরণী",
+        "highway_class": "primary",
+        "length_m": 455.009,
+        "betweenness": 0.25887047542472563
+      },
+      {
+        "road_id": "1554731343_10027077018_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 14.027,
+        "betweenness": 0.25659236759428833
+      },
+      {
+        "road_id": "388337117_6225720537_0",
+        "road_name": null,
+        "highway_class": "trunk",
+        "length_m": 9.029,
+        "betweenness": 0.2211179106922172
+      },
+      {
+        "road_id": "1552436542_154346215_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 14.292,
+        "betweenness": 0.19067613644823633
+      },
+      {
+        "road_id": "154346215_6905372553_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 48.675,
+        "betweenness": 0.19014755587320023
+      },
+      {
+        "road_id": "6905372553_5746653539_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 151.532,
+        "betweenness": 0.19014755587320023
+      },
+      {
+        "road_id": "6904724173_9993222695_0",
+        "road_name": null,
+        "highway_class": "primary",
+        "length_m": 20.407,
+        "betweenness": 0.185703012164798
+      },
+      {
+        "road_id": "1574357016_10013710133_0",
+        "road_name": "Tejgaon Link Flyover",
+        "highway_class": "primary",
+        "length_m": 515.61,
+        "betweenness": 0.18512231801194146
+      },
+      {
+        "road_id": "5746653539_1574357016_0",
+        "road_name": "Tejgaon Link Flyover / Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 381.323,
+        "betweenness": 0.18512231801194146
+      },
+      {
+        "road_id": "10026676374_6235001291_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "length_m": 12.208,
+        "betweenness": 0.18474263337353525
+      },
+      {
+        "road_id": "4916623443_6905372554_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 68.538,
+        "betweenness": 0.18110957251976595
+      },
+      {
+        "road_id": "4916623449_4916623443_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 82.767,
+        "betweenness": 0.18110957251976595
+      },
+      {
+        "road_id": "6905372554_1554731343_0",
+        "road_name": "Tejgaon Link Road",
+        "highway_class": "primary",
+        "length_m": 47.877,
+        "betweenness": 0.18110957251976595
+      },
+      {
+        "road_id": "1574357018_1574357027_0",
+        "road_name": "Tejgaon Link Flyover",
+        "highway_class": "primary",
+        "length_m": 337.875,
+        "betweenness": 0.17608433465850717
+      }
+    ],
+    "betweenness_gini": 0.48169560712072457
+  },
+  "redundancy": {
+    "zone_nodes": 26,
+    "baseline_disconnected_zone_pair_share": 0.0,
+    "edges_whose_closure_disconnects_any_zone_pair": 65,
+    "max_closure_disconnect_share": 0.07538461538461538,
+    "closure_critical_top10": [
+      {
+        "road_id": "10026801451_6900059593_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "13439306323_373101122_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "1502706294_14379582417_0",
+        "road_name": "নতুন বিমানবন্দর সড়ক",
+        "highway_class": "primary",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "1551032369_387094103_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "1786611813_13439306324_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "2257137195_154346107_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "373101122_2257137195_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "387094103_4528473378_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "4528473378_4963776926_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      },
+      {
+        "road_id": "4967446565_1551032369_0",
+        "road_name": "মিরপুর রোড",
+        "highway_class": "trunk",
+        "closure_disconnect_share": 0.07538461538461538
+      }
+    ],
+    "candidate_paths_per_od": {
+      "2": 208,
+      "4": 176,
+      "3": 147,
+      "1": 119
+    },
+    "od_pairs_with_single_path": 119,
+    "od_pairs": 650,
+    "rank1_rank2_edge_overlap_median": 0.6785714285714286,
+    "edges_on_no_candidate_path": 25
+  },
+  "notes": [
+    "Turn restrictions and lane-level connectivity are not modelled (OSM restrictions are sparse; see road_network_metadata.json).",
+    "Closure impact uses the free-flow directed graph between zone loading nodes; parallel edges are treated as redundant."
+  ]
+}
