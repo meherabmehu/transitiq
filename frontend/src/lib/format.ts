@@ -50,7 +50,8 @@ export function fmtPct(v: number | null | undefined, digits = 1, signed = false)
 export function fmtSigned(v: number | null | undefined, digits = 1, unit = ""): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return "—";
   const s = Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: digits });
-  return `${v > 0 ? "+" : v < 0 ? "−" : ""}${s}${unit ? ` ${unit}` : ""}`;
+  const zero = /^[0.,]+$/.test(s); // rounds to zero: no sign, so "−0" never appears
+  return `${zero ? "" : v > 0 ? "+" : v < 0 ? "−" : ""}${s}${unit ? ` ${unit}` : ""}`;
 }
 
 /** Congestion levels as the backend defines them, with plain words for each. */
