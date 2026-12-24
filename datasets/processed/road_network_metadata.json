@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-24T02:39:14+00:00",
+  "source_graphml": "datasets/raw/osm/dhaka_network.graphml",
+  "edge_id_scheme": "road_id = '{u}_{v}_{key}' (OSM source node, OSM target node, OSMnx parallel-edge key)",
+  "crs_storage": "EPSG:4326",
+  "crs_metric": "EPSG:32646",
+  "length_definition": "length_m = OSMnx great-circle length; length_projected_m = UTM 46N planar length",
+  "n_nodes": 6267,
+  "n_edges": 14981,
+  "n_sim_edges": 517,
+  "n_sim_nodes": 367,
+  "sim_bbox_s_n_w_e": [
+    23.752,
+    23.786,
+    90.36,
+    90.41
+  ],
+  "sim_highway_classes": [
+    "primary",
+    "primary_link",
+    "secondary",
+    "secondary_link",
+    "trunk",
+    "trunk_link"
+  ],
+  "filters": [
+    "OSMnx network_type='drive' (excludes service roads, footways, private-access ways per OSMnx filter)",
+    "retain_all=False: largest weakly connected component only",
+    "Edges with access in {no, private, delivery, agricultural, forestry, emergency} flagged routable=False",
+    "Simulation subnetwork: listed highway classes, both endpoints inside bbox, largest strongly connected component"
+  ],
+  "turn_restrictions": "NOT processed. OSM turn-restriction relations are not modelled in Phase 1."
+}

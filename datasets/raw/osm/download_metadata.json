@@ -1,0 +1,18 @@
+{
+  "source": "OpenStreetMap via Overpass API (OSMnx)",
+  "license": "ODbL 1.0 - (c) OpenStreetMap contributors",
+  "retrieved_utc": "2026-12-24T02:37:13+00:00",
+  "osmnx_version": "2.2.0",
+  "center_lat_lon": [
+    23.7772,
+    90.38
+  ],
+  "dist_m": 3000,
+  "dist_type": "bbox",
+  "network_type": "drive",
+  "simplify": true,
+  "retain_all": false,
+  "nodes": 6267,
+  "edges": 14981,
+  "poi_features": 1346
+}
