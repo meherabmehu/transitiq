@@ -190,6 +190,7 @@ class RoutingEngine:
         self.cost_model, self.cost_model_name = _cost_model(self.graph.tff_s, self.graph.capacity_vph)
         self._reroute_last: dict[str, float] = {}
         self._lock = threading.Lock()
+        self._cand_cache: dict[tuple, list[tuple[int, ...]]] = {}
 
     # ---- inputs ---------------------------------------------------------------------------
     def interval_for(self, departure) -> int:
@@ -284,8 +285,23 @@ class RoutingEngine:
 
     # ---- candidate generation -------------------------------------------------------------
     def candidates(self, o: int, d: int, interval: int, k: int, closed: frozenset[int]) -> list[tuple[int, ...]]:
+        """Diverse legal candidates on current times; cached per (OD, interval, closures, k)."""
+        snap = self.state.snapshot(interval)
+        key = (o, d, interval, closed, k, snap.live_incidents.get("_key"))
+        with self._lock:
+            hit = self._cand_cache.get(key)
+        if hit is not None:
+            return hit
+        out = self._candidates(o, d, interval, k, closed)
+        with self._lock:
+            if len(self._cand_cache) > 5000:
+                self._cand_cache.clear()
+            self._cand_cache[key] = out
+        return out
+
+    def _candidates(self, o: int, d: int, interval: int, k: int, closed: frozenset[int]) -> list[tuple[int, ...]]:
         w, _ = self.weights("B", interval)
-        routes = self.graph.k_shortest(o, d, w, max(k, 3), banned_edges=closed, max_candidates=max(8, 2 * k))
+        routes = self.graph.k_shortest(o, d, w, max(k, 3), banned_edges=closed, max_candidates=k + 3)
         if not routes:
             return []
         best = routes[0].cost

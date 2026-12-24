@@ -99,6 +99,7 @@ class RoutingGraph:
         self.turn_relations_unresolved = int(((tr.record_kind == "turn_relation")
                                               & tr.mapping_status.str.startswith("unresolved")).sum())
 
+        self._tgt = [int(x) for x in self.target]
         self.out_edges: dict[int, list[int]] = {}
         self.in_edges: dict[int, list[int]] = {}
         for i in range(self.n):
@@ -163,42 +164,49 @@ class RoutingGraph:
         if o_node == d_node:
             return None
         starts = start_edges if start_edges is not None else self.out_edges.get(o_node, [])
+        wl = weight.tolist() if hasattr(weight, "tolist") else list(weight)
+        tgt = self._tgt
+        isf = math.isfinite
+        acc = self.access_restricted
+        succ = self.successors
         dist: dict[int, float] = {}
         prev: dict[int, int] = {}
         heap: list[tuple[float, int]] = []
+        inf = math.inf
         for e in starts:
-            if e in banned_edges or not np.isfinite(weight[e]) or int(self.target[e]) in banned_nodes:
+            we = wl[e]
+            if e in banned_edges or not isf(we) or tgt[e] in banned_nodes:
                 continue
-            if e in self.access_restricted and int(self.target[e]) != d_node:
+            if e in acc and tgt[e] != d_node:
                 continue
-            c = float(weight[e])
-            if c < dist.get(e, math.inf):
-                dist[e] = c
+            if we < dist.get(e, inf):
+                dist[e] = we
                 prev[e] = -1
-                heapq.heappush(heap, (c, e))
+                heapq.heappush(heap, (we, e))
         while heap:
             c, a = heapq.heappop(heap)
-            if c > dist.get(a, math.inf):
+            if c > dist.get(a, inf):
                 continue
-            if int(self.target[a]) == d_node:
+            if tgt[a] == d_node:
                 path = [a]
                 while prev[path[-1]] != -1:
                     path.append(prev[path[-1]])
                 path.reverse()
-                nodes = [int(self.source[path[0]])] + [int(self.target[x]) for x in path]
+                nodes = [int(self.source[path[0]])] + [tgt[x] for x in path]
                 if len(nodes) != len(set(nodes)):  # loop: rare with positive weights, reject
                     return None
                 return Route(tuple(path), c)
-            for b, uturn in self.successors[a]:
-                if b in banned_edges or (a, b) in banned_moves or not np.isfinite(weight[b]):
+            for b, uturn in succ[a]:
+                wb = wl[b]
+                if b in banned_edges or not isf(wb) or (banned_moves and (a, b) in banned_moves):
                     continue
-                tb = int(self.target[b])
+                tb = tgt[b]
                 if tb in banned_nodes or tb == o_node:
                     continue
-                if b in self.access_restricted and tb != d_node:
+                if b in acc and tb != d_node:
                     continue
-                nc = c + float(weight[b]) + (U_TURN_PENALTY_S if uturn else 0.0)
-                if nc < dist.get(b, math.inf):
+                nc = c + wb + (U_TURN_PENALTY_S if uturn else 0.0)
+                if nc < dist.get(b, inf):
                     dist[b] = nc
                     prev[b] = a
                     heapq.heappush(heap, (nc, b))
