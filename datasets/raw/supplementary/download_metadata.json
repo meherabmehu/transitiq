@@ -1,0 +1,70 @@
+{
+  "files": {
+    "osm_facilities.json": {
+      "source": "OpenStreetMap via Overpass API",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:120]; ( nwr[\"amenity\"~\"^(hospital|clinic|fire_station|police)$\"](23.74,90.345,23.815,90.425); nwr[\"healthcare\"~\"^(hospital|clinic)$\"](23.74,90.345,23.815,90.425); nwr[\"emergency\"=\"ambulance_station\"](23.74,90.345,23.815,90.425); ); out center tags;",
+      "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+      "elements": 472,
+      "osm_base_timestamp": "2026-12-24T06:17:21Z",
+      "retrieved_utc": "2026-12-24T06:19:20+00:00",
+      "sha256": "1a07c695ac5db2ecd9291a7e0325f3d1e83000e687c2a3072df0ee61cc22623e"
+    },
+    "osm_restrictions.json": {
+      "source": "OpenStreetMap via Overpass API",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:120]; relation[\"type\"~\"^restriction\"](23.74,90.345,23.815,90.425); out body;",
+      "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+      "elements": 25,
+      "osm_base_timestamp": "2026-12-24T06:18:21Z",
+      "retrieved_utc": "2026-12-24T06:19:27+00:00",
+      "sha256": "9f65efa69ee2a6364048989f4caeaa537aa71adecc809b349495178d1922e1d0"
+    },
+    "osm_signals.json": {
+      "source": "OpenStreetMap via Overpass API",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:120]; ( node[\"highway\"=\"traffic_signals\"](23.74,90.345,23.815,90.425); node[\"crossing\"=\"traffic_signals\"](23.74,90.345,23.815,90.425); ); out body;",
+      "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+      "elements": 79,
+      "osm_base_timestamp": "2026-12-24T06:18:21Z",
+      "retrieved_utc": "2026-12-24T06:19:33+00:00",
+      "sha256": "c74b07fd9e21284127e085ae172a8ecf69fd98bae3b361501200f01fff992f01"
+    },
+    "open_meteo_dhaka_2026_09.json": {
+      "source": "Open-Meteo Historical Weather API (ERA5-based reanalysis; modelled, not a gauge)",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.77&longitude=90.38&start_date=2026-09-01&end_date=2026-09-30&hourly=precipitation,rain,weather_code,temperature_2m&timezone=Asia%2FDhaka",
+      "license": "CC BY 4.0 (Open-Meteo)",
+      "point": [
+        23.77,
+        90.38
+      ],
+      "window": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "retrieved_utc": "2026-12-24T06:19:40+00:00",
+      "sha256": "2a1c5ea963cc96a11bb5931c676f854d3e4d29b80b7323339fa6e7bad6ba393e"
+    },
+    "open_meteo_dhaka_2025_monsoon.json": {
+      "source": "Open-Meteo Historical Weather API (ERA5-based reanalysis; modelled, not a gauge)",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.77&longitude=90.38&start_date=2025-06-01&end_date=2025-10-31&hourly=precipitation,rain,weather_code,temperature_2m&timezone=Asia%2FDhaka",
+      "license": "CC BY 4.0 (Open-Meteo)",
+      "point": [
+        23.77,
+        90.38
+      ],
+      "window": [
+        "2025-06-01",
+        "2025-10-31"
+      ],
+      "retrieved_utc": "2026-12-24T06:19:43+00:00",
+      "sha256": "6004b9b5b0d1c11c141ed10083ce123997a66071160aca33fe0f48f9925af66e"
+    }
+  },
+  "bbox_south_west_north_east": [
+    23.74,
+    90.345,
+    23.815,
+    90.425
+  ]
+}

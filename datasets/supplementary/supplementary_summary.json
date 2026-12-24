@@ -1,0 +1,1037 @@
+{
+  "hospitals": {
+    "rows": 250,
+    "network_accessible": 90,
+    "unreachable_or_far": [
+      {
+        "hospital_id": "H002",
+        "name": "Gonoshastha Nagar Hospital",
+        "sim_edge_distance_m": 1245.2,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H003",
+        "name": "Ad-Din Women's Medical college & Hospital",
+        "sim_edge_distance_m": 692.0,
+        "network_distance_m": 813.3
+      },
+      {
+        "hospital_id": "H004",
+        "name": "Holy Family Red Crescent Medical College and Hospital",
+        "sim_edge_distance_m": 774.0,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H007",
+        "name": "Popular",
+        "sim_edge_distance_m": 1804.8,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H008",
+        "name": "Samorita Hospital",
+        "sim_edge_distance_m": 646.4,
+        "network_distance_m": 880.7
+      },
+      {
+        "hospital_id": "H009",
+        "name": "Lab Aid Hospital",
+        "sim_edge_distance_m": 2022.2,
+        "network_distance_m": 2476.4
+      },
+      {
+        "hospital_id": "H010",
+        "name": "MARKS HOSPITAL",
+        "sim_edge_distance_m": 2036.1,
+        "network_distance_m": 2937.2
+      },
+      {
+        "hospital_id": "H011",
+        "name": "Life Care",
+        "sim_edge_distance_m": 1131.0,
+        "network_distance_m": 1091.8
+      },
+      {
+        "hospital_id": "H012",
+        "name": "National Institute of Diseases of the Chest & Hospital",
+        "sim_edge_distance_m": 682.3,
+        "network_distance_m": 1474.2
+      },
+      {
+        "hospital_id": "H015",
+        "name": null,
+        "sim_edge_distance_m": 590.6,
+        "network_distance_m": 626.3
+      },
+      {
+        "hospital_id": "H016",
+        "name": "TB Hospital",
+        "sim_edge_distance_m": 539.7,
+        "network_distance_m": 626.3
+      },
+      {
+        "hospital_id": "H017",
+        "name": "Sikder Medical College Hospital",
+        "sim_edge_distance_m": 1560.3,
+        "network_distance_m": 1099.3
+      },
+      {
+        "hospital_id": "H018",
+        "name": "Bangladesh Eye trust Hospital",
+        "sim_edge_distance_m": 1210.1,
+        "network_distance_m": 1099.3
+      },
+      {
+        "hospital_id": "H019",
+        "name": "Urban Primary Health Care Center",
+        "sim_edge_distance_m": 942.7,
+        "network_distance_m": 619.8
+      },
+      {
+        "hospital_id": "H020",
+        "name": "Naz-E-Noor Hospital",
+        "sim_edge_distance_m": 756.6,
+        "network_distance_m": 699.5
+      },
+      {
+        "hospital_id": "H022",
+        "name": "Government Remeta Employee Hospital",
+        "sim_edge_distance_m": 1422.5,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H023",
+        "name": null,
+        "sim_edge_distance_m": 918.6,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H024",
+        "name": "আল-বারাকাহ জেনারেল হাসপাতাল",
+        "sim_edge_distance_m": 2276.7,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H025",
+        "name": "Al-Helal Hospital",
+        "sim_edge_distance_m": 2473.8,
+        "network_distance_m": 2610.3
+      },
+      {
+        "hospital_id": "H026",
+        "name": "প্রাইম ব্যাংক চক্ষু হাসপাতাল",
+        "sim_edge_distance_m": 980.0,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H027",
+        "name": "Eden Multicare Hospital",
+        "sim_edge_distance_m": 612.9,
+        "network_distance_m": 776.3
+      },
+      {
+        "hospital_id": "H028",
+        "name": "University Dental College and Hospital",
+        "sim_edge_distance_m": 1049.1,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H029",
+        "name": "radda",
+        "sim_edge_distance_m": 3007.2,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H033",
+        "name": "Medinova Hospital",
+        "sim_edge_distance_m": 2984.2,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H035",
+        "name": null,
+        "sim_edge_distance_m": 1307.0,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H036",
+        "name": null,
+        "sim_edge_distance_m": 1309.0,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H037",
+        "name": "Family Dentist",
+        "sim_edge_distance_m": 1872.5,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H039",
+        "name": null,
+        "sim_edge_distance_m": 647.8,
+        "network_distance_m": 813.3
+      },
+      {
+        "hospital_id": "H041",
+        "name": "Anwar Khan Modern Medical College Hospital",
+        "sim_edge_distance_m": 1038.4,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H044",
+        "name": "Green Life College",
+        "sim_edge_distance_m": 1185.8,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H045",
+        "name": "Green Life Medical College",
+        "sim_edge_distance_m": 1176.0,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H046",
+        "name": "Popular Diagnostic Center Ltd Unit-2",
+        "sim_edge_distance_m": 3266.9,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H050",
+        "name": "ওয়েলকেয়ার হসপিটাল লিমিটেড",
+        "sim_edge_distance_m": 1112.0,
+        "network_distance_m": 1459.4
+      },
+      {
+        "hospital_id": "H051",
+        "name": null,
+        "sim_edge_distance_m": 1060.2,
+        "network_distance_m": 1371.6
+      },
+      {
+        "hospital_id": "H053",
+        "name": "B.I.H.S General Hospital",
+        "sim_edge_distance_m": 1322.7,
+        "network_distance_m": 2248.4
+      },
+      {
+        "hospital_id": "H054",
+        "name": "Ibn Sina Hospital (head office)",
+        "sim_edge_distance_m": 879.9,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H055",
+        "name": null,
+        "sim_edge_distance_m": 762.2,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H057",
+        "name": null,
+        "sim_edge_distance_m": 1553.4,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H058",
+        "name": null,
+        "sim_edge_distance_m": 1557.7,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H059",
+        "name": null,
+        "sim_edge_distance_m": 1546.1,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H060",
+        "name": null,
+        "sim_edge_distance_m": 1551.8,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H063",
+        "name": null,
+        "sim_edge_distance_m": 905.7,
+        "network_distance_m": 699.5
+      },
+      {
+        "hospital_id": "H064",
+        "name": "হিকমাহ চক্ষু হাসপাতাল",
+        "sim_edge_distance_m": 2251.9,
+        "network_distance_m": 1224.0
+      },
+      {
+        "hospital_id": "H065",
+        "name": "Padakhep",
+        "sim_edge_distance_m": 1013.9,
+        "network_distance_m": 1412.0
+      },
+      {
+        "hospital_id": "H066",
+        "name": "Aitam Metarnity and General Hospital",
+        "sim_edge_distance_m": 939.6,
+        "network_distance_m": 1589.8
+      },
+      {
+        "hospital_id": "H067",
+        "name": "Uk Physiotherapy and Rehabilitation Center",
+        "sim_edge_distance_m": 1104.7,
+        "network_distance_m": 1515.9
+      },
+      {
+        "hospital_id": "H068",
+        "name": "Bangladesh Eye care and Faco Center",
+        "sim_edge_distance_m": 926.4,
+        "network_distance_m": 1016.6
+      },
+      {
+        "hospital_id": "H088",
+        "name": "Center For Kidney Disease & Urology Hospital",
+        "sim_edge_distance_m": 129.3,
+        "network_distance_m": 430.3
+      },
+      {
+        "hospital_id": "H093",
+        "name": "ল্যাব এইড হসপিটাল লিমিটেড",
+        "sim_edge_distance_m": 1424.7,
+        "network_distance_m": 1344.3
+      },
+      {
+        "hospital_id": "H094",
+        "name": "আইসিডিডিআরবি যক্ষ্মা নির্ণয় ও চিকিৎসা কেন্দ্র",
+        "sim_edge_distance_m": 1299.8,
+        "network_distance_m": 621.8
+      },
+      {
+        "hospital_id": "H095",
+        "name": "Alok Healthcare",
+        "sim_edge_distance_m": 2276.4,
+        "network_distance_m": 2855.7
+      },
+      {
+        "hospital_id": "H096",
+        "name": "Mirpur Eye Hospital",
+        "sim_edge_distance_m": 3242.2,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H097",
+        "name": "Save on Healthcare",
+        "sim_edge_distance_m": 2874.6,
+        "network_distance_m": 3129.3
+      },
+      {
+        "hospital_id": "H098",
+        "name": "National Heart Foundation Research ন্যাশনাল হার্ট ফাউন্ডেশন হসপিটাল",
+        "sim_edge_distance_m": 1751.2,
+        "network_distance_m": 2317.0
+      },
+      {
+        "hospital_id": "H099",
+        "name": "Oboshorprapto Govt. Employees Hospital",
+        "sim_edge_distance_m": 1295.8,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H100",
+        "name": "Bangladesh Eye Hospital",
+        "sim_edge_distance_m": 2960.5,
+        "network_distance_m": 3928.4
+      },
+      {
+        "hospital_id": "H102",
+        "name": "Bangladesh Eye Hospital",
+        "sim_edge_distance_m": 1655.8,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H103",
+        "name": "Proshanti Hospital Limited",
+        "sim_edge_distance_m": 1832.7,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H104",
+        "name": "Unihealth Specialised Hospital",
+        "sim_edge_distance_m": 913.7,
+        "network_distance_m": 1344.0
+      },
+      {
+        "hospital_id": "H105",
+        "name": "NHN Gulshan Shasthoseba Kendra",
+        "sim_edge_distance_m": 2340.1,
+        "network_distance_m": 1984.6
+      },
+      {
+        "hospital_id": "H106",
+        "name": "Vision Eye Hospital",
+        "sim_edge_distance_m": 1121.5,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H107",
+        "name": "Module General Hospital, Poribagh Rd Number 2, Dhaka",
+        "sim_edge_distance_m": 1523.8,
+        "network_distance_m": 840.4
+      },
+      {
+        "hospital_id": "H108",
+        "name": "Unico Hospitals PLC, Green Rd, Dhaka",
+        "sim_edge_distance_m": 1301.1,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H109",
+        "name": "Padma General Hospital, Sonargaon Road, Dhaka",
+        "sim_edge_distance_m": 1079.8,
+        "network_distance_m": 1677.4
+      },
+      {
+        "hospital_id": "H110",
+        "name": "SIBL Foundation Hospital, Fattah Plaza, Panthapath, Dhaka",
+        "sim_edge_distance_m": 882.0,
+        "network_distance_m": 1099.3
+      },
+      {
+        "hospital_id": "H111",
+        "name": "Platinum Hospital Limited, Panthapath, Dhaka",
+        "sim_edge_distance_m": 941.5,
+        "network_distance_m": 1266.2
+      },
+      {
+        "hospital_id": "H112",
+        "name": "Mukul Dental Clinic, Hospital, Green Square Road, Dhaka",
+        "sim_edge_distance_m": 1427.2,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H113",
+        "name": "Green Life Medical College Hospital, Bir Uttam Shafiullah Sarak, Green Rd, Dhaka",
+        "sim_edge_distance_m": 1188.8,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H114",
+        "name": "Reliance General & Renal Hospital, Corner, Green Rd, Dhaka",
+        "sim_edge_distance_m": 1274.0,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H115",
+        "name": "Labid hospital Dhanmondi, Hospital, Green Square Road, Dhaka",
+        "sim_edge_distance_m": 1478.2,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H120",
+        "name": "DR. AZMAL HOSPITAL LTD.",
+        "sim_edge_distance_m": 3242.2,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H121",
+        "name": "AALOK HEALTHCARE",
+        "sim_edge_distance_m": 3240.1,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H122",
+        "name": "Novo Health Care",
+        "sim_edge_distance_m": 3861.8,
+        "network_distance_m": 3188.3
+      },
+      {
+        "hospital_id": "H123",
+        "name": "DigiLab",
+        "sim_edge_distance_m": 3502.0,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H124",
+        "name": "Combind Care",
+        "sim_edge_distance_m": 1325.3,
+        "network_distance_m": 1998.7
+      },
+      {
+        "hospital_id": "H125",
+        "name": "Holy Family Red Crescent Medical College Hospital",
+        "sim_edge_distance_m": 769.9,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H126",
+        "name": "Abeer General Hospital",
+        "sim_edge_distance_m": 619.2,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H127",
+        "name": "Memory Medical Centre",
+        "sim_edge_distance_m": 623.8,
+        "network_distance_m": 493.5
+      },
+      {
+        "hospital_id": "H128",
+        "name": "Fatema Ma o Shishu General Hospital",
+        "sim_edge_distance_m": 1025.7,
+        "network_distance_m": 1517.1
+      },
+      {
+        "hospital_id": "H129",
+        "name": "Square hospital Consultation and Diagnostic centre",
+        "sim_edge_distance_m": 1144.1,
+        "network_distance_m": 1260.6
+      },
+      {
+        "hospital_id": "H130",
+        "name": "BANGKOK HOSPITAL",
+        "sim_edge_distance_m": 1196.3,
+        "network_distance_m": 1485.4
+      },
+      {
+        "hospital_id": "H131",
+        "name": "Mohammadpur Swasthoseba Kendra",
+        "sim_edge_distance_m": 568.7,
+        "network_distance_m": 636.1
+      },
+      {
+        "hospital_id": "H132",
+        "name": "Medihome Hospital",
+        "sim_edge_distance_m": 1659.8,
+        "network_distance_m": 2039.8
+      },
+      {
+        "hospital_id": "H133",
+        "name": "Monira General Hospitl",
+        "sim_edge_distance_m": 532.1,
+        "network_distance_m": 690.4
+      },
+      {
+        "hospital_id": "H134",
+        "name": "Green Specialized Hospital (Pvt. Ltd.)",
+        "sim_edge_distance_m": 589.4,
+        "network_distance_m": 544.8
+      },
+      {
+        "hospital_id": "H135",
+        "name": "SP Hospital",
+        "sim_edge_distance_m": 1049.7,
+        "network_distance_m": 1221.4
+      },
+      {
+        "hospital_id": "H136",
+        "name": "Retina Glaucoma Center & Superspecialty Eye Hospital",
+        "sim_edge_distance_m": 735.3,
+        "network_distance_m": 958.5
+      },
+      {
+        "hospital_id": "H142",
+        "name": "Al Noor Eye Hospital ( Permanent Building )",
+        "sim_edge_distance_m": 647.1,
+        "network_distance_m": 899.0
+      },
+      {
+        "hospital_id": "H143",
+        "name": "Ad-Din Medical College Hospital ~ MaghBazar",
+        "sim_edge_distance_m": 735.1,
+        "network_distance_m": 813.3
+      },
+      {
+        "hospital_id": "H144",
+        "name": "Malibag Dental Clinic, Hospital",
+        "sim_edge_distance_m": 1684.0,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H145",
+        "name": "Ad-din Hospital",
+        "sim_edge_distance_m": 673.8,
+        "network_distance_m": 646.3
+      },
+      {
+        "hospital_id": "H146",
+        "name": "Health Fair Bangladesh, Hospital",
+        "sim_edge_distance_m": 873.5,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H147",
+        "name": "BNK Hospital Limited",
+        "sim_edge_distance_m": 1898.9,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H148",
+        "name": "The Barakah General Hospital Limited,",
+        "sim_edge_distance_m": 2336.8,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H149",
+        "name": "Surya Hasi Vaccination Centre, Hospital",
+        "sim_edge_distance_m": 1168.5,
+        "network_distance_m": 1341.8
+      },
+      {
+        "hospital_id": "H150",
+        "name": "Urban Health Center, Hospital",
+        "sim_edge_distance_m": 1821.8,
+        "network_distance_m": 1224.0
+      },
+      {
+        "hospital_id": "H151",
+        "name": "Naureen Medical Hall, Hospital",
+        "sim_edge_distance_m": 1817.1,
+        "network_distance_m": 1224.0
+      },
+      {
+        "hospital_id": "H152",
+        "name": "Khidmah Eye Hospital",
+        "sim_edge_distance_m": 2101.4,
+        "network_distance_m": 1224.0
+      },
+      {
+        "hospital_id": "H155",
+        "name": "National Institute of Diseases of the Chest & Hospital",
+        "sim_edge_distance_m": 666.2,
+        "network_distance_m": 1474.2
+      },
+      {
+        "hospital_id": "H156",
+        "name": "jaitiyo jolatonko protiroth o niyotnron kendro",
+        "sim_edge_distance_m": 556.5,
+        "network_distance_m": 977.5
+      },
+      {
+        "hospital_id": "H157",
+        "name": "United Hospital Limited",
+        "sim_edge_distance_m": 3137.7,
+        "network_distance_m": 3163.3
+      },
+      {
+        "hospital_id": "H158",
+        "name": "Oreo DentalSergery",
+        "sim_edge_distance_m": 756.6,
+        "network_distance_m": 838.2
+      },
+      {
+        "hospital_id": "H159",
+        "name": "Paramount Hospital And Diagnostic Center, Hospital",
+        "sim_edge_distance_m": 1721.0,
+        "network_distance_m": 2173.9
+      },
+      {
+        "hospital_id": "H167",
+        "name": "Lalmatia Shishu Hospital, Hospital",
+        "sim_edge_distance_m": 677.2,
+        "network_distance_m": 1322.0
+      },
+      {
+        "hospital_id": "H169",
+        "name": "Bangladesh Institute of Dermatology STD And AIDS, Hospital",
+        "sim_edge_distance_m": 1504.6,
+        "network_distance_m": 1725.4
+      },
+      {
+        "hospital_id": "H170",
+        "name": "OGSB HOSPITAL ওজিএসবি হাসপাতাল",
+        "sim_edge_distance_m": 2931.6,
+        "network_distance_m": 4118.7
+      },
+      {
+        "hospital_id": "H171",
+        "name": "Sorkari Bohi:Bivagio Dispensary, Government hospital",
+        "sim_edge_distance_m": 2168.3,
+        "network_distance_m": 2592.8
+      },
+      {
+        "hospital_id": "H172",
+        "name": "National Heart Foundation, Heart Hospital",
+        "sim_edge_distance_m": 1715.0,
+        "network_distance_m": 2203.0
+      },
+      {
+        "hospital_id": "H173",
+        "name": "Zakia memorial Hospital LTD, Hospital",
+        "sim_edge_distance_m": 2698.9,
+        "network_distance_m": 3591.1
+      },
+      {
+        "hospital_id": "H174",
+        "name": "B.M. Hospital, Hospital",
+        "sim_edge_distance_m": 2568.1,
+        "network_distance_m": 3413.3
+      },
+      {
+        "hospital_id": "H175",
+        "name": "Bushra Clinic, Hospital",
+        "sim_edge_distance_m": 2700.0,
+        "network_distance_m": 3704.4
+      },
+      {
+        "hospital_id": "H176",
+        "name": "SuperCare Hospital And Trauma Center, Hospital",
+        "sim_edge_distance_m": 2712.3,
+        "network_distance_m": 3642.9
+      },
+      {
+        "hospital_id": "H177",
+        "name": "Combined Care Hospital LTD, Hospital",
+        "sim_edge_distance_m": 1340.4,
+        "network_distance_m": 2060.6
+      },
+      {
+        "hospital_id": "H178",
+        "name": "Homeopathic Charitable Hospital, Hospital",
+        "sim_edge_distance_m": 1963.2,
+        "network_distance_m": 2732.0
+      },
+      {
+        "hospital_id": "H179",
+        "name": "National Healthcare Network, Ibrahim General Hospital, Hospital",
+        "sim_edge_distance_m": 2985.5,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H180",
+        "name": "FSCD Burn Unite Hospital, Hospital",
+        "sim_edge_distance_m": 3117.5,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H181",
+        "name": "Dhaka Dental College And Hospital, Government hospital",
+        "sim_edge_distance_m": 2101.5,
+        "network_distance_m": 2889.3
+      },
+      {
+        "hospital_id": "H182",
+        "name": "Newton maternity clinic, Hospital",
+        "sim_edge_distance_m": 2828.9,
+        "network_distance_m": 3660.6
+      },
+      {
+        "hospital_id": "H183",
+        "name": "Radda MCH-FP Centre (Mirpur-10), Hospital",
+        "sim_edge_distance_m": 2973.9,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H184",
+        "name": "Government Outdoor Dispensary mirpur 10 (GPD), Hospital",
+        "sim_edge_distance_m": 2997.1,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H187",
+        "name": "BRB Hospital",
+        "sim_edge_distance_m": 712.1,
+        "network_distance_m": 880.7
+      },
+      {
+        "hospital_id": "H189",
+        "name": "Labaid Cancer Hospital",
+        "sim_edge_distance_m": 1213.6,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H191",
+        "name": "IBN SINA TRUST (supply chain management)",
+        "sim_edge_distance_m": 840.3,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H192",
+        "name": "বেটার লাইফ হসপিটাল",
+        "sim_edge_distance_m": 1334.7,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H193",
+        "name": "ইবনে সিনা ডায়াগনস্টিক ও পরামর্শ কেন্দ্র, মালিবাগ",
+        "sim_edge_distance_m": 1287.9,
+        "network_distance_m": 1224.0
+      },
+      {
+        "hospital_id": "H194",
+        "name": "Liver Gastric Colorectal Specialized Hospital",
+        "sim_edge_distance_m": 1260.6,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H195",
+        "name": "Women and Children's General Hospital",
+        "sim_edge_distance_m": 824.1,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H199",
+        "name": "Continental Hospital",
+        "sim_edge_distance_m": 3114.1,
+        "network_distance_m": 3163.3
+      },
+      {
+        "hospital_id": "H200",
+        "name": "কন্টিনেন্টাল হাসপাতাল",
+        "sim_edge_distance_m": 3131.2,
+        "network_distance_m": 3163.3
+      },
+      {
+        "hospital_id": "H201",
+        "name": "Z.H. Sikder W.M.C. General and Cardiac Hospital",
+        "sim_edge_distance_m": 2443.4,
+        "network_distance_m": 2476.4
+      },
+      {
+        "hospital_id": "H202",
+        "name": "Shomrita Pvt Hospital",
+        "sim_edge_distance_m": 639.8,
+        "network_distance_m": 880.7
+      },
+      {
+        "hospital_id": "H203",
+        "name": "Northern International Medical College & Hospital",
+        "sim_edge_distance_m": 980.1,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H204",
+        "name": "IBN Sina Diagonistic and Imaging Centre",
+        "sim_edge_distance_m": 875.1,
+        "network_distance_m": 417.9
+      },
+      {
+        "hospital_id": "H205",
+        "name": "Medinova Medical Services",
+        "sim_edge_distance_m": 1335.8,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H209",
+        "name": "জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল",
+        "sim_edge_distance_m": 669.5,
+        "network_distance_m": 1474.2
+      },
+      {
+        "hospital_id": "H212",
+        "name": "Padma General Hospital",
+        "sim_edge_distance_m": 1071.3,
+        "network_distance_m": 1677.4
+      },
+      {
+        "hospital_id": "H213",
+        "name": "PG Outdoor",
+        "sim_edge_distance_m": 1516.4,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H214",
+        "name": "PG Nursing Department",
+        "sim_edge_distance_m": 1299.5,
+        "network_distance_m": 794.7
+      },
+      {
+        "hospital_id": "H216",
+        "name": "Comfort Hospital;Comfort Diagnostic Center",
+        "sim_edge_distance_m": 1011.3,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H217",
+        "name": "Harun Eye Foundation Hospital",
+        "sim_edge_distance_m": 1283.3,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H221",
+        "name": "Northern Medical College & Hospital",
+        "sim_edge_distance_m": 898.6,
+        "network_distance_m": 699.5
+      },
+      {
+        "hospital_id": "H222",
+        "name": "Nagor Health Care",
+        "sim_edge_distance_m": 710.8,
+        "network_distance_m": 1004.5
+      },
+      {
+        "hospital_id": "H223",
+        "name": "Marie Stopes",
+        "sim_edge_distance_m": 1022.2,
+        "network_distance_m": 699.5
+      },
+      {
+        "hospital_id": "H225",
+        "name": "সেন্ট্রাল হসপিটাল লিমিটেড",
+        "sim_edge_distance_m": 1347.7,
+        "network_distance_m": 1574.6
+      },
+      {
+        "hospital_id": "H226",
+        "name": "ইউনানি ও আয়ুর্বেদিক মেডিক্যাল কলেজ ও হাসপাতাল",
+        "sim_edge_distance_m": 2507.5,
+        "network_distance_m": 3046.4
+      },
+      {
+        "hospital_id": "H227",
+        "name": "RADDA",
+        "sim_edge_distance_m": 3001.1,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H228",
+        "name": "Aalok Diagnostic Center",
+        "sim_edge_distance_m": 3176.3,
+        "network_distance_m": 2906.8
+      },
+      {
+        "hospital_id": "H230",
+        "name": "jaitiyo jolatonko protiroth o niyotnron kendro",
+        "sim_edge_distance_m": 556.2,
+        "network_distance_m": 977.5
+      },
+      {
+        "hospital_id": "H231",
+        "name": "Labaid Specialized Hospital",
+        "sim_edge_distance_m": 1413.5,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H232",
+        "name": "ল্যাব এইড কার্ডিয়াক হাসপাতাল",
+        "sim_edge_distance_m": 1462.4,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H233",
+        "name": "SP Hospital and Diagonostic center",
+        "sim_edge_distance_m": 1074.8,
+        "network_distance_m": 1221.4
+      },
+      {
+        "hospital_id": "H234",
+        "name": "Health Building",
+        "sim_edge_distance_m": 1013.3,
+        "network_distance_m": 1044.8
+      },
+      {
+        "hospital_id": "H236",
+        "name": "Noble Care Hospital",
+        "sim_edge_distance_m": 838.6,
+        "network_distance_m": 1069.7
+      },
+      {
+        "hospital_id": "H238",
+        "name": "সম্মিলিত সামরিক হাসপাতাল",
+        "sim_edge_distance_m": 3678.4,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H239",
+        "name": "Holy Family RedCrescent Medical College",
+        "sim_edge_distance_m": 1430.3,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H240",
+        "name": "ডেল্টা হাসপাতাল",
+        "sim_edge_distance_m": 1689.5,
+        "network_distance_m": 2215.7
+      },
+      {
+        "hospital_id": "H242",
+        "name": "Baridhara General Hospital",
+        "sim_edge_distance_m": 3816.2,
+        "network_distance_m": 3273.5
+      },
+      {
+        "hospital_id": "H243",
+        "name": "Monowara Hospital",
+        "sim_edge_distance_m": 1325.3,
+        "network_distance_m": null
+      },
+      {
+        "hospital_id": "H244",
+        "name": "আআহসানিয়া মিশন ক্যান্সার হাসপাতাল",
+        "sim_edge_distance_m": 2422.7,
+        "network_distance_m": 2983.8
+      },
+      {
+        "hospital_id": "H245",
+        "name": null,
+        "sim_edge_distance_m": 782.6,
+        "network_distance_m": null
+      }
+    ],
+    "emergency_service_status": {
+      "unknown": 226,
+      "osm_tagged_yes": 19,
+      "osm_tagged_no": 5
+    },
+    "named": 234
+  },
+  "emergency_facilities": {
+    "police": 66,
+    "hospital": 19,
+    "fire_station": 10
+  },
+  "turn_restrictions": {
+    "edge_rule:mapped_full_network_only": 80,
+    "edge_rule:mapped_sim_network": 419,
+    "turn_relation:mapped_full_network_only": 8,
+    "turn_relation:mapped_sim_network": 1,
+    "turn_relation:unresolved_multiple_members": 2,
+    "turn_relation:unresolved_no_matching_edge_end": 2,
+    "turn_relation:unresolved_way_outside_network": 12
+  },
+  "traffic_signals": {
+    "rows": 79,
+    "kinds": {
+      "junction_signal": 75,
+      "pedestrian_crossing_signal": 4
+    },
+    "in_processed_network": 21,
+    "in_sim_network": 16,
+    "matched_sim_junction_within_m": 30.0,
+    "matched_sim_junction": 34,
+    "matched_sim_clusters": 18,
+    "sim_clusters_controlled": 30,
+    "controlled_clusters_with_matched_osm_signal": 12,
+    "inferred_clusters_with_matched_osm_signal": 3
+  },
+  "intersection_movements": {
+    "rows": 772,
+    "types": {
+      "through": 417,
+      "right": 188,
+      "u_turn": 101,
+      "left": 66
+    },
+    "restriction_status": {
+      "no_mapped_restriction": 771,
+      "prohibited_osm": 1
+    }
+  },
+  "signal_approaches": {
+    "rows": 73,
+    "source_type": {
+      "inferred_from_major_approach_count": 51,
+      "osm_observed_signal_in_cluster": 22
+    },
+    "approaches_whose_target_node_has_osm_signal_tag": 15
+  },
+  "weather": {
+    "rows": 4392,
+    "files": {
+      "open_meteo_dhaka_2025_monsoon.json": 3672,
+      "open_meteo_dhaka_2026_09.json": 720
+    },
+    "sept_2026_total_precip_mm": 214.4
+  },
+  "parameters": {
+    "snap_access_max_m": 500.0,
+    "access_leg_max_m": 2000.0,
+    "access_leg_cutoff_m": 5000.0
+  }
+}

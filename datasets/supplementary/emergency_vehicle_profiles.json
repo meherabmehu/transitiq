@@ -1,0 +1,38 @@
+{
+  "note": "Simulation-only parameters for a tracked probe in an aggregate fluid model. Not real Dhaka emergency operating rules.",
+  "profiles": [
+    {
+      "vehicle_class": "ambulance",
+      "simulation_profile": "passive_probe_and_priority_candidate",
+      "priority_eligibility": true,
+      "road_access_profile": "all motor-vehicle edges of the simulation network; closed edges excluded",
+      "effective_vehicle_size_pcu": 1.0,
+      "speed_assumption": "edge travel time of the traffic state (passive); free-flow speed upper bound under hypothetical priority",
+      "signal_priority_eligibility": true,
+      "source_type": "simulation_only_assumption",
+      "not_operating_policy": true
+    },
+    {
+      "vehicle_class": "fire_service",
+      "simulation_profile": "passive_probe_and_priority_candidate",
+      "priority_eligibility": true,
+      "road_access_profile": "trunk / primary / secondary / tertiary edges only (large vehicle; assumption)",
+      "effective_vehicle_size_pcu": 3.0,
+      "speed_assumption": "edge travel time; no speed advantage in queues",
+      "signal_priority_eligibility": true,
+      "source_type": "simulation_only_assumption",
+      "not_operating_policy": true
+    },
+    {
+      "vehicle_class": "rescue_vehicle",
+      "simulation_profile": "passive_probe",
+      "priority_eligibility": true,
+      "road_access_profile": "all motor-vehicle edges of the simulation network",
+      "effective_vehicle_size_pcu": 2.0,
+      "speed_assumption": "edge travel time of the traffic state",
+      "signal_priority_eligibility": false,
+      "source_type": "simulation_only_assumption",
+      "not_operating_policy": true
+    }
+  ]
+}

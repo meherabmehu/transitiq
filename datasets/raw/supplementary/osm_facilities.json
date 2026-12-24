@@ -1,0 +1,6469 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T06:17:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 364419618,
+      "lat": 23.7517453,
+      "lon": 90.3673701,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Bangladesh Eye Hospital",
+        "addr:street": "Satmasjid Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 364425541,
+      "lat": 23.7434833,
+      "lon": 90.3825849,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "14/E",
+        "addr:street": "Road 6",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "name": "Gonoshastha Nagar Hospital",
+        "name:bn": "গণস্বাস্থ্য নগর হাসপাতাল",
+        "phone": "+8801716-838078",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 871761335,
+      "lat": 23.7485032,
+      "lon": 90.4050678,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Ad-Din Women's Medical college & Hospital",
+        "wikidata": "Q4678070",
+        "wikimedia_commons": "Category:Ad-din Women's Medical College",
+        "wikipedia": "en:Ad-din Women's Medical College"
+      }
+    },
+    {
+      "type": "node",
+      "id": 877645481,
+      "lat": 23.7453751,
+      "lon": 90.4044018,
+      "tags": {
+        "amenity": "police",
+        "name": "Ramna PS"
+      }
+    },
+    {
+      "type": "node",
+      "id": 877842886,
+      "lat": 23.7406272,
+      "lon": 90.4173669,
+      "tags": {
+        "amenity": "police",
+        "name": "RajarBagh Police Line",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 877863211,
+      "lat": 23.746598,
+      "lon": 90.4027318,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Holy Family Red Crescent Medical College and Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 898384162,
+      "lat": 23.7434554,
+      "lon": 90.4049283,
+      "tags": {
+        "amenity": "police",
+        "name": "Office Of The Metropolitan Police Comissioner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1787174815,
+      "lat": 23.7501949,
+      "lon": 90.3697475,
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "name": "Bangladesh Medical College Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1787175313,
+      "lat": 23.7515946,
+      "lon": 90.368919,
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "name": "ইবনে সিনা হাসপাতাল",
+        "name:en": "Ibn Sina Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1936362153,
+      "lat": 23.7410137,
+      "lon": 90.4123483,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Popular"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2320394258,
+      "lat": 23.7523917,
+      "lon": 90.3853287,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Samorita Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2343354456,
+      "lat": 23.7940859,
+      "lon": 90.4128239,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Lab Aid Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2419473509,
+      "lat": 23.7885173,
+      "lon": 90.4197982,
+      "tags": {
+        "amenity": "fire_station",
+        "name": "Colombo Fire Station Head Office",
+        "ref": "25"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2877319781,
+      "lat": 23.7989706,
+      "lon": 90.3865056,
+      "tags": {
+        "amenity": "hospital",
+        "name": "MARKS HOSPITAL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2993160472,
+      "lat": 23.780555,
+      "lon": 90.4101087,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "28/8/B, 15th Floor",
+        "addr:postcode": "1200",
+        "addr:street": "Bir Uttam A. K. Khandakar Road",
+        "amenity": "hospital",
+        "name": "Life Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2993197559,
+      "lat": 23.7762603,
+      "lon": 90.4087339,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Institute of Diseases of the Chest & Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2994805908,
+      "lat": 23.7974748,
+      "lon": 90.4240413,
+      "tags": {
+        "amenity": "police",
+        "name": "Vatara Police Station",
+        "name:en": "ভাটারা থানা"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3003562592,
+      "lat": 23.7592083,
+      "lon": 90.3900863,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al Razi Hospital (Ext)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3003715875,
+      "lat": 23.7586584,
+      "lon": 90.3903864,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al Fateh Diagnostics"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3283392703,
+      "lat": 23.7735858,
+      "lon": 90.410826,
+      "tags": {
+        "amenity": "hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3283392704,
+      "lat": 23.7739208,
+      "lon": 90.4099113,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1212",
+        "amenity": "hospital",
+        "emergency": "no",
+        "name": "TB Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3296935664,
+      "lat": 23.7413027,
+      "lon": 90.3702404,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2024-07-01",
+        "name": "Community police post (DMP)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3302056984,
+      "lat": 23.7400748,
+      "lon": 90.3695979,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2024-07-01",
+        "name": "CBT Police Fari"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3320927147,
+      "lat": 23.740944,
+      "lon": 90.3587459,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Sikder Medical College Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3320955408,
+      "lat": 23.7437864,
+      "lon": 90.3602519,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Bangladesh Eye trust Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3321172255,
+      "lat": 23.7454685,
+      "lon": 90.3625365,
+      "tags": {
+        "alt_name": "Nogoor Shashtokendro",
+        "amenity": "hospital",
+        "health_facility:type": "health center",
+        "name": "Urban Primary Health Care Center",
+        "operator": "Meri Stopes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3328858519,
+      "lat": 23.7458503,
+      "lon": 90.3703427,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Naz-E-Noor Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3330938901,
+      "lat": 23.7467454,
+      "lon": 90.36291,
+      "tags": {
+        "amenity": "police",
+        "name": "Rayer Bazaar Police Phari"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3450283986,
+      "lat": 23.7735111,
+      "lon": 90.3695891,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Institute of Traumatology & Orthopaedic Rehabilitation (NITOR)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3525355760,
+      "lat": 23.7539055,
+      "lon": 90.4073563,
+      "tags": {
+        "amenity": "clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3528909645,
+      "lat": 23.7406532,
+      "lon": 90.3742506,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Government Remeta Employee Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3712960338,
+      "lat": 23.7451485,
+      "lon": 90.3992966,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:street": "Eskaton Road",
+        "amenity": "hospital",
+        "healthcare": "hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3731446676,
+      "lat": 23.7410273,
+      "lon": 90.4186838,
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "name": "আল-বারাকাহ জেনারেল হাসপাতাল",
+        "name:bn": "আল-বারাকাহ জেনারেল হাসপাতাল",
+        "name:en": "AL-Barakah General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3732390817,
+      "lat": 23.8027632,
+      "lon": 90.370642,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al-Helal Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3732776471,
+      "lat": 23.7442514,
+      "lon": 90.3723242,
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "no",
+        "name": "প্রাইম ব্যাংক চক্ষু হাসপাতাল",
+        "name:bn": "প্রাইম ব্যাংক চক্ষু হাসপাতাল",
+        "name:en": "Prime Bank Eye Hospitals",
+        "note": "eye hospital operate by prime bank"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3732862292,
+      "lat": 23.74719,
+      "lon": 90.3704394,
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "name": "Eden Multicare Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3734280310,
+      "lat": 23.7477633,
+      "lon": 90.4091274,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "University Dental College and Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3734803537,
+      "lat": 23.8075588,
+      "lon": 90.3696927,
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2024-04-22",
+        "name": "radda"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3735681925,
+      "lat": 23.7936137,
+      "lon": 90.4107251,
+      "tags": {
+        "amenity": "police",
+        "name": "trafic police box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3745704398,
+      "lat": 23.757787,
+      "lon": 90.4113493,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:street": "Old Elephant Rd (Wireless Rd)",
+        "amenity": "police",
+        "name": "Noyatola Police Fari"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3781601257,
+      "lat": 23.8097529,
+      "lon": 90.3700373,
+      "tags": {
+        "addr:city": "Mirpur-10",
+        "addr:postcode": "1216",
+        "addr:street": "Avenue-1, Block-B, Section-10 (Gate no1, Benaroshi polli market)",
+        "amenity": "clinic",
+        "building:levels": "5",
+        "closing_hours": "9 pm",
+        "fixme": "ele(elevation)=No",
+        "healthcare": "clinic",
+        "name": "Sarkar Homeo Hall",
+        "note": "Ladies homeopathy available opposite of \"Top Choice\"",
+        "opening_hours": "16:00-21:00",
+        "phone": "+8801552373773"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3788786313,
+      "lat": 23.7740437,
+      "lon": 90.4052251,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Songkramok Badhi Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3810805552,
+      "lat": 23.8137565,
+      "lon": 90.3725727,
+      "tags": {
+        "addr:city": "Mirpur 10, Dhaka",
+        "addr:housenumber": "House 13, Block 10/D",
+        "addr:postcode": "1216",
+        "addr:street": "Road 25",
+        "amenity": "clinic",
+        "bicycle": "yes",
+        "foot": "yes",
+        "hgv": "yes",
+        "level": "1",
+        "motor_vehicle": "yes",
+        "name": "মেরী স্টোপস ক্লিনিক",
+        "name:bn": "মেরী স্টোপস ক্লিনিক",
+        "name:en": "Marie Stopes Clinic",
+        "opening_hours": "10:00-16:30; Fr off",
+        "phone": "+880750114103",
+        "service_category": "HLT:3,22"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3810926785,
+      "lat": 23.8103509,
+      "lon": 90.3752682,
+      "tags": {
+        "addr:city": "Mirpur 10, Dhaka",
+        "addr:housenumber": "House 20, Block C",
+        "addr:postcode": "1216",
+        "addr:street": "Line16",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "level": "1",
+        "licensed": "BMDC",
+        "name": "অ্যাপোলো ডেন্টাল ক্লিনিক এন্ড মেডিকেল কেয়ার",
+        "name:bn": "অ্যাপোলো ডেন্টাল ক্লিনিক এন্ড মেডিকেল কেয়ার",
+        "name:en": "Apollo Dental Clinic & Medical Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3849425466,
+      "lat": 23.7464185,
+      "lon": 90.3519096,
+      "tags": {
+        "amenity": "police",
+        "name": "Rapid Action Batalion (RAB)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4009071642,
+      "lat": 23.7666477,
+      "lon": 90.4208934,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Poribar Porikolpona Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4009224695,
+      "lat": 23.7534772,
+      "lon": 90.4077845,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Urban Primary health care service delivery project",
+        "office": "ngo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4071736584,
+      "lat": 23.7568749,
+      "lon": 90.4112625,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Nagar sastha kendra"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4072767821,
+      "lat": 23.7578791,
+      "lon": 90.4115199,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Islamia Homeo Hall"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4072806515,
+      "lat": 23.7557868,
+      "lon": 90.4113389,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Jenious Dental Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4077212339,
+      "lat": 23.7514278,
+      "lon": 90.4047963,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Nagor Health Care 2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4077212341,
+      "lat": 23.7512263,
+      "lon": 90.4048592,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Nari Maitree"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4206412116,
+      "lat": 23.8065469,
+      "lon": 90.3674517,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Medinova Hospital",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4348283298,
+      "lat": 23.7660616,
+      "lon": 90.3694902,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4357401918,
+      "lat": 23.7552277,
+      "lon": 90.3800946,
+      "tags": {
+        "amenity": "hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4363050365,
+      "lat": 23.7414038,
+      "lon": 90.3830215,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "level": "4",
+        "name": "Advanced Laser Cosmetic and Skin Care Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381071794,
+      "lat": 23.7482183,
+      "lon": 90.4123789,
+      "tags": {
+        "addr:housenumber": "11",
+        "addr:postcode": "1217",
+        "addr:street": "ডিআইটি সড়ক",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Saphena General Hospital",
+        "opening_hours": "24/7",
+        "phone": "+8801711560347"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381094290,
+      "lat": 23.7481756,
+      "lon": 90.4123777,
+      "tags": {
+        "addr:housenumber": "11",
+        "addr:postcode": "1217",
+        "addr:street": "ডিআইটি সড়ক",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Saphena Womens Dental College & Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381969649,
+      "lat": 23.780488,
+      "lon": 90.4078897,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Rafa Medical Service and Cancer Home"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381970989,
+      "lat": 23.7805382,
+      "lon": 90.407903,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Reliance Medical Service"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381975631,
+      "lat": 23.743883,
+      "lon": 90.4160348,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "6",
+        "addr:postcode": "1217",
+        "addr:street": "Shantibagh Rd",
+        "amenity": "hospital",
+        "name": "Family Dentist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4382062783,
+      "lat": 23.7800716,
+      "lon": 90.4075416,
+      "tags": {
+        "amenity": "clinic",
+        "name": "DOCTORS Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4410495892,
+      "lat": 23.77499,
+      "lon": 90.3951924,
+      "tags": {
+        "addr:street": "Bir Uttam Ziaur Rahman Road",
+        "amenity": "hospital",
+        "name": "Ayesha Memorial Hospital",
+        "name:en": "Ayesha Memorial Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4430828491,
+      "lat": 23.7474961,
+      "lon": 90.4010657,
+      "tags": {
+        "addr:housenumber": "135",
+        "addr:postcode": "1000",
+        "addr:street": "New Easkaton Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "S.P.R.C & Neurology Hospital",
+        "opening_hours": "24/7",
+        "phone": "+88029339089"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4466306092,
+      "lat": 23.7623127,
+      "lon": 90.4142018,
+      "tags": {
+        "amenity": "clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4466319793,
+      "lat": 23.7627644,
+      "lon": 90.4136022,
+      "tags": {
+        "amenity": "clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4499519598,
+      "lat": 23.7711654,
+      "lon": 90.3593643,
+      "tags": {
+        "amenity": "police",
+        "name": "আদাবর থানা",
+        "name:en": "Adabar Police Station"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4515439399,
+      "lat": 23.7723586,
+      "lon": 90.368105,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট এন্ড হসপিটাল",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4518419989,
+      "lat": 23.745296,
+      "lon": 90.3819718,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "House no 17",
+        "addr:postcode": "1205",
+        "addr:street": "Dhanmondi Road no 5",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Anwar Khan Modern Medical College Hospital",
+        "phone": "+88028614927",
+        "wheelchair": "yes",
+        "wikidata": "Q4778088",
+        "wikimedia_commons": "Category:Anwer Khan Modern Medical College",
+        "wikipedia": "en:Anwer Khan Modern Medical College"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4518976289,
+      "lat": 23.7463756,
+      "lon": 90.385869,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name:en": "Green Life Centre for Rheumatic Care and Research"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4524600092,
+      "lat": 23.7645212,
+      "lon": 90.4006231,
+      "tags": {
+        "amenity": "fire_station",
+        "name:en": "Fire Service & Civil Defence"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4524681189,
+      "lat": 23.7625162,
+      "lon": 90.3654004,
+      "tags": {
+        "amenity": "hospital",
+        "name:en": "Mohammadpur Infertility Care & Research Centre (ICRC)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4528270340,
+      "lat": 23.7634344,
+      "lon": 90.3689703,
+      "tags": {
+        "amenity": "police",
+        "name": "ইকবাল রোড পুলিশ ক্যাম্প",
+        "name:en": "Iqbal Road Police camp"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4528529076,
+      "lat": 23.7614978,
+      "lon": 90.3714352,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Kriya, Drug Rehabilitation Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4531545620,
+      "lat": 23.756797,
+      "lon": 90.3744592,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Mother Care Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4533184589,
+      "lat": 23.7461412,
+      "lon": 90.3854888,
+      "tags": {
+        "addr:housenumber": "32",
+        "addr:postcode": "1205",
+        "addr:street": "Green Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "internet_access": "wlan",
+        "name": "Green Life College",
+        "name:en": "Green Life Medical College Hospital",
+        "opening_hours": "24/7",
+        "phone": "+88029612345",
+        "website": "https://www.greenlife.edu.bd/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4561237386,
+      "lat": 23.7465544,
+      "lon": 90.3857644,
+      "tags": {
+        "addr:street": "Green Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Green Life Medical College"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4579879715,
+      "lat": 23.8095357,
+      "lon": 90.3681201,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:postcode": "1216",
+        "addr:street": "এভিনিউ -১",
+        "amenity": "hospital",
+        "check_date": "2024-07-14",
+        "internet_access": "no",
+        "name": "Popular Diagnostic Center Ltd Unit-2",
+        "name:bn": "পপুলার ডায়াগনস্টিক সেন্টার",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "tourism": "hostel",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4580049596,
+      "lat": 23.8110252,
+      "lon": 90.3676969,
+      "tags": {
+        "addr:housenumber": "02",
+        "addr:street": "Road-5",
+        "amenity": "clinic",
+        "check_date": "2026-11-10",
+        "check_date:opening_hours": "2026-11-10",
+        "internet_access": "no",
+        "name": "Akij Mediplex",
+        "name:en": "Merry's Stops",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "operator:type": "private",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "website": "http://akijmediplex.com/#",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4678674890,
+      "lat": 23.7523137,
+      "lon": 90.381317,
+      "tags": {
+        "addr:street": "Pantha Path",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Square hospital extension bldg"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4759888421,
+      "lat": 23.7490226,
+      "lon": 90.4042074,
+      "tags": {
+        "addr:street": "২৩৯, নিউ সার্কুলার রোড মগবাজার চৌরাস্তা (সোনালী ব্যাংকের পূর্ব পাশে) ঢাকা ১২১৭",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "internet_access": "wlan",
+        "name:en": "(ইউনিপ্যাথ)Unipath Diagnostic Center",
+        "opening_hours": "09:00- 18:00",
+        "phone": "+88017122506793"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4839320530,
+      "lat": 23.7554384,
+      "lon": 90.3761021,
+      "tags": {
+        "addr:housenumber": "4/1/A",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "amenity": "hospital",
+        "name": "দীন মোহাম্মদ চক্ষু হাসপাতাল ও গবেষনা কেন্দ্র",
+        "name:en": "Deen Mohd Eye Hospital & Research Centre",
+        "phone": "+8801731185782"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4845545530,
+      "lat": 23.7929125,
+      "lon": 90.4031379,
+      "tags": {
+        "addr:housenumber": "74",
+        "addr:street": "road 06",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "banani dental"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4845546824,
+      "lat": 23.7929493,
+      "lon": 90.4030588,
+      "tags": {
+        "addr:housenumber": "74",
+        "addr:street": "road 06",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "banani dental"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4860602222,
+      "lat": 23.7498227,
+      "lon": 90.4203055,
+      "tags": {
+        "addr:housenumber": "261/C",
+        "addr:postcode": "1219",
+        "addr:street": "Road no: 9",
+        "amenity": "clinic",
+        "email": "mrahman0605@gmail.com",
+        "healthcare": "clinic",
+        "name:en": "Dental Square",
+        "opening_hours": "Sa-Th 17:00-22:00",
+        "operator": "Dr. Mohammad Mahbubur Rahman",
+        "phone": "+8801716639242"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4926191498,
+      "lat": 23.7592856,
+      "lon": 90.3895098,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2026-05-28",
+        "name": "Farmgate Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4929887711,
+      "lat": 23.7703672,
+      "lon": 90.3694314,
+      "tags": {
+        "addr:country": "BD",
+        "addr:district": "Tiruvallur",
+        "addr:full": "4-A Dr J J Nager, Mogappair, Chennai",
+        "addr:postcode": "600037",
+        "addr:state": "Tamil Nadu",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Institute Of Cardio-Vascular Diseaqses",
+        "name:bn": "জাতীয় হৃদরোগ ইন্সটিটিউট",
+        "name:en": "National Institute of Cardiovascular Diseases",
+        "source": "OpenGovernmentData",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4976689766,
+      "lat": 23.7699696,
+      "lon": 90.3552318,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "৩৩",
+        "addr:street": "১২",
+        "addr:suburb": "Pisiculture_Housing_Society",
+        "amenity": "hospital",
+        "name": "ওয়েলকেয়ার হসপিটাল লিমিটেড",
+        "name:bn": "ওয়েলকেয়ার হসপিটাল লিমিটেড",
+        "name:en": "Wellcare Hospital Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4976689771,
+      "lat": 23.7713555,
+      "lon": 90.354832,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "৭৪৯",
+        "addr:street": "০৮",
+        "addr:suburb": "Baitul_Aman",
+        "amenity": "hospital",
+        "name:bn": "ভার্ড চক্ষু হাসপাতাল",
+        "name:en": "Vard Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5033788421,
+      "lat": 23.7745887,
+      "lon": 90.3695602,
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2026-05-22",
+        "healthcare": "hospital",
+        "name": "জাতীয় চক্ষুবিজ্ঞান ইনস্টিটিউট এবং হাসপাতাল",
+        "name:bn": "জাতীয় চক্ষুবিজ্ঞান ইনস্টিটিউট এবং হাসপাতাল",
+        "name:en": "National Institute of Ophthalmology and Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5108355926,
+      "lat": 23.7617153,
+      "lon": 90.359303,
+      "tags": {
+        "amenity": "police",
+        "name:en": "Rab camp"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5202601996,
+      "lat": 23.7822731,
+      "lon": 90.3527245,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "B.I.H.S General Hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5209803187,
+      "lat": 23.7452371,
+      "lon": 90.3723768,
+      "tags": {
+        "addr:postcode": "1209",
+        "amenity": "hospital",
+        "check_date": "2026-10-07",
+        "check_date:opening_hours": "2026-10-07",
+        "healthcare": "hospital",
+        "name": "Ibn Sina Hospital (head office)",
+        "opening_hours": "Mo-Su 07:00-23:30",
+        "phone": "09610-009616",
+        "website": "https://ibnsinatrust.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5209803627,
+      "lat": 23.7463591,
+      "lon": 90.3722829,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5245106622,
+      "lat": 23.7643692,
+      "lon": 90.3835478,
+      "tags": {
+        "addr:street": "Begum Rokeya Sharani",
+        "amenity": "clinic",
+        "name:en": "Anada Arthodentic & Dental Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5245106623,
+      "lat": 23.7751535,
+      "lon": 90.3900466,
+      "tags": {
+        "amenity": "police",
+        "name": "Jahangir Gate Police Box",
+        "name:en": "Jahangir Gate Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5251894529,
+      "lat": 23.7778756,
+      "lon": 90.4163421,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Priority"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5252017826,
+      "lat": 23.7678394,
+      "lon": 90.3988245,
+      "tags": {
+        "addr:housenumber": "304/E",
+        "addr:postcode": "1208",
+        "amenity": "hospital",
+        "name": "Impulse Hospital",
+        "name:bn": "ইমপালস্ হাসপাতাল",
+        "name:en": "Impulse Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5254384411,
+      "lat": 23.7817493,
+      "lon": 90.3517731,
+      "tags": {
+        "amenity": "police",
+        "name": "Traffic Police Box",
+        "source": "local knowledge",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5298993124,
+      "lat": 23.7403579,
+      "lon": 90.3949575,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Transfusion Unit"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5298993125,
+      "lat": 23.7403354,
+      "lon": 90.3949066,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Radiology And Imagine Department"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5298993126,
+      "lat": 23.7403639,
+      "lon": 90.395134,
+      "tags": {
+        "addr:street": "কাজী নজরুল ইসলাম সরণী",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Physical Medicine and Rehabilitation Ward"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5299015622,
+      "lat": 23.7403507,
+      "lon": 90.3950205,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name:en": "Transfusion Medicine Department"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5342132622,
+      "lat": 23.7687483,
+      "lon": 90.3695214,
+      "tags": {
+        "addr:street": "Mirpur Road",
+        "amenity": "hospital",
+        "internet_access": "wlan",
+        "name": "শহীদ সোহরাওয়ার্দী মেডিক্যাল কলেজ হাসপাতাল",
+        "name:bn": "শহীদ সোহরাওয়ার্দী মেডিক্যাল কলেজ হাসপাতাল",
+        "name:en": "Shaheed Suhrawardi Medical College Hospital",
+        "opening_hours": "24/7",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5354210824,
+      "lat": 23.7822441,
+      "lon": 90.3938227,
+      "tags": {
+        "addr:housenumber": "162 B",
+        "addr:street": "Road 23",
+        "amenity": "clinic",
+        "name:en": "Radiant Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5494022722,
+      "lat": 23.7581754,
+      "lon": 90.3669772,
+      "tags": {
+        "addr:city": "Mohammadpur, Dhaka",
+        "addr:housenumber": "B-37",
+        "addr:postcode": "1200",
+        "addr:street": "Zakir Hossain Road, Block E",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Swapna Pharmacy",
+        "name:en": "Swapna Pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622153821,
+      "lat": 23.7825329,
+      "lon": 90.4079222,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Korail Medical Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622153880,
+      "lat": 23.7864536,
+      "lon": 90.4121795,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Brac neuro developmental disability center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622154291,
+      "lat": 23.7857848,
+      "lon": 90.4119944,
+      "tags": {
+        "addr:city": "dhaka",
+        "addr:country": "BD",
+        "addr:suburb": "korail",
+        "addr:word": "19",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Korail community health care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622154509,
+      "lat": 23.7837241,
+      "lon": 90.4098079,
+      "tags": {
+        "addr:city": "dhaka",
+        "addr:country": "BD",
+        "addr:suburb": "korail",
+        "amenity": "clinic",
+        "name": "Shanta Diginotic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622155062,
+      "lat": 23.7837241,
+      "lon": 90.4098079,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Shanta Diagnostic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622155086,
+      "lat": 23.7849703,
+      "lon": 90.4104402,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Sabiha Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622157048,
+      "lat": 23.7850486,
+      "lon": 90.4113597,
+      "tags": {
+        "addr:city": "dhaka",
+        "addr:country": "BD",
+        "addr:house": "562",
+        "addr:postcode": "1213",
+        "addr:street": "Al Madina Masjid Road, Block-Ga, Unit-1, South",
+        "addr:suburb": "korail",
+        "addr:word": "19",
+        "amenity": "clinic",
+        "building:material": "mixed",
+        "name": "Brac Maternity Center",
+        "operator": "Brac"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5622157049,
+      "lat": 23.7833874,
+      "lon": 90.4119169,
+      "tags": {
+        "addr:city": "dhaka",
+        "addr:country": "BD",
+        "addr:suburb": "korail",
+        "amenity": "fire_station",
+        "name": "Community Fire Response Team and Development Community"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5738870580,
+      "lat": 23.7699507,
+      "lon": 90.424122,
+      "tags": {
+        "amenity": "police",
+        "name": "Hatirjheel Traffic Police Box",
+        "name:bn": "হাতিরঝিল ট্রাফিক পুলিশ বক্স"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5749185579,
+      "lat": 23.7989465,
+      "lon": 90.414445,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5749216358,
+      "lat": 23.7900426,
+      "lon": 90.4018623,
+      "tags": {
+        "amenity": "police",
+        "name": "বনানী থানা",
+        "name:bn": "বনানী থানা",
+        "name:en": "Banani Police Station"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6019475585,
+      "lat": 23.7644136,
+      "lon": 90.3907513,
+      "tags": {
+        "addr:housenumber": "123/7",
+        "addr:postcode": "1215",
+        "addr:street": "Tejkunipara, Bijoy Sharani Link Road",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "ঢাকা লাইফ কেয়ার হসপিটাল (ব্রেন এন্ড লাইফ কেয়ার হসপিটাল এন্ড ডায়াগনষ্টিক সেন্টার)",
+        "name:bn": "ঢাকা লাইফ কেয়ার হসপিটাল (ব্রেন এন্ড লাইফ কেয়ার হসপিটাল এন্ড ডায়াগনষ্টিক সেন্টার)",
+        "name:en": "Dhaka Life Care Hospital",
+        "phone": "+88029121597"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6771369985,
+      "lat": 23.7446128,
+      "lon": 90.3710736,
+      "tags": {
+        "amenity": "hospital",
+        "name:en": "Mawla Dental Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6796983601,
+      "lat": 23.7487361,
+      "lon": 90.4223596,
+      "tags": {
+        "alt_name:en": "Hikmah Chokkhu Hospital",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "হিকমাহ চক্ষু হাসপাতাল",
+        "name:bn": "হিকমাহ চক্ষু হাসপাতাল",
+        "name:en": "Hikmah Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900003022,
+      "lat": 23.7586571,
+      "lon": 90.3834764,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900003027,
+      "lat": 23.7583468,
+      "lon": 90.3834345,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900059592,
+      "lat": 23.7563014,
+      "lon": 90.3753887,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900248777,
+      "lat": 23.7746247,
+      "lon": 90.3576439,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "54/B",
+        "addr:postcode": "1207",
+        "addr:street": "beside central jame mosque",
+        "addr:suburb": "Adabar",
+        "amenity": "clinic",
+        "name": "Sojib Homeo Hall"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268916,
+      "lat": 23.7718135,
+      "lon": 90.3581325,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "Road 3",
+        "addr:suburb": "Adabar",
+        "amenity": "clinic",
+        "healthcare": "laboratory",
+        "name": "Surjer Hasi Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268919,
+      "lat": 23.7722231,
+      "lon": 90.3548513,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Kranti",
+        "addr:housenumber": "548",
+        "addr:postcode": "1207",
+        "addr:street": "Road 10",
+        "addr:suburb": "Adabar",
+        "amenity": "hospital",
+        "healthcare": "occupational_therapist",
+        "name": "Padakhep"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268931,
+      "lat": 23.7695239,
+      "lon": 90.3580595,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "45",
+        "addr:postcode": "1207",
+        "addr:street": "Road 2",
+        "addr:suburb": "Adabar",
+        "amenity": "hospital",
+        "name": "Aitam Metarnity and General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268939,
+      "lat": 23.7689862,
+      "lon": 90.3562826,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "Road 9",
+        "addr:suburb": "Adabar",
+        "amenity": "hospital",
+        "healthcare": "laboratory",
+        "name": "Uk Physiotherapy and Rehabilitation Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268944,
+      "lat": 23.7691218,
+      "lon": 90.3588456,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "18/7, Block # F",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Adabar",
+        "amenity": "hospital",
+        "name": "Bangladesh Eye care and Faco Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268950,
+      "lat": 23.7695341,
+      "lon": 90.3591285,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:suburb": "Adabar",
+        "amenity": "clinic",
+        "name": "The cure Physiotherapy and Peralysis Rehabilitation Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268952,
+      "lat": 23.7702805,
+      "lon": 90.3594511,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "19-2/B-2",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Adabar",
+        "amenity": "clinic",
+        "name": "Lucky Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268970,
+      "lat": 23.7745901,
+      "lon": 90.3638347,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "12/1",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "name": "DPRC Hospital & Diagnostic Lab"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268973,
+      "lat": 23.7736635,
+      "lon": 90.3621912,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "5/Ka",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "name": "Dhaka Central International Nursing College & Institute"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268976,
+      "lat": 23.7736377,
+      "lon": 90.3620238,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "3/Ka",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "name": "Shamoly Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268980,
+      "lat": 23.7736172,
+      "lon": 90.3615435,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/1",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "name": "Dhaka Central International Medical College & Hospital",
+        "name:bn": "ঢাকা সেন্ট্রাল আন্তর্জাতিক মেডিকেল কলেজ ও হাসপাতাল"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268988,
+      "lat": 23.77419,
+      "lon": 90.3681746,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "Syed Mahbub Morshed Avenue",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "২৫০ শয্যা বিশিষ্ট যক্ষা হাসপাতাল",
+        "name:en": "250 bedded Tuberculosis Hospital",
+        "phone": "+880 19 699 10200",
+        "start_date": "1963",
+        "website": "http://tbhsd.gov.bd/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268989,
+      "lat": 23.7731471,
+      "lon": 90.3684336,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Dhaka Shushu (Children) Hospital",
+        "addr:postcode": "1207",
+        "addr:street": "Sher E Bangla Rd",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "check_date": "2026-05-22",
+        "healthcare": "hospital",
+        "name": "Dhaka Shushu (Children) Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268991,
+      "lat": 23.7736685,
+      "lon": 90.3695731,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "Sher E Bangla Rd",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "check_date": "2026-05-22",
+        "healthcare": "hospital",
+        "name": "National Institute Of Traumtology & Orthopedic Rehabilitation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268992,
+      "lat": 23.776005,
+      "lon": 90.3686927,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "F/12",
+        "addr:postcode": "1207",
+        "addr:street": "Sher E Bangla Road",
+        "addr:suburb": "Agargaon",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "The ENT And Head-Neck Cancer Hospital And Institute"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268993,
+      "lat": 23.7781758,
+      "lon": 90.3695214,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "26/A",
+        "addr:postcode": "1207",
+        "addr:street": "60 Feet Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "clinic",
+        "name": "Sotota Medical Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268994,
+      "lat": 23.7790679,
+      "lon": 90.3684377,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "105/F",
+        "addr:postcode": "1207",
+        "addr:street": "60 Feet Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "clinic",
+        "name": "Monira General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900268998,
+      "lat": 23.7761556,
+      "lon": 90.3710228,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "Shahid Shahabuddin Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "neurology",
+        "name": "ন্যাশনাল ইনস্টিটিউট অব নিউরো সায়েন্সেস ও হাসপাতাল",
+        "name:en": "National Institute of Neurosciences & Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269000,
+      "lat": 23.7726837,
+      "lon": 90.3668296,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "22/13",
+        "addr:postcode": "1207",
+        "addr:street": "Khilji Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Trauma Surgical"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269001,
+      "lat": 23.772816,
+      "lon": 90.3668833,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "23/16",
+        "addr:postcode": "1207",
+        "addr:street": "Khilji Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Analysis Physiotherapy Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269007,
+      "lat": 23.7718689,
+      "lon": 90.3675357,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "22/7",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Popular Diagnostic Centre Limited",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269009,
+      "lat": 23.7715607,
+      "lon": 90.3686505,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "National Institute of Kidney Diseases & Urology",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Institute of Kidney Diseases & Urology",
+        "operator": "Government of the People's Republic of Bangladesh",
+        "operator:type": "government",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269010,
+      "lat": 23.7723046,
+      "lon": 90.3683022,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "National Institute of Mental Health and Hospital",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Institute of Mental Health and Hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269011,
+      "lat": 23.7704767,
+      "lon": 90.3692776,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "National medical Institute of Cardiovascular Diseases &Hospital",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National medical Institute of Cardiovascular Diseases &Hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269014,
+      "lat": 23.7691814,
+      "lon": 90.3713444,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Shahid Sohrawardy Medical College and Hospital",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Shahid Sohrawardy Medical College and Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269015,
+      "lat": 23.7683618,
+      "lon": 90.370751,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "National Center For Prevention Of Rheumatic Heart Diease",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Sher E Bangla Nagar",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Center For Prevention Of Rheumatic Heart Diseases"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269017,
+      "lat": 23.7682851,
+      "lon": 90.36888,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Muktijuddha Tower -1",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "College Gate",
+        "amenity": "clinic",
+        "name": "Jamuna General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269018,
+      "lat": 23.7682315,
+      "lon": 90.3689035,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Muktijuddha Tower -1",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "College Gate",
+        "amenity": "clinic",
+        "name": "Prime Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269019,
+      "lat": 23.7682851,
+      "lon": 90.3689035,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Muktijuddha Tower -1",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "College Gate",
+        "amenity": "clinic",
+        "name": "Royal Multispecialist Hospital &Diagnostic Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269020,
+      "lat": 23.7682744,
+      "lon": 90.3688098,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Muktijuddha Tower -1",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "College Gate",
+        "amenity": "clinic",
+        "name": "Dhaka Healthcare Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269026,
+      "lat": 23.7688984,
+      "lon": 90.3686892,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "1/5",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road, Block # B",
+        "addr:suburb": "College Gate",
+        "amenity": "hospital",
+        "name": "Care Medical College Hospital Ltd"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269031,
+      "lat": 23.7691361,
+      "lon": 90.3682725,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "College gate Diagnostic Center",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "College Gate",
+        "amenity": "clinic",
+        "name": "College gate Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269049,
+      "lat": 23.7708146,
+      "lon": 90.3679317,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "22/2",
+        "addr:postcode": "1207",
+        "addr:street": "Bir Uttam ANM Nuruzzaman Sarak",
+        "addr:suburb": "College Gate",
+        "amenity": "clinic",
+        "name": "Victoria Healthcare"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269064,
+      "lat": 23.7700781,
+      "lon": 90.3669053,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/18",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Ibad Medical Lab"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269073,
+      "lat": 23.7734515,
+      "lon": 90.3554671,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "616",
+        "addr:postcode": "1207",
+        "addr:street": "6",
+        "addr:suburb": "Baitul Aman Housing, Adabar",
+        "amenity": "clinic",
+        "name": "Clinicbari Eye Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6900269074,
+      "lat": 23.772583,
+      "lon": 90.36693,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "22/12",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Sigma Medical Services"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6901700558,
+      "lat": 23.7589068,
+      "lon": 90.3837341,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628625,
+      "lat": 23.7576046,
+      "lon": 90.3690388,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "7/9",
+        "addr:postcode": "1207",
+        "addr:street": "Lalmatia Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Community Oncology Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628635,
+      "lat": 23.7582144,
+      "lon": 90.3669855,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "B/37",
+        "addr:postcode": "1207",
+        "addr:street": "Block E, Jakir Hossain Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "name": "Sopna Pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628659,
+      "lat": 23.7635729,
+      "lon": 90.3593863,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "33/7, Block # C",
+        "addr:postcode": "1207",
+        "addr:street": "Tajmahal Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "healthcare": "laboratory",
+        "name": "Dr Md Rezaul Karim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628669,
+      "lat": 23.7731502,
+      "lon": 90.3650944,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "90/Ka",
+        "addr:postcode": "1207",
+        "addr:street": "PC Culture Road 1",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Shebika General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628670,
+      "lat": 23.7716038,
+      "lon": 90.3656753,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "16/14, Block # B",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Elite Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628672,
+      "lat": 23.7713423,
+      "lon": 90.3648609,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "16/19",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Janasheba Nursing Home & Diagnostic Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628674,
+      "lat": 23.7715641,
+      "lon": 90.366216,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "19/9",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Physiotherapi Orthopedic and Rehabilitation"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628675,
+      "lat": 23.7721774,
+      "lon": 90.366877,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "22/14",
+        "addr:postcode": "1207",
+        "addr:street": "Khiljee Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "National Healthcare"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628676,
+      "lat": 23.7710937,
+      "lon": 90.3673116,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "22/20",
+        "addr:postcode": "1207",
+        "addr:street": "Khiljee Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Moon Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628678,
+      "lat": 23.7705867,
+      "lon": 90.3672029,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "21/2-A",
+        "addr:postcode": "1207",
+        "addr:street": "Khiljee Road",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Shandhi Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628681,
+      "lat": 23.7696424,
+      "lon": 90.3666758,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/13",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Ar Rafiyu General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628682,
+      "lat": 23.7693937,
+      "lon": 90.3667499,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "3/13",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "National Diagnostic Complex Specialist Consultant Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628683,
+      "lat": 23.7679755,
+      "lon": 90.367089,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Shanti Cancer Foundation",
+        "addr:housenumber": "5/12",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902628684,
+      "lat": 23.7680359,
+      "lon": 90.3672761,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "5/13, Block # B",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Infertility Care and Research Centre (ICRC)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902632988,
+      "lat": 23.7682547,
+      "lon": 90.3679923,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "5/17, Block # B",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "check_date": "2023-05-06",
+        "internet_access": "no",
+        "name": "BDM Hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902632990,
+      "lat": 23.7684568,
+      "lon": 90.3684338,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "1/20",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Dhaka Institute Of Medical Technology"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633001,
+      "lat": 23.768055,
+      "lon": 90.3620364,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "Madrasa Market",
+        "addr:housenumber": "21/22",
+        "addr:postcode": "1207",
+        "addr:street": "Hazi Chinu Mia Road",
+        "addr:suburb": "Kaderia Madrasa",
+        "amenity": "clinic",
+        "name": "Popular Facio Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633016,
+      "lat": 23.7620671,
+      "lon": 90.362944,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "7/20",
+        "addr:postcode": "1207",
+        "addr:street": "Salimullah Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Sujon Homeo Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633029,
+      "lat": 23.7675674,
+      "lon": 90.3673494,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "6/1",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "name": "Dhaka General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633030,
+      "lat": 23.7681233,
+      "lon": 90.3668804,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "6/11",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "name": "Mononiramoy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633031,
+      "lat": 23.768112,
+      "lon": 90.3668557,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "6/11",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Health Point Diagnostic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633032,
+      "lat": 23.7693062,
+      "lon": 90.3672004,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "3/6",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Thikana Madakashakti O Monorog Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633033,
+      "lat": 23.7699484,
+      "lon": 90.3676436,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/4",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Nabab Sirajuddaula Manasik and Madakasakta Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633034,
+      "lat": 23.7698244,
+      "lon": 90.3677421,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "1/11",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Mediprime Orthopedic & Trauma Consultant Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633037,
+      "lat": 23.7700317,
+      "lon": 90.3677791,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/3",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Unique Medical Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633038,
+      "lat": 23.7698469,
+      "lon": 90.3673259,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/7",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Sarwars Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633040,
+      "lat": 23.769559,
+      "lon": 90.3671144,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "3/15",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Vital Diagnostic Consultant Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633041,
+      "lat": 23.7697568,
+      "lon": 90.3669872,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "2/10",
+        "addr:postcode": "1207",
+        "addr:street": "Humayun Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Zenith Medical Services"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633042,
+      "lat": 23.770711,
+      "lon": 90.3667329,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "21/18",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Jayeeta Nir Medical Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633044,
+      "lat": 23.7708738,
+      "lon": 90.3666821,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "21/17",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "name": "Al Markajul Islami Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633045,
+      "lat": 23.7711531,
+      "lon": 90.3666312,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "21/14",
+        "addr:postcode": "1207",
+        "addr:street": "Babar Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "name": "Makka Madina General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633046,
+      "lat": 23.7770014,
+      "lon": 90.3646591,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "32/1",
+        "addr:postcode": "1207",
+        "addr:street": "Road 3",
+        "addr:suburb": "Shyamoli",
+        "amenity": "clinic",
+        "name": "Advance Healthcare For Women"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6902633048,
+      "lat": 23.7770792,
+      "lon": 90.3648574,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "32",
+        "addr:postcode": "1207",
+        "addr:street": "Road 3",
+        "addr:suburb": "Shyamoli",
+        "amenity": "hospital",
+        "name": "Center For Kidney Disease & Urology Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904624096,
+      "lat": 23.7879777,
+      "lon": 90.4000613,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904643105,
+      "lat": 23.7913861,
+      "lon": 90.4006252,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904719949,
+      "lat": 23.7811065,
+      "lon": 90.3988134,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904724179,
+      "lat": 23.765102,
+      "lon": 90.38271,
+      "tags": {
+        "amenity": "police",
+        "name": "পুলিশ বাক্স",
+        "name:bn": "পুলিশ বাক্স",
+        "name:en": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904756069,
+      "lat": 23.7652546,
+      "lon": 90.3831664,
+      "tags": {
+        "amenity": "police",
+        "emergency": "police_alarm_box",
+        "name": "পুলিশ বাক্স",
+        "name:bn": "পুলিশ বাক্স",
+        "name:en": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904831884,
+      "lat": 23.7642393,
+      "lon": 90.3885465,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2026-01-21",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6904869345,
+      "lat": 23.7777772,
+      "lon": 90.3981362,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6905007317,
+      "lat": 23.7642817,
+      "lon": 90.3891511,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box",
+        "name:en": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6905076745,
+      "lat": 23.7592374,
+      "lon": 90.3838283,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6905208621,
+      "lat": 23.7750414,
+      "lon": 90.3900592,
+      "tags": {
+        "amenity": "police",
+        "name": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6905295060,
+      "lat": 23.767776,
+      "lon": 90.3889805,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2026-05-17",
+        "name": "পুলিশ বক্স",
+        "name:en": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6905385481,
+      "lat": 23.7652867,
+      "lon": 90.3834575,
+      "tags": {
+        "amenity": "police",
+        "name": "পুলিশ বাক্স",
+        "name:bn": "পুলিশ বাক্স",
+        "name:en": "Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6908669784,
+      "lat": 23.7571837,
+      "lon": 90.3619179,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "50/52-C",
+        "addr:postcode": "1207",
+        "addr:street": "Asad Avenue",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "max_level": "2",
+        "min_level": "1",
+        "name": "Dhaka Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6908693911,
+      "lat": 23.7590131,
+      "lon": 90.3647365,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "City Corporation Market, Townhall",
+        "addr:postcode": "1207",
+        "addr:street": "Asad Avenue",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "level": "1",
+        "name": "Ahammed Pharma"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6908693915,
+      "lat": 23.7607539,
+      "lon": 90.3632972,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "778",
+        "addr:postcode": "1207",
+        "addr:street": "Solimulla Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "max_level": "3",
+        "min_level": "1",
+        "name": "Nagar Sastho Kendro"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968431018,
+      "lat": 23.7515285,
+      "lon": 90.3689752,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "68",
+        "addr:postcode": "1207",
+        "addr:street": "Road 15/A, Dhanmondi",
+        "addr:suburb": "Dhanmondhi",
+        "amenity": "hospital",
+        "full_id": "n-1906523",
+        "level": "4",
+        "name": "IBN SINA HOSPITAL",
+        "osm_id": "-1906523"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968431040,
+      "lat": 23.7554874,
+      "lon": 90.3759965,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "4/1A",
+        "addr:postcode": "1209",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "full_id": "n-1906501",
+        "max_level": "8",
+        "min_level": "1",
+        "name": "Bangladesh ENT Hospital",
+        "osm_id": "-1906501"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968431041,
+      "lat": 23.7543571,
+      "lon": 90.3751354,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "8/3",
+        "addr:postcode": "1209",
+        "addr:street": "14",
+        "addr:suburb": "Dhanmondhi",
+        "amenity": "clinic",
+        "full_id": "n-1906500",
+        "healthcare": "clinic",
+        "level": "1",
+        "name": "Farabi General Hospital",
+        "osm_id": "-1906500"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968431043,
+      "lat": 23.753098,
+      "lon": 90.3747474,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "17",
+        "addr:postcode": "1209",
+        "addr:street": "13",
+        "addr:suburb": "Dhanmondhi",
+        "amenity": "clinic",
+        "full_id": "n-1906498",
+        "level": "1",
+        "name": "Dental Solution",
+        "osm_id": "-1906498"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968431066,
+      "lat": 23.7516088,
+      "lon": 90.360352,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "Jafrabad, Pulpar Battola",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "full_id": "n-1906475",
+        "level": "1.5",
+        "name": "Nagar Sastha Kendra",
+        "osm_id": "-1906475"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968431080,
+      "lat": 23.7640576,
+      "lon": 90.3564436,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "195",
+        "addr:postcode": "1207",
+        "addr:street": "3",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906461",
+        "healthcare": "laboratory",
+        "level": "1",
+        "name": "Pro.D. AKM Khairul Islam",
+        "osm_id": "-1906461"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440888,
+      "lat": 23.7631355,
+      "lon": 90.35478,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "4",
+        "addr:postcode": "1207",
+        "addr:street": "11",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906453",
+        "healthcare": "laboratory",
+        "level": "1",
+        "name": "Dr.Md.Najim Uddin",
+        "osm_id": "-1906453"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440889,
+      "lat": 23.7624384,
+      "lon": 90.3554266,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "89",
+        "addr:postcode": "1207",
+        "addr:street": "7",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906452",
+        "healthcare": "laboratory",
+        "level": "2",
+        "name": "Pro.Dr.Md. Mohsin Kawser",
+        "osm_id": "-1906452"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440892,
+      "lat": 23.7650097,
+      "lon": 90.3544283,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "9",
+        "addr:postcode": "1207",
+        "addr:street": "Block A, Nobodoy Housing Society",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906449",
+        "healthcare": "laboratory",
+        "level": "1",
+        "name": "Shishu Shastho Kendro",
+        "osm_id": "-1906449"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440895,
+      "lat": 23.765838,
+      "lon": 90.3569521,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "13",
+        "addr:postcode": "1207",
+        "addr:street": "1, PC Culture Society",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906446",
+        "level": "1",
+        "name": "Mom's Care",
+        "osm_id": "-1906446"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440898,
+      "lat": 23.7662354,
+      "lon": 90.3580087,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "1",
+        "addr:postcode": "1207",
+        "addr:street": "2, Shekhertek, PC Cultural Houshing society",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906443",
+        "healthcare": "laboratory",
+        "level": "1",
+        "name": "Maa Life Care",
+        "osm_id": "-1906443"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440903,
+      "lat": 23.7666636,
+      "lon": 90.358059,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "9",
+        "addr:postcode": "1207",
+        "addr:street": "2",
+        "addr:suburb": "Adabor",
+        "amenity": "clinic",
+        "full_id": "n-1906438",
+        "healthcare": "laboratory",
+        "level": "1",
+        "name": "Dr.Md.Iqbal Hamid",
+        "osm_id": "-1906438"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6968440923,
+      "lat": 23.7659391,
+      "lon": 90.3587636,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "193",
+        "addr:postcode": "1207",
+        "addr:street": "Ring Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "full_id": "n-1906418",
+        "healthcare": "laboratory",
+        "level": "3",
+        "name": "Japan City Dental",
+        "osm_id": "-1906418"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6988056352,
+      "lat": 23.7537554,
+      "lon": 90.4152783,
+      "tags": {
+        "amenity": "hospital",
+        "name": "ল্যাব এইড হসপিটাল লিমিটেড",
+        "name:bn": "ল্যাব এইড হসপিটাল লিমিটেড",
+        "name:en": "Lab Aid Hospital Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6988106648,
+      "lat": 23.7579478,
+      "lon": 90.4173443,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "আইসিডিডিআরবি যক্ষ্মা নির্ণয় ও চিকিৎসা কেন্দ্র",
+        "name:bn": "আইসিডিডিআরবি যক্ষ্মা নির্ণয় ও চিকিৎসা কেন্দ্র",
+        "name:en": "ICDDRB Tuberculosis Screening and Treatment Centre",
+        "operator": "ICDDRB"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7283917085,
+      "lat": 23.7943396,
+      "lon": 90.3533419,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Alok Healthcare"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7285685332,
+      "lat": 23.7662764,
+      "lon": 90.4218973,
+      "tags": {
+        "addr:city": "Rampura, Dhaka",
+        "addr:housenumber": "464",
+        "addr:postcode": "1219",
+        "addr:street": "DIT Road",
+        "addr:unit": "4",
+        "amenity": "clinic",
+        "building": "commercial",
+        "building:material": "brick",
+        "healthcare": "clinic",
+        "name": "Digilab Medical Services Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7847642785,
+      "lat": 23.7927987,
+      "lon": 90.4090338,
+      "tags": {
+        "addr:street": "সড়ক ১৭",
+        "amenity": "police",
+        "name:en": "Police DC Office Gulshan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8317301269,
+      "lat": 23.8126513,
+      "lon": 90.3687034,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2024-12-22",
+        "internet_access": "no",
+        "name": "Prosecution Branch, Mirpur Traffic",
+        "payment:cards": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "no",
+        "payment:debit_cards": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8327153518,
+      "lat": 23.7779718,
+      "lon": 90.3609234,
+      "tags": {
+        "amenity": "police",
+        "name": "Traffic Police Box",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8356460312,
+      "lat": 23.8093239,
+      "lon": 90.3681971,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Mirpur Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8363086015,
+      "lat": 23.8093315,
+      "lon": 90.368216,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Al Hera Diagnostic Pvt. Ltd"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8406878312,
+      "lat": 23.8067582,
+      "lon": 90.3712722,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Save on Healthcare"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8413609905,
+      "lat": 23.8127942,
+      "lon": 90.3686906,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2024-08-08",
+        "internet_access": "no",
+        "name": "Prosecution Branch"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8421896019,
+      "lat": 23.8128222,
+      "lon": 90.3686931,
+      "tags": {
+        "amenity": "police",
+        "check_date": "2025-04-21",
+        "name": "Deputy Police Commissioner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8880370087,
+      "lat": 23.7864509,
+      "lon": 90.4121591,
+      "tags": {
+        "amenity": "clinic",
+        "health_facility:type": "clinic",
+        "healthcare": "clinic",
+        "name": "Banggobondu Community Clinic/Autisom Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8880372948,
+      "lat": 23.7836038,
+      "lon": 90.4094727,
+      "tags": {
+        "amenity": "clinic",
+        "health_facility:type": "clinic",
+        "healthcare": "clinic",
+        "name": "MomotWorldwide Hospice Palliative Care Alliance (WHPCA)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9579204110,
+      "lat": 23.7887947,
+      "lon": 90.3534827,
+      "tags": {
+        "addr:street": "26 দারুস সালাম রোড, ঢাকা 1216",
+        "amenity": "hospital",
+        "description": "Open 24 hours",
+        "name": "National Heart Foundation Research ন্যাশনাল হার্ট ফাউন্ডেশন হসপিটাল",
+        "phone": "02-58054708",
+        "website": "https://nhf.org.bd",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9580169352,
+      "lat": 23.7415663,
+      "lon": 90.3733623,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "75/A",
+        "addr:postcode": "1209",
+        "addr:street": "5/A",
+        "amenity": "hospital",
+        "email": "brgewa@gmail.com",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general",
+        "name": "Oboshorprapto Govt. Employees Hospital",
+        "operator": "Bangladesh Retired Government Employees Welfare Association",
+        "operator:type": "community",
+        "phone": "+880222240144",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9592439277,
+      "lat": 23.7993093,
+      "lon": 90.3547914,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Saik Digital Diagnostic Lab",
+        "opening_hours": "Sa-Th 10:00-21:00; Fr 10:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9592505558,
+      "lat": 23.7993593,
+      "lon": 90.3548709,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Medinet Health Care",
+        "opening_hours": "Sa-Th 09:00-17:00",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9611393565,
+      "lat": 23.8014947,
+      "lon": 90.3544083,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Bangladesh Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9621161925,
+      "lat": 23.7723826,
+      "lon": 90.3646697,
+      "tags": {
+        "addr:housenumber": "155/KA",
+        "addr:street": "PC Culture Housing Society Ltd, Shyamoli, Dhaka-1207",
+        "amenity": "clinic",
+        "description": "Pet Clinic",
+        "name": "Tetlark Petwell Clinic",
+        "name:bn": "টিটলার্ক পেটওয়েল ক্লিনিক",
+        "phone": "01910167091"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9725597132,
+      "lat": 23.7772349,
+      "lon": 90.3678033,
+      "tags": {
+        "amenity": "hospital",
+        "name": "National Institute of Laboratory Medicine & Referral Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9807891113,
+      "lat": 23.7445424,
+      "lon": 90.3850047,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Green View Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9807913077,
+      "lat": 23.7477295,
+      "lon": 90.3858508,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "B K Diagnostic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9807925200,
+      "lat": 23.7431621,
+      "lon": 90.3844252,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Thyroid Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9807941366,
+      "lat": 23.7476963,
+      "lon": 90.3858477,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "DG Lab"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9807941372,
+      "lat": 23.7486616,
+      "lon": 90.3864982,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Dhanmondi Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9807958176,
+      "lat": 23.7432843,
+      "lon": 90.3844725,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "New Mukta Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9811086912,
+      "lat": 23.8002712,
+      "lon": 90.3562897,
+      "tags": {
+        "amenity": "clinic",
+        "name": "PC LAB"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9811264415,
+      "lat": 23.744582,
+      "lon": 90.4139698,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Bangladesh Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9811265398,
+      "lat": 23.7436032,
+      "lon": 90.4153411,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Proshanti Hospital Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9811606429,
+      "lat": 23.7503398,
+      "lon": 90.3870929,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Unihealth Specialised Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10765482520,
+      "lat": 23.7900785,
+      "lon": 90.4197359,
+      "tags": {
+        "addr:housenumber": "House No: 19/20",
+        "addr:street": "House No: 19/20, Rd No 113/A, ঢাকা 1212",
+        "amenity": "hospital",
+        "authentication:phone_call": "55049740",
+        "authentication:phone_call:number": "55049741",
+        "name": "NHN Gulshan Shasthoseba Kendra",
+        "opening_hours": "Mo-Th, Sa, Su 07:30-20:15",
+        "phone": "01762-093815",
+        "website": "https://nhn-dab.org.bd/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11067361245,
+      "lat": 23.7471253,
+      "lon": 90.385587,
+      "tags": {
+        "addr:housenumber": "229",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Vision Eye Hospital",
+        "website": "https://www.visioneyebd.org/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11754803744,
+      "lat": 23.7505983,
+      "lon": 90.4248889,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Meghna Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11828173441,
+      "lat": 23.741501,
+      "lon": 90.3931104,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Module General Hospital, Poribagh Rd Number 2, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834658965,
+      "lat": 23.7442875,
+      "lon": 90.3849571,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Unico Hospitals PLC, Green Rd, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834684953,
+      "lat": 23.7472254,
+      "lon": 90.3924748,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Padma General Hospital, Sonargaon Road, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834701214,
+      "lat": 23.7506802,
+      "lon": 90.3872005,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "SIBL Foundation Hospital, Fattah Plaza, Panthapath, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834703012,
+      "lat": 23.7503909,
+      "lon": 90.3887485,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Platinum Hospital Limited, Panthapath, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834727902,
+      "lat": 23.7425856,
+      "lon": 90.3844798,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Mukul Dental Clinic, Hospital, Green Square Road, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834742028,
+      "lat": 23.7465086,
+      "lon": 90.3858871,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Green Life Medical College Hospital, Bir Uttam Shafiullah Sarak, Green Rd, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834749924,
+      "lat": 23.7458217,
+      "lon": 90.3863444,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Reliance General & Renal Hospital, Corner, Green Rd, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11834760356,
+      "lat": 23.7421348,
+      "lon": 90.3846381,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Labid hospital Dhanmondi, Hospital, Green Square Road, Dhaka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11928192988,
+      "lat": 23.7522205,
+      "lon": 90.38069,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Apollo Hospital Information Center, Health consultant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11928209106,
+      "lat": 23.7607196,
+      "lon": 90.3892703,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Brain and Mind Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11936872273,
+      "lat": 23.7762029,
+      "lon": 90.3957478,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Universal Medical College Hospital Ltd."
+      }
+    },
+    {
+      "type": "node",
+      "id": 11939542170,
+      "lat": 23.777347,
+      "lon": 90.3996036,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Center for Hearing and Speech for Children (SAHIC)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11942056183,
+      "lat": 23.7653464,
+      "lon": 90.4006152,
+      "tags": {
+        "amenity": "police",
+        "name": "Tejgaon Industrial Area Police Station"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11947042146,
+      "lat": 23.8089826,
+      "lon": 90.3672254,
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2026-07-01",
+        "healthcare": "hospital",
+        "name": "DR. AZMAL HOSPITAL LTD."
+      }
+    },
+    {
+      "type": "node",
+      "id": 11947045499,
+      "lat": 23.8090463,
+      "lon": 90.3674567,
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2025-02-11",
+        "healthcare": "hospital",
+        "name": "AALOK HEALTHCARE",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11948456388,
+      "lat": 23.7828183,
+      "lon": 90.3686637,
+      "tags": {
+        "amenity": "police",
+        "name": "PBI Dhaka North Metro"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949302142,
+      "lat": 23.8105981,
+      "lon": 90.3677863,
+      "tags": {
+        "amenity": "clinic",
+        "check_date": "2025-01-19",
+        "name": "Mery Stops",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949305051,
+      "lat": 23.8146417,
+      "lon": 90.3663085,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Novo Health Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949327413,
+      "lat": 23.8116068,
+      "lon": 90.3675655,
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2025-02-15",
+        "name": "DigiLab",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949344440,
+      "lat": 23.7875593,
+      "lon": 90.3883121,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Community Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949518560,
+      "lat": 23.7907491,
+      "lon": 90.3879195,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Combind Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949523279,
+      "lat": 23.7904834,
+      "lon": 90.3879473,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Helal Health Diagnostic Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949558333,
+      "lat": 23.7918117,
+      "lon": 90.3880948,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Digilab Medical Service"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949560880,
+      "lat": 23.7916112,
+      "lon": 90.3880842,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Habib ENT"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949565710,
+      "lat": 23.7915967,
+      "lon": 90.3880869,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Seba Dental Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949566940,
+      "lat": 23.7919055,
+      "lon": 90.3880932,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Hasan Dental Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949581794,
+      "lat": 23.7917005,
+      "lon": 90.3881016,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Trust Diagnostic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949582352,
+      "lat": 23.7916258,
+      "lon": 90.3880804,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Rainbow"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949587078,
+      "lat": 23.7920882,
+      "lon": 90.3881102,
+      "tags": {
+        "amenity": "clinic",
+        "name": "NR Health Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11949596314,
+      "lat": 23.7925294,
+      "lon": 90.3880681,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Bhai Bhai Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11950099974,
+      "lat": 23.7931631,
+      "lon": 90.3881256,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Inova Diagnostic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11950101849,
+      "lat": 23.7930808,
+      "lon": 90.3881652,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Health Aid Physio"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11950131198,
+      "lat": 23.7932343,
+      "lon": 90.3881276,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Health Physiotheraphy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11950132764,
+      "lat": 23.7935533,
+      "lon": 90.3882308,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Saad Dental"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11951688104,
+      "lat": 23.7467689,
+      "lon": 90.4031952,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Holy Family Red Crescent Medical College Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11951698340,
+      "lat": 23.7480291,
+      "lon": 90.398816,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Abeer General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11951698356,
+      "lat": 23.7447925,
+      "lon": 90.4022794,
+      "tags": {
+        "amenity": "police",
+        "name": "Bangladesh Police Officers Mess"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11951716571,
+      "lat": 23.7477468,
+      "lon": 90.3999755,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Memory Medical Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11953652641,
+      "lat": 23.7402936,
+      "lon": 90.4054815,
+      "tags": {
+        "amenity": "police",
+        "name": "Dhaka Police Superintendent Bus Building"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957626014,
+      "lat": 23.7849606,
+      "lon": 90.3673676,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Fatema Ma o Shishu General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957790373,
+      "lat": 23.7911092,
+      "lon": 90.4015599,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Square hospital Consultation and Diagnostic centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957949949,
+      "lat": 23.7908189,
+      "lon": 90.4038556,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "MALAYSIA CLINIC"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11962958198,
+      "lat": 23.79072,
+      "lon": 90.4041559,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "BANGKOK HOSPITAL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11963009730,
+      "lat": 23.7906122,
+      "lon": 90.4052548,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Anwar khan modern diagnostic center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11978997959,
+      "lat": 23.7632521,
+      "lon": 90.3615787,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Mohammadpur Swasthoseba Kendra"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11986069245,
+      "lat": 23.79111,
+      "lon": 90.3660515,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Medihome Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11992109571,
+      "lat": 23.7901964,
+      "lon": 90.4102668,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Sara Medical Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11993425026,
+      "lat": 23.7792818,
+      "lon": 90.3682136,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Monira General Hospitl"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11994731835,
+      "lat": 23.7869415,
+      "lon": 90.3774781,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Green Specialized Hospital (Pvt. Ltd.)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11994837925,
+      "lat": 23.7920788,
+      "lon": 90.3748501,
+      "tags": {
+        "healthcare": "clinic",
+        "name": "Child Aid Diagnostics & Consultant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11997699250,
+      "lat": 23.7666102,
+      "lon": 90.3584819,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "SP Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11997829804,
+      "lat": 23.7671267,
+      "lon": 90.3583615,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Al Chemi Medical center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12009432533,
+      "lat": 23.7517521,
+      "lon": 90.3861532,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Retina Glaucoma Center & Superspecialty Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12009447140,
+      "lat": 23.7555416,
+      "lon": 90.3762006,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh ENT Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12012260642,
+      "lat": 23.7516289,
+      "lon": 90.3683414,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Neuro ICU, IBN SINA HOSPITAL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12012276822,
+      "lat": 23.7504102,
+      "lon": 90.3698921,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh Medical College Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12014800180,
+      "lat": 23.7500283,
+      "lon": 90.3686964,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Rainbow Heart Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12014805277,
+      "lat": 23.7538137,
+      "lon": 90.3657717,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al-Noor Eye Hospital, Hospita"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12022698666,
+      "lat": 23.7520448,
+      "lon": 90.3580386,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al Noor Eye Hospital ( Permanent Building )"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12022700215,
+      "lat": 23.7532193,
+      "lon": 90.3657454,
+      "tags": {
+        "amenity": "police",
+        "name": "Mohammadpur RAB Office"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12033287068,
+      "lat": 23.7484001,
+      "lon": 90.4055951,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Ad-Din Medical College Hospital ~ MaghBazar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12033292250,
+      "lat": 23.743836,
+      "lon": 90.4136944,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Malibag Dental Clinic, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12033292320,
+      "lat": 23.7457131,
+      "lon": 90.404659,
+      "tags": {
+        "amenity": "police",
+        "name": "Ramna Model Police Station"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12033297988,
+      "lat": 23.7488457,
+      "lon": 90.4052352,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Ad-din Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12033300797,
+      "lat": 23.7493456,
+      "lon": 90.4082094,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Health Fair Bangladesh, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12033313506,
+      "lat": 23.7431218,
+      "lon": 90.4137924,
+      "tags": {
+        "amenity": "police",
+        "name": "CID Headquarters"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12039836012,
+      "lat": 23.7435196,
+      "lon": 90.4160757,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "BNK Hospital Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12039837605,
+      "lat": 23.740831,
+      "lon": 90.4192603,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "The Barakah General Hospital Limited,"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12039846875,
+      "lat": 23.7467384,
+      "lon": 90.4097431,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Surya Hasi Vaccination Centre, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12041416156,
+      "lat": 23.7415784,
+      "lon": 90.4173307,
+      "tags": {
+        "amenity": "police",
+        "name": "Shafiqul Islam police, Carabinieri police"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12041436705,
+      "lat": 23.7400265,
+      "lon": 90.418235,
+      "tags": {
+        "amenity": "police",
+        "name": "Rajarbagh Police Lines, State Police"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12045840463,
+      "lat": 23.7485728,
+      "lon": 90.4179434,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Urban Health Center, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12045849168,
+      "lat": 23.7488834,
+      "lon": 90.4179961,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Naureen Medical Hall, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12045964910,
+      "lat": 23.7490817,
+      "lon": 90.4209318,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Khidmah Eye Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12052339598,
+      "lat": 23.7468173,
+      "lon": 90.4198833,
+      "tags": {
+        "amenity": "police",
+        "name": "Shahjahanpur Thana, State police"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12056911932,
+      "lat": 23.7584613,
+      "lon": 90.3850061,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Ispahani Islamia Eye Institute and Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12056943177,
+      "lat": 23.7530278,
+      "lon": 90.3817096,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "18/F",
+        "addr:postcode": "1205",
+        "addr:street": "Pantha Path",
+        "amenity": "hospital",
+        "email": "info@squarehospital.com",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "level": "0",
+        "name": "স্কয়ার হাসপাতাল",
+        "name:en": "Square Hospital",
+        "operator": "Square Pharmaceuticals",
+        "operator:type": "private",
+        "phone": "+8809610010616",
+        "website": "http://www.squarehospital.com/",
+        "wheelchair": "yes",
+        "wikidata": "Q50038776",
+        "wikipedia": "en:Square Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12056962192,
+      "lat": 23.7758365,
+      "lon": 90.4092852,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Institute of Diseases of the Chest & Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12056962193,
+      "lat": 23.7757493,
+      "lon": 90.4057842,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "jaitiyo jolatonko protiroth o niyotnron kendro"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12057002486,
+      "lat": 23.8048569,
+      "lon": 90.4155845,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "United Hospital Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12057002487,
+      "lat": 23.780205,
+      "lon": 90.4063999,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Oreo DentalSergery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12078089391,
+      "lat": 23.7950221,
+      "lon": 90.4008254,
+      "tags": {
+        "amenity": "police",
+        "name": "Banani Police Outpost,Police station"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12196803239,
+      "lat": 23.8118078,
+      "lon": 90.3485806,
+      "tags": {
+        "addr:suburb": "Bashpotti Slum",
+        "amenity": "clinic",
+        "capacity:persons": "20",
+        "name": "Radda HmSfp centre",
+        "source": "DhakaThrive_Survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12497863699,
+      "lat": 23.7664643,
+      "lon": 90.3480626,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Paramount Hospital And Diagnostic Center, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500465956,
+      "lat": 23.7780669,
+      "lon": 90.360447,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh Spine And Orthopaedic Hospital -BSOH, General hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500514538,
+      "lat": 23.7781845,
+      "lon": 90.3602135,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "MONONIRAMOY Psychiatric Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500524041,
+      "lat": 23.7722725,
+      "lon": 90.3667623,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Islamia Mental Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500524042,
+      "lat": 23.7737593,
+      "lon": 90.3662741,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Dhaka Trauma Center And Specialised Orthopedic Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500525024,
+      "lat": 23.7695992,
+      "lon": 90.3676276,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh Trauma Specialized Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500528342,
+      "lat": 23.7729342,
+      "lon": 90.3670524,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Ashiq spelalista Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12500528723,
+      "lat": 23.768438,
+      "lon": 90.3686407,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Remedy Care Hospital Limited, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12514058862,
+      "lat": 23.7805645,
+      "lon": 90.3592268,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Lalmatia Shishu Hospital, Hospital",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12514065177,
+      "lat": 23.7728827,
+      "lon": 90.3693256,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh Shishu Hospital And Institute"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12518126187,
+      "lat": 23.7840522,
+      "lon": 90.3518566,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bangladesh Institute of Dermatology STD And AIDS, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12666787705,
+      "lat": 23.7485932,
+      "lon": 90.3697246,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "59, Delvistaa Fuljhuri, Level: 11",
+        "addr:postcode": "1209",
+        "addr:street": "Satmasjid Road, Dhanmondi",
+        "amenity": "doctors",
+        "email": "info@drlinaskinclinic.com",
+        "healthcare": "clinic",
+        "healthcare:speciality": "dermatology",
+        "level": "11",
+        "mobile": "+8801767354865",
+        "name": "Dr. Lina's Skin & Aesthetics",
+        "opening_hours": "Mo-Su 10:30-19:30",
+        "website": "https://drlinaskinclinic.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12809436001,
+      "lat": 23.808181,
+      "lon": 90.3821496,
+      "tags": {
+        "addr:housenumber": "6/1",
+        "addr:postcode": "1216",
+        "amenity": "hospital",
+        "contact:facebook": "OGSBHospital",
+        "email": "ogsbhospital@yahoo.com",
+        "name": "OGSB HOSPITAL ওজিএসবি হাসপাতাল",
+        "opening_hours": "24/7",
+        "phone": "01762044348",
+        "website": "https://ogsbh-irch.ac.bd"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13085544660,
+      "lat": 23.7849601,
+      "lon": 90.3587307,
+      "tags": {
+        "addr:suburb": "Kalyanpur Pora Bostee",
+        "amenity": "clinic",
+        "capacity:persons": "10",
+        "healthcare": "clinic",
+        "name": "PHC Medical and Dental Clinic",
+        "opening_hours": "Mo-Su 10:00-13:00,17:00-22:00",
+        "source": "DhakaThrive_Survey",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13148938934,
+      "lat": 23.7984012,
+      "lon": 90.4161215,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "UN House",
+        "addr:postcode": "1212",
+        "addr:street": "House 1, Road 88, Gulshan-2",
+        "air_conditioning": "yes",
+        "amenity": "clinic",
+        "check_date": "2025-09-17",
+        "email": "dhakaha@iom.int",
+        "fax": "+88028817701",
+        "healthcare": "clinic",
+        "level": "1",
+        "mobile": "+8801713481798",
+        "name": "International Organization of Migrarion (IOM)",
+        "opening_hours": "Su-Th 08:30-17:30",
+        "payment:cash": "yes",
+        "phone": "+8801777761309",
+        "short_name": "IOM",
+        "website": "https://bangladesh.iom.int/",
+        "wheelchair": "yes",
+        "wikidata": "Q472311",
+        "wikipedia": "en:International Organization for Migration"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13251980765,
+      "lat": 23.7882071,
+      "lon": 90.3470998,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Sorkari Bohi:Bivagio Dispensary, Government hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13258020399,
+      "lat": 23.7885153,
+      "lon": 90.3536692,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Heart Foundation, Heart Hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13260875280,
+      "lat": 23.7992345,
+      "lon": 90.3551563,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Zakia memorial Hospital LTD, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13260925170,
+      "lat": 23.7975926,
+      "lon": 90.3540994,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "B.M. Hospital, Hospital",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13260947910,
+      "lat": 23.7993511,
+      "lon": 90.355491,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bushra Clinic, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13260951322,
+      "lat": 23.7992472,
+      "lon": 90.3548049,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "SuperCare Hospital And Trauma Center, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13264812895,
+      "lat": 23.7911556,
+      "lon": 90.387635,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Combined Care Hospital LTD, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13264860476,
+      "lat": 23.7993964,
+      "lon": 90.3819769,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Homeopathic Charitable Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13264876696,
+      "lat": 23.8064718,
+      "lon": 90.367232,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "National Healthcare Network, Ibrahim General Hospital, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13266817855,
+      "lat": 23.8080055,
+      "lon": 90.3678648,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "FSCD Burn Unite Hospital, Hospital",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13266847797,
+      "lat": 23.7990528,
+      "lon": 90.3879243,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Dhaka Dental College And Hospital, Government hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13266859615,
+      "lat": 23.7995461,
+      "lon": 90.3525702,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Newton maternity clinic, Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13266865265,
+      "lat": 23.8073458,
+      "lon": 90.370032,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Radda MCH-FP Centre (Mirpur-10), Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13266871699,
+      "lat": 23.8075607,
+      "lon": 90.370015,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Government Outdoor Dispensary mirpur 10 (GPD), Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13294599001,
+      "lat": 23.7631641,
+      "lon": 90.42027,
+      "tags": {
+        "addr:housenumber": "381/A",
+        "addr:postcode": "1219",
+        "addr:street": "West Rampura, DIT Road",
+        "amenity": "clinic",
+        "name": "Delta Health Care, Rampura Limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13312837594,
+      "lat": 23.7726957,
+      "lon": 90.3647961,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Shefa General Hospital & Diagnostic Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13692351087,
+      "lat": 23.8070931,
+      "lon": 90.3686292,
+      "tags": {
+        "amenity": "police",
+        "name": "মিরপুর 10 পুলিশ বক্স"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13813786616,
+      "lat": 23.8097528,
+      "lon": 90.3677176,
+      "tags": {
+        "amenity": "clinic",
+        "name": "আলোক ডায়াগনোস্টিক সেন্টার"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13849726001,
+      "lat": 23.773921,
+      "lon": 90.3617969,
+      "tags": {
+        "addr:housenumber": "2/1",
+        "addr:postcode": "1207",
+        "addr:street": "রিং রোড",
+        "amenity": "hospital",
+        "check_date": "2026-05-19",
+        "check_date:opening_hours": "2026-05-19",
+        "healthcare": "hospital",
+        "name": "Dhaka Central International Medical College & Hospital (Building 02)",
+        "opening_hours": "24/7",
+        "phone": "+8809610910651",
+        "website": "https://dcimch.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13954370219,
+      "lat": 23.7518688,
+      "lon": 90.385745,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "77",
+        "addr:postcode": "1215",
+        "addr:street": "পান্থপথ",
+        "amenity": "hospital",
+        "email": "info@brbhospital.com",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "level": "0",
+        "name": "BRB Hospital",
+        "operator": "BRB Group",
+        "operator:type": "private",
+        "phone": "10647",
+        "website": "https://brbhospital.com",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14081458202,
+      "lat": 23.7764692,
+      "lon": 90.3628399,
+      "tags": {
+        "addr:street": "tazim2",
+        "amenity": "hospital",
+        "name": "Bangladesh Specialized Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14109866201,
+      "lat": 23.7456512,
+      "lon": 90.3853461,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:street": "গ্রীন রোড",
+        "amenity": "hospital",
+        "check_date": "2026-08-18",
+        "healthcare": "hospital",
+        "name": "Labaid Cancer Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14120614180,
+      "lat": 23.7673265,
+      "lon": 90.35718,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:country": "BD",
+        "addr:floor": "3",
+        "addr:housenumber": "9",
+        "addr:postcode": "1207",
+        "addr:quarter": "Shekhertek",
+        "addr:street": "Road 5",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "clinic",
+        "branch": "Head office",
+        "contact:facebook": "https://www.facebook.com/chumwellnessofficial",
+        "contact:instagram": "https://www.instagram.com/chum_wellness/",
+        "contact:linkedin": "https://www.linkedin.com/company/chumwellness",
+        "contact:whatsapp": "+880 1739-000501",
+        "contact:youtube": "https://www.youtube.com/@chumwellness",
+        "email": "info@chumwellness.com",
+        "healthcare": "clinic",
+        "healthcare:speciality": "psychiatry;child_psychiatry;psychotherapy",
+        "language:bn": "yes",
+        "language:en": "yes",
+        "name": "Chum Wellness",
+        "name:bn": "চাম ওয়েলনেস",
+        "name:en": "Chum Wellness",
+        "opening_hours": "Mo-Su 08:00-03:00",
+        "operator": "Chum Wellness",
+        "operator:type": "private",
+        "phone": "+880 1739-000501",
+        "website": "https://chumwellness.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14138630769,
+      "lat": 23.7521649,
+      "lon": 90.3850232,
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "44/7",
+        "addr:postcode": "1205",
+        "addr:street": "পান্থপথ",
+        "air_conditioning": "yes",
+        "amenity": "clinic",
+        "contact:facebook": "https://www.facebook.com/dhakafertility",
+        "contact:instagram": "https://www.instagram.com/dhakafertility",
+        "description": "Dhaka Fertility Center (DFC) in Panthapath is a top fertility clinic in BD. Led by Prof. Dr. Maruf Siddiqui, we offer advanced IVF, ICSI, IUI & infertility treatments. Experience compassionate care to build your family. Book your consultation today!",
+        "email": "info@dhakafertility.com",
+        "healthcare": "clinic",
+        "healthcare:speciality": "fertility;clinical_pathology;blood_check;gynaecology",
+        "image": "https://dhakafertility.com/wp-content/uploads/2025/03/DFC-LOGO-1.png",
+        "mobile": "+8801794631222",
+        "name": "Dhaka Fertility Center",
+        "name:bn": "ঢাকা ফার্টিলিটি সেন্টার",
+        "opening_hours": "Sat - Thus 3.30 PM to 9PM",
+        "phone": "+8801311925510",
+        "short_name": "DFC",
+        "website": "https://dhakafertility.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14150090401,
+      "lat": 23.7689902,
+      "lon": 90.3686924,
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2026-09-03",
+        "healthcare": "hospital",
+        "name": "পপুলার ডায়াগনস্টিক সেন্টার"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14162005001,
+      "lat": 23.7457587,
+      "lon": 90.3726937,
+      "tags": {
+        "amenity": "hospital",
+        "internet_access": "wlan",
+        "name": "IBN SINA TRUST (supply chain management)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14208122401,
+      "lat": 23.7590444,
+      "lon": 90.4183168,
+      "tags": {
+        "addr:postcode": "1219",
+        "addr:street": "ডি আই টি সড়ক",
+        "amenity": "hospital",
+        "contact:facebook": "blhlbd",
+        "email": "info@blhlbd.com",
+        "name": "বেটার লাইফ হসপিটাল",
+        "name:en": "Better Life Hospital",
+        "opening_hours": "24/7",
+        "phone": "09678786787;09639786786",
+        "website": "https://blhlbd.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14208132501,
+      "lat": 23.7511783,
+      "lon": 90.413265,
+      "tags": {
+        "addr:housenumber": "479",
+        "addr:postcode": "1217",
+        "addr:street": "DIT Road",
+        "amenity": "hospital",
+        "email": "ibnsinamalibagh@gmail.com",
+        "name": "ইবনে সিনা ডায়াগনস্টিক ও পরামর্শ কেন্দ্র, মালিবাগ",
+        "name:en": "Ibn Sina Diagnostic and Consultation Center, Malibagh",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "phone": "09610009611",
+        "website": "http://www.ibnsinatrust.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14246337224,
+      "lat": 23.7420536,
+      "lon": 90.3737812,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Liver Gastric Colorectal Specialized Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14247677134,
+      "lat": 23.7456777,
+      "lon": 90.3721014,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Women and Children's General Hospital"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14247677161,
+      "lat": 23.7461693,
+      "lon": 90.3716901,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Justice Amin Ahmed Charity Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14252772900,
+      "lat": 23.7493689,
+      "lon": 90.3690051,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Apollo Clinic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14252785320,
+      "lat": 23.7504866,
+      "lon": 90.3682297,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Sikder Medical Hall"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14252785346,
+      "lat": 23.7516843,
+      "lon": 90.3678435,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "IBN Sina (Building 6)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14252785351,
+      "lat": 23.7516043,
+      "lon": 90.3674196,
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Akij Insaf Diagnostic and Consultation Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14259291964,
+      "lat": 23.7552767,
+      "lon": 90.364001,
+      "tags": {
+        "amenity": "police",
+        "name": "Mohammadpur Police Station"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14286743952,
+      "lat": 23.7405846,
+      "lon": 90.3830706,
+      "tags": {
+        "amenity": "police",
+        "name": "Dhanmondi 3 Police Box"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14301737401,
+      "lat": 23.8045783,
+      "lon": 90.4156245,
+      "tags": {
+        "addr:housenumber": "Plot 15",
+        "addr:street": "Road 71",
+        "amenity": "hospital",
+        "check_date": "2026-10-20",
+        "email": "info@continental.health",
+        "healthcare": "hospital",
+        "name": "Continental Hospital",
+        "phone": "10666;+880 9-6667-10666;+8802222262466",
+        "website": "https://continental.health/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 23780888,
+      "center": {
+        "lat": 23.804696,
+        "lon": 90.4157346
+      },
+      "tags": {
+        "addr:city": "dhaka, bangladesh",
+        "addr:housenumber": "plot 15",
+        "addr:postcode": "1212",
+        "addr:street": "Road 71",
+        "amenity": "hospital",
+        "check_date": "2026-10-20",
+        "email": "info@continental.health",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "mobile": "+880 9-6667-10666;10666;+8802222262466",
+        "name": "কন্টিনেন্টাল হাসপাতাল",
+        "name:bn": "ইউনাইটেড হাসপাতাল",
+        "name:en": "Continental Hospital",
+        "website": "https://continental.health/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 24820900,
+      "center": {
+        "lat": 23.7914561,
+        "lon": 90.4201115
+      },
+      "tags": {
+        "addr:city": "Gulshan 2",
+        "addr:housenumber": "House 5",
+        "addr:postcode": "1212",
+        "addr:street": "Road 104",
+        "amenity": "hospital",
+        "building": "hospital",
+        "building:condition": "good",
+        "building:levels": "6",
+        "building:material": "brick",
+        "building:soft_storey": "no",
+        "healthcare": "hospital",
+        "name": "Z.H. Sikder W.M.C. General and Cardiac Hospital",
+        "source": "Data4Action BDRCS / Red Cross"
+      }
+    },
+    {
+      "type": "way",
+      "id": 223102062,
+      "center": {
+        "lat": 23.7524666,
+        "lon": 90.3854037
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "hospital",
+        "name": "Shomrita Pvt Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 262506884,
+      "center": {
+        "lat": 23.7441625,
+        "lon": 90.3720419
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1209",
+        "addr:street": "Road 8A",
+        "amenity": "hospital",
+        "building": "yes",
+        "emergency": "yes",
+        "name": "Northern International Medical College & Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 262513599,
+      "center": {
+        "lat": 23.745292,
+        "lon": 90.3723976
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housename": "IBN Sina",
+        "addr:housenumber": "House 48",
+        "addr:postcode": "1209",
+        "addr:street": "Dhanmondi 9A",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:levels": "7",
+        "check_date": "2026-11-15",
+        "check_date:opening_hours": "2026-10-07",
+        "healthcare": "hospital",
+        "name": "IBN Sina Diagonistic and Imaging Centre",
+        "opening_hours": "Mo-Su 07:00-23:30",
+        "phone": "+88 02 9126625-6, +8801717-351631, +880 1844-141708, 10615",
+        "website": "https://www.ibnsinatrust.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 262527470,
+      "center": {
+        "lat": 23.7415328,
+        "lon": 90.3749526
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "name": "Medinova Medical Services"
+      }
+    },
+    {
+      "type": "way",
+      "id": 263802748,
+      "center": {
+        "lat": 23.7530224,
+        "lon": 90.381634
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "18/F",
+        "addr:postcode": "1205",
+        "addr:street": "পান্থপথ",
+        "amenity": "hospital",
+        "building": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "স্কয়ার হাসপাতাল",
+        "name:en": "Square Hospitals",
+        "wheelchair": "yes",
+        "wikidata": "Q65064808",
+        "wikipedia": "bn:স্কয়ার হাসপাতাল"
+      }
+    },
+    {
+      "type": "way",
+      "id": 263804514,
+      "center": {
+        "lat": 23.7794807,
+        "lon": 90.379412
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "name": "Lions Eye Hospital",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 263804515,
+      "center": {
+        "lat": 23.7746644,
+        "lon": 90.3694924
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1207",
+        "amenity": "hospital",
+        "building": "yes",
+        "healthcare": "hospital",
+        "name": "জাতীয় চক্ষুবিজ্ঞান ইনিস্টিটিউট এবং হাসপাতাল",
+        "name:bn": "জাতীয় চক্ষু বিজ্ঞান ইনস্টিটিউট",
+        "name:en": "National Institute of Ophthalmology & Hospital (NIOH)",
+        "opening_hours": "Sa-Su 08:00-14:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 295582366,
+      "center": {
+        "lat": 23.7757792,
+        "lon": 90.4094519
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল",
+        "name:en": "National Institute of Diseases of the Chest and Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 296574025,
+      "center": {
+        "lat": 23.759143,
+        "lon": 90.3901589
+      },
+      "tags": {
+        "addr:street": "Airport Road",
+        "amenity": "hospital",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "name": "Al Razi Hospital Complex",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "way",
+      "id": 296574308,
+      "center": {
+        "lat": 23.7590491,
+        "lon": 90.3902481
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al RAzi Hospital Building"
+      }
+    },
+    {
+      "type": "way",
+      "id": 296578259,
+      "center": {
+        "lat": 23.7473204,
+        "lon": 90.3924979
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Padma General Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 296797390,
+      "center": {
+        "lat": 23.7405962,
+        "lon": 90.3952877
+      },
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "PG Outdoor"
+      }
+    },
+    {
+      "type": "way",
+      "id": 297302859,
+      "center": {
+        "lat": 23.7424124,
+        "lon": 90.3960807
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "PG Nursing Department"
+      }
+    },
+    {
+      "type": "way",
+      "id": 297679911,
+      "center": {
+        "lat": 23.7729549,
+        "lon": 90.368611
+      },
+      "tags": {
+        "addr:street": "সৈয়দ মাহবুব মোর্শেদ এভিনিউ",
+        "amenity": "hospital",
+        "building": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "ঢাকা শিশু হাসপাতাল",
+        "name:en": "Dhaka Pediatric Hospital",
+        "name:ru": "Дхака Детский Хоспитал",
+        "opening_hours": "24/7",
+        "wheelchair": "yes",
+        "wikidata": "Q17064609",
+        "wikimedia_commons": "Category:Dhaka Shishu Hospital",
+        "wikipedia": "en:Dhaka Shishu Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 297768166,
+      "center": {
+        "lat": 23.80439,
+        "lon": 90.363105
+      },
+      "tags": {
+        "amenity": "police",
+        "building": "yes",
+        "name": "Mirpur Model Thana",
+        "name:bn": "মিরপুর মডেল থানা",
+        "note": "I am using Imagery Offset here. Download \"imagery_offset_db\" from JOSM Plugin list and find the stored offset. Also, everything is drawn by cross checking between the source imageries.",
+        "operator": "Dhaka Metropolitan Police",
+        "source": "Bing, ESRI, Digital Globe +Vivid;local knowledge",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "way",
+      "id": 299229532,
+      "center": {
+        "lat": 23.7492008,
+        "lon": 90.3862299
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "167/B",
+        "addr:street": "Green Road",
+        "amenity": "hospital",
+        "building": "yes",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Comfort Hospital;Comfort Diagnostic Center",
+        "phone": "+88 02 8124990",
+        "source": "http://www.comfortbd.com/",
+        "website": "http://www.comfortbd.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 299284344,
+      "center": {
+        "lat": 23.7431596,
+        "lon": 90.3827168
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "ophthalmology",
+        "name": "Harun Eye Foundation Hospital",
+        "name:bn": "হারুন আই ফাউন্ডেশন হাসপাতাল",
+        "opening_hours": "24/7",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 302573049,
+      "center": {
+        "lat": 23.7657296,
+        "lon": 90.3644653
+      },
+      "tags": {
+        "addr:city": "Mohammadpur, Dhaka",
+        "addr:housenumber": "2/8, Block # C",
+        "addr:postcode": "1207",
+        "addr:street": "Tajmahal Road",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Bushra Dental Clinic"
+      }
+    },
+    {
+      "type": "way",
+      "id": 305109465,
+      "center": {
+        "lat": 23.7731098,
+        "lon": 90.3707808
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:country": "BD",
+        "addr:street": "Agargaon Road",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:levels": "2",
+        "healthcare": "hospital",
+        "name": "National Institute of Traumatology and Orthopaedic Rehabilitation"
+      }
+    },
+    {
+      "type": "way",
+      "id": 305117870,
+      "center": {
+        "lat": 23.7731594,
+        "lon": 90.369551
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:country": "BD",
+        "addr:street": "Agargaon Road",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:levels": "2",
+        "healthcare": "hospital",
+        "name": "National Institute of Traumatology and Orthopaedic Rehabilitation"
+      }
+    },
+    {
+      "type": "way",
+      "id": 305118924,
+      "center": {
+        "lat": 23.7727764,
+        "lon": 90.3700561
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:country": "BD",
+        "addr:street": "Agargaon Road",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:levels": "2",
+        "healthcare": "hospital",
+        "name": "National Institute of Traumatology and Orthopaedic Rehabilitation"
+      }
+    },
+    {
+      "type": "way",
+      "id": 323098339,
+      "center": {
+        "lat": 23.7446962,
+        "lon": 90.3711552
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "name": "Northern Medical College & Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 323600522,
+      "center": {
+        "lat": 23.7970301,
+        "lon": 90.4243521
+      },
+      "tags": {
+        "amenity": "fire_station",
+        "building": "yes",
+        "name": "Fire Service and Civil Defence Station Baridhara"
+      }
+    },
+    {
+      "type": "way",
+      "id": 323600523,
+      "center": {
+        "lat": 23.797444,
+        "lon": 90.4240095
+      },
+      "tags": {
+        "amenity": "police",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 326136440,
+      "center": {
+        "lat": 23.7534695,
+        "lon": 90.4078418
+      },
+      "tags": {
+        "addr:street": "Green way, Moghbazar",
+        "amenity": "hospital",
+        "building": "hospital",
+        "building:condition": "average",
+        "building:levels": "4",
+        "building:material": "brick",
+        "name": "Nagor Health Care"
+      }
+    },
+    {
+      "type": "way",
+      "id": 326624837,
+      "center": {
+        "lat": 23.7434126,
+        "lon": 90.3701972
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "check_date": "2024-07-01",
+        "name": "Marie Stopes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 337808705,
+      "center": {
+        "lat": 23.7772189,
+        "lon": 90.3994446
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1212",
+        "amenity": "hospital",
+        "building": "hospital",
+        "building:levels": "5",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "name": "SAHIC"
+      }
+    },
+    {
+      "type": "way",
+      "id": 344865244,
+      "center": {
+        "lat": 23.7432772,
+        "lon": 90.3842083
+      },
+      "tags": {
+        "addr:city": "Dhanmondi, Dhaka",
+        "addr:postcode": "1205",
+        "addr:street": "Road 5",
+        "amenity": "hospital",
+        "building": "hospital",
+        "building:levels": "6",
+        "healthcare": "hospital",
+        "name": "সেন্ট্রাল হসপিটাল লিমিটেড",
+        "name:en": "Central Hospital Limited",
+        "opening_hours": "24/7",
+        "phone": "+88029660015"
+      }
+    },
+    {
+      "type": "way",
+      "id": 345170862,
+      "center": {
+        "lat": 23.7914295,
+        "lon": 90.4153295
+      },
+      "tags": {
+        "amenity": "police",
+        "building": "yes",
+        "name": "Gulshan Police Station"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367202089,
+      "center": {
+        "lat": 23.8044657,
+        "lon": 90.3780544
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1216",
+        "addr:street": "Mirpur road-14",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "ইউনানি ও আয়ুর্বেদিক মেডিক্যাল কলেজ ও হাসপাতাল",
+        "name:bn": "ইউনানি ও আয়ুর্বেদিক মেডিক্যাল কলেজ ও হাসপাতাল",
+        "name:en": "Unani and Ayrbedic medical college and hospital",
+        "note": "very low cost for herbal treatment. there is a also facility for cholera treatment",
+        "opening_hours": "Sa-Th 08:00-14:00",
+        "operator": "govt.",
+        "website": "https://www.guamc.edu.bd/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367207878,
+      "center": {
+        "lat": 23.8029807,
+        "lon": 90.379825
+      },
+      "tags": {
+        "addr:city": "DHAKA",
+        "addr:postcode": "1216",
+        "addr:street": "Mirpur road-14",
+        "amenity": "police",
+        "name": "police staff area",
+        "note": "I am using Imagery Offset here. Download \"imagery_offset_db\" from JOSM Plugin list and find the stored offset. Also, everything is drawn by cross checking between the source imageries.",
+        "operator": "govt",
+        "playground": "yes",
+        "source": "Bing, ESRI, Digital Globe +Vivid"
+      }
+    },
+    {
+      "type": "way",
+      "id": 369448879,
+      "center": {
+        "lat": 23.8075221,
+        "lon": 90.3697612
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "RADDA"
+      }
+    },
+    {
+      "type": "way",
+      "id": 369463848,
+      "center": {
+        "lat": 23.7930869,
+        "lon": 90.4106076
+      },
+      "tags": {
+        "addr:city": "Gulshan-2, Dhaka",
+        "addr:housenumber": "House-2",
+        "addr:postcode": "1212",
+        "addr:street": "Road 49",
+        "amenity": "clinic",
+        "building": "yes",
+        "emergency": "yes",
+        "healthcare": "clinic",
+        "name": "Mukti(Mental & Drug rehibility Clinic",
+        "operator": "Mukti Group"
+      }
+    },
+    {
+      "type": "way",
+      "id": 369712205,
+      "center": {
+        "lat": 23.8087428,
+        "lon": 90.3683503
+      },
+      "tags": {
+        "addr:city": "mirpur",
+        "addr:postcode": "1216",
+        "addr:street": "Road-2, Block-B, Section-10",
+        "amenity": "hospital",
+        "building": "yes",
+        "check_date": "2024-09-15",
+        "elevator": "yes",
+        "emergency": "yes",
+        "level": "6",
+        "name": "Aalok Diagnostic Center",
+        "note": "Opening time- 7:30 am, Closing time-11:00 pm, 7 days open facilities- Medicine, Orthopedic, Meternity, Private pharmacy, vaccines-TT Ambulance for patients only, Pharmacy incharge (Mahbubur Rahman) Aalok195@yahoo.com",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+8801760527619",
+        "website": "www.aalokbd.com",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 369787789,
+      "center": {
+        "lat": 23.7783842,
+        "lon": 90.3622462
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "1/1-B",
+        "addr:postcode": "1207",
+        "addr:street": "মিরপুর রোড",
+        "alt_name": "Kallyanpur IBN Sina",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general",
+        "name": "ইবনে সিনা মেডিকেল কলেজ হাসপাতাল",
+        "name:en": "Ibn Sina Medical College Hospital",
+        "operator": "Ibn Sina Trust",
+        "operator:type": "private_non_profit",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 372087954,
+      "center": {
+        "lat": 23.7539019,
+        "lon": 90.4066526
+      },
+      "tags": {
+        "addr:housenumber": "653/3",
+        "addr:street": "Red Crescent Road",
+        "amenity": "police",
+        "building": "yes",
+        "building:condition": "average",
+        "building:levels": "3",
+        "building:material": "concrete",
+        "name": "Rapid Action Battalion -03"
+      }
+    },
+    {
+      "type": "way",
+      "id": 375518677,
+      "center": {
+        "lat": 23.7757454,
+        "lon": 90.405795
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "jaitiyo jolatonko protiroth o niyotnron kendro"
+      }
+    },
+    {
+      "type": "way",
+      "id": 376344765,
+      "center": {
+        "lat": 23.8088226,
+        "lon": 90.3735597
+      },
+      "tags": {
+        "addr:city": "Mirpur 10",
+        "addr:housenumber": "House 15, Block C",
+        "addr:postcode": "1216",
+        "addr:street": "Road 14",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "মিরপুর পেইন ম্যানেজম্যান্ট সেন্টার",
+        "name:bn": "মিরপুর পেইন ম্যানেজম্যান্ট সেন্টার",
+        "name:en": "Mirpur Pain Management Centre",
+        "opening_hours": "09:00-21:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 376353546,
+      "center": {
+        "lat": 23.8148308,
+        "lon": 90.3732437
+      },
+      "tags": {
+        "addr:city": "Mirpur 11, Dhaka",
+        "addr:housenumber": "House 2, Block C",
+        "addr:postcode": "1216",
+        "addr:street": "Line 14, Road 11, Sector 11",
+        "amenity": "clinic",
+        "building": "yes",
+        "contact:phone": "+8801730700006",
+        "level": "01",
+        "licensed": "yes",
+        "name": "জিএইচটি ওকেআইডি হেলথ্ ক্লিনিক",
+        "name:bn": "জিএইচটি ওকেআইডি হেলথ্ ক্লিনিক",
+        "name:en": "GHT OKAIDI Health Clinic",
+        "opening_hours": "Sa-Th 09:00-18:00; Fr off"
+      }
+    },
+    {
+      "type": "way",
+      "id": 385519425,
+      "center": {
+        "lat": 23.7547384,
+        "lon": 90.4101811
+      },
+      "tags": {
+        "addr:housenumber": "555",
+        "addr:street": "Noyatola, Bara Maghbazar",
+        "amenity": "clinic",
+        "building": "yes",
+        "building:condition": "average",
+        "building:levels": "1",
+        "building:material": "brick",
+        "name": "E.P.I. Tikadan Kendro"
+      }
+    },
+    {
+      "type": "way",
+      "id": 385522746,
+      "center": {
+        "lat": 23.7585449,
+        "lon": 90.4114337
+      },
+      "tags": {
+        "addr:housenumber": "357/A/8",
+        "addr:street": "Old Elephant Road (Wireless Road)",
+        "amenity": "clinic",
+        "building": "yes",
+        "building:condition": "average",
+        "building:levels": "5",
+        "building:material": "brick",
+        "name": "SMC Blue Star Center"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438548318,
+      "center": {
+        "lat": 23.741994,
+        "lon": 90.3830363
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "6",
+        "addr:postcode": "1205",
+        "addr:street": "Road 4",
+        "amenity": "hospital",
+        "building": "hospital",
+        "healthcare": "hospital",
+        "name": "Labaid Specialized Hospital",
+        "name:bn": "ল্যাবএইড বিশেষায়িত হাসপাতাল",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438552972,
+      "center": {
+        "lat": 23.7416347,
+        "lon": 90.3833294
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "House 6",
+        "addr:postcode": "1205",
+        "addr:street": "Road 4",
+        "amenity": "hospital",
+        "building": "hospital",
+        "check_date": "2024-02-29",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "ল্যাব এইড কার্ডিয়াক হাসপাতাল",
+        "name:en": "Lab Aid Cardiac Hospital",
+        "opening_hours": "24/7",
+        "operator:type": "private",
+        "payment:bkash": "yes",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+8809666-710606",
+        "source": "local knowledge",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438554713,
+      "center": {
+        "lat": 23.7554314,
+        "lon": 90.3638873
+      },
+      "tags": {
+        "addr:city": "Mohammadpur Area",
+        "addr:postcode": "1207",
+        "addr:street": "Satmasjid Road",
+        "amenity": "police",
+        "building": "yes",
+        "name": "Mohammadpur Police Station",
+        "name:bn": "মোহাম্মদপুর থানা",
+        "operator": "Bangladesh Police"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438590536,
+      "center": {
+        "lat": 23.7667685,
+        "lon": 90.3582907
+      },
+      "tags": {
+        "addr:city": "Mohammadpur Area",
+        "amenity": "hospital",
+        "building:levels": "9",
+        "name": "SP Hospital and Diagonostic center"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438718938,
+      "center": {
+        "lat": 23.7428927,
+        "lon": 90.3821534
+      },
+      "tags": {
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Laser Skin"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438720623,
+      "center": {
+        "lat": 23.7420813,
+        "lon": 90.3848346
+      },
+      "tags": {
+        "addr:city": "Dhanmondi, Dhaka",
+        "addr:housenumber": "4",
+        "addr:postcode": "1205",
+        "addr:street": "Green Square Road",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Gonosastho Pharisaical"
+      }
+    },
+    {
+      "type": "way",
+      "id": 440389886,
+      "center": {
+        "lat": 23.7799948,
+        "lon": 90.4089065
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "healthcare": "hospital",
+        "name": "Health Building"
+      }
+    },
+    {
+      "type": "way",
+      "id": 444013582,
+      "center": {
+        "lat": 23.7766135,
+        "lon": 90.3954331
+      },
+      "tags": {
+        "addr:housenumber": "74G/75",
+        "addr:street": "New Airport Road",
+        "amenity": "hospital",
+        "building": "yes",
+        "name": "Universal Medical College Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 448690085,
+      "center": {
+        "lat": 23.8012832,
+        "lon": 90.3814927
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1216",
+        "addr:street": "Mirpur road-14",
+        "amenity": "police",
+        "building": "yes",
+        "name": "Kafrul Police Station",
+        "operator": "govt",
+        "phone": "+88029871771",
+        "website": "https://police.gov.bd/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 450074515,
+      "center": {
+        "lat": 23.7565179,
+        "lon": 90.3723266
+      },
+      "tags": {
+        "amenity": "fire_station",
+        "building": "yes",
+        "name": "Bangladesh Fire Service and Civil Defence"
+      }
+    },
+    {
+      "type": "way",
+      "id": 454045462,
+      "center": {
+        "lat": 23.782462,
+        "lon": 90.3686482
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Noble Care Hospital",
+        "note": "I am using Imagery Offset here. Download \"imagery_offset_db\" from JOSM Plugin list and find the stored offset. Also, everything is drawn by cross checking between the source imageries.",
+        "source": "Bing, ESRI, Digital Globe +Vivid"
+      }
+    },
+    {
+      "type": "way",
+      "id": 456595481,
+      "center": {
+        "lat": 23.7585649,
+        "lon": 90.3733653
+      },
+      "tags": {
+        "amenity": "fire_station",
+        "building": "yes",
+        "building:levels": "2",
+        "healthcare:speciality": "psychiatry;medical;mental_health;Dr._Md._Harunur_Rashid;psychiatrist;psychotherapy",
+        "operator:type": "private_aided",
+        "phone": "+8801789788915"
+      }
+    },
+    {
+      "type": "way",
+      "id": 456595482,
+      "center": {
+        "lat": 23.7586555,
+        "lon": 90.3735458
+      },
+      "tags": {
+        "amenity": "fire_station",
+        "building": "public",
+        "building:levels": "4",
+        "colour": "brown",
+        "opening_hours": "24/7",
+        "phone": "+88029555555",
+        "website": "https://fireservice.gov.bd/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 490296860,
+      "center": {
+        "lat": 23.762861,
+        "lon": 90.4032113
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "hospital",
+        "healthcare": "hospital",
+        "name": "M H Samorita Hospital and Medical College",
+        "name:en": "M H Samorita Hospital and Medical College"
+      }
+    },
+    {
+      "type": "way",
+      "id": 490660086,
+      "center": {
+        "lat": 23.7433003,
+        "lon": 90.3815565
+      },
+      "tags": {
+        "amenity": "police",
+        "building": "yes",
+        "name": "Dhanmondi Model Thana",
+        "phone": "+8802-8631941",
+        "website": "https://dmp.gov.bd/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 502997496,
+      "center": {
+        "lat": 23.8142764,
+        "lon": 90.3980753
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1206",
+        "amenity": "hospital",
+        "check_date": "2026-05-02",
+        "healthcare": "hospital",
+        "name": "সম্মিলিত সামরিক হাসপাতাল",
+        "name:bn": "সম্মিলিত সামরিক হাসপাতাল (সিএমএইচ)",
+        "name:en": "Combined Military Hospital (CMH)",
+        "operator": "Bangladesh Military",
+        "wikidata": "Q30605914",
+        "wikipedia": "bn:সম্মিলিত সামরিক হাসপাতাল (ঢাকা)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 509772347,
+      "center": {
+        "lat": 23.7407288,
+        "lon": 90.3977044
+      },
+      "tags": {
+        "building": "hospital",
+        "building:levels": "2",
+        "healthcare": "hospital",
+        "name": "Holy Family RedCrescent Medical College"
+      }
+    },
+    {
+      "type": "way",
+      "id": 543532379,
+      "center": {
+        "lat": 23.7881376,
+        "lon": 90.3535528
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1216",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:levels": "12",
+        "check_date": "2026-11-28",
+        "layer": "2",
+        "name": "ডেল্টা হাসপাতাল",
+        "name:en": "Delta Hospital",
+        "name:ru": "Дельта Хоспитал",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 570598733,
+      "center": {
+        "lat": 23.7972255,
+        "lon": 90.4127824
+      },
+      "tags": {
+        "amenity": "police",
+        "building": "yes",
+        "name": "Gulshan Thana"
+      }
+    },
+    {
+      "type": "way",
+      "id": 583922313,
+      "center": {
+        "lat": 23.7782974,
+        "lon": 90.376696
+      },
+      "tags": {
+        "amenity": "hospital",
+        "building": "yes",
+        "name": "Bangladesh Probin Hospital",
+        "operator": "Public"
+      }
+    },
+    {
+      "type": "way",
+      "id": 586532712,
+      "center": {
+        "lat": 23.8094501,
+        "lon": 90.4200912
+      },
+      "tags": {
+        "building": "hospital",
+        "healthcare": "hospital",
+        "name": "Baridhara General Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 635387170,
+      "center": {
+        "lat": 23.767469,
+        "lon": 90.4231161
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1212",
+        "addr:street": "Rampura Traffic Zone",
+        "amenity": "police",
+        "building": "yes",
+        "name": "Assistant Police Commissioner’s Office",
+        "opening_hours": "Mo-Su 09:00-17:00",
+        "operator": "Dhaka Metropolitan Police"
+      }
+    },
+    {
+      "type": "way",
+      "id": 737485572,
+      "center": {
+        "lat": 23.7643534,
+        "lon": 90.3876344
+      },
+      "tags": {
+        "amenity": "police",
+        "building": "roof",
+        "layer": "1",
+        "roof:colour": "sky",
+        "roof:material": "grass",
+        "roof:shape": "onion",
+        "support": "trunk"
+      }
+    },
+    {
+      "type": "way",
+      "id": 838150961,
+      "center": {
+        "lat": 23.7432651,
+        "lon": 90.4077525
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "54",
+        "addr:postcode": "1217",
+        "addr:street": "Shiddheswari Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Monowara Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 976597757,
+      "center": {
+        "lat": 23.8036569,
+        "lon": 90.3773322
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "Plot No - M-1/C",
+        "addr:postcode": "1216",
+        "addr:street": "Mirpur road-14",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "আআহসানিয়া মিশন ক্যান্সার হাসপাতাল",
+        "name:bn": "আআহসানিয়া মিশন ক্যান্সার হাসপাতাল",
+        "name:en": "Ahsania mission cancer hospital",
+        "note": "mainly for cancer treatment but treatment also available at medium cost.",
+        "operator": "charitary",
+        "phone": "+88029008919,+8802 8051618"
+      }
+    },
+    {
+      "type": "way",
+      "id": 999211473,
+      "center": {
+        "lat": 23.7920321,
+        "lon": 90.345
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1216",
+        "amenity": "police",
+        "building": "yes",
+        "name": "সহকারী পুলিশ কমিশনার (দারুস সালাম জোন) এর কার্যালয়",
+        "name:en": "Office of the Assistant Commissioner of Police (Darus Salam Zone)."
+      }
+    },
+    {
+      "type": "way",
+      "id": 1053906320,
+      "center": {
+        "lat": 23.7940491,
+        "lon": 90.374714
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "1041/2 A, East Shewrapara",
+        "addr:postcode": "1216",
+        "addr:street": "Begum Rokeya Sharani",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Health Lab Ltd."
+      }
+    },
+    {
+      "type": "way",
+      "id": 1129736047,
+      "center": {
+        "lat": 23.7474836,
+        "lon": 90.3870934
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:postcode": "1205",
+        "addr:street": "Al Amin Road",
+        "amenity": "fire_station",
+        "building": "yes",
+        "name": "Hazaribag Fire Station"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1214509196,
+      "center": {
+        "lat": 23.7465161,
+        "lon": 90.4027257
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1240697230,
+      "center": {
+        "lat": 23.7539787,
+        "lon": 90.3654836
+      },
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "CIty Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1240697231,
+      "center": {
+        "lat": 23.7535787,
+        "lon": 90.3673313
+      },
+      "tags": {
+        "addr:block": "D",
+        "addr:city": "Dhaka",
+        "addr:housenumber": "5/7",
+        "addr:postcode": "1207",
+        "addr:street": "Lalmatia",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "cardiology",
+        "name": "Euro Bangla Heart Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1240697232,
+      "center": {
+        "lat": 23.7538062,
+        "lon": 90.3657083
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Al-Noor Eye Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1242266125,
+      "center": {
+        "lat": 23.7554159,
+        "lon": 90.3675027
+      },
+      "tags": {
+        "addr:block": "F",
+        "addr:city": "Dhaka",
+        "addr:housenumber": "4/4A",
+        "addr:postcode": "1207",
+        "addr:street": "Lalmatia",
+        "alt_name:en": "Nobojatok-Sishu and General Hospital",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "paediatrics;neonatology",
+        "name": "নবজাতক-শিশু ও জেনারেল হাসপাতাল",
+        "name:bn": "নবজাতক-শিশু ও জেনারেল হাসপাতাল",
+        "name:en": "Neonatal-Paediatric and General Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1530967946,
+      "center": {
+        "lat": 23.7568223,
+        "lon": 90.3745761
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:housenumber": "3/10",
+        "addr:postcode": "1207",
+        "addr:street": "Mirpur Road",
+        "addr:suburb": "Mohammadpur",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Mother Care Hospital (Pvt) Ltd."
+      }
+    },
+    {
+      "type": "way",
+      "id": 1531151893,
+      "center": {
+        "lat": 23.7586196,
+        "lon": 90.373481
+      },
+      "tags": {
+        "addr:city": "Mohammadpur, Dhaka",
+        "addr:postcode": "1207",
+        "addr:street": "মিরপুর রোড",
+        "amenity": "fire_station",
+        "name": "বাংলাদেশ ফায়ার সার্ভিস এন্ড সিভিল ডিফেন্স",
+        "name:bn": "বাংলাদেশ ফায়ার সার্ভিস এন্ড সিভিল ডিফেন্স",
+        "name:en": "Bangladesh Fire Service & Civil Defence",
+        "operator": "Fire Service & Civil Defence Dept.",
+        "phone": "+88029555555",
+        "website": "https://fireservice.gov.bd/"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 6655519,
+      "center": {
+        "lat": 23.8076934,
+        "lon": 90.3675797
+      },
+      "tags": {
+        "addr:city": "Dhaka",
+        "addr:place": "Mirpur 10",
+        "addr:postcode": "1216",
+        "addr:street": "Mirpur-10",
+        "amenity": "fire_station",
+        "government": "administrative",
+        "name": "Fire Service and Civil Defence Training Complex",
+        "operator": "Government",
+        "operator:type": "government",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}
