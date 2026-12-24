@@ -204,3 +204,25 @@ def test_effects_cache_is_invalidated(service: IncidentServiceImpl) -> None:
     for _ in range(200):
         service.active_effects()
     assert time.perf_counter() - t0 < 1.0  # cached
+
+
+def test_effects_cache_keeps_several_intervals(service: IncidentServiceImpl, monkeypatch) -> None:
+    """One request asks for the current interval and the forecast horizons: alternating between
+    them must not hit the database every time (the cache used to hold a single entry)."""
+    _create(service)
+    calls = {"n": 0}
+    real = service.effects_at
+
+    def counted(when):
+        calls["n"] += 1
+        return real(when)
+
+    monkeypatch.setattr(service, "effects_at", counted)
+    for _ in range(20):
+        for horizon in (0, 1, 3, 6):
+            service.active_effects(None if horizon == 0 else horizon)
+    assert calls["n"] <= 8  # at most one query per distinct (interval, minute), not 80
+    _create(service, road_id=ROAD_B)
+    assert calls["n"] <= 8  # creating an incident clears the cache ...
+    service.active_effects()
+    assert calls["n"] <= 9  # ... and the next lookup queries again

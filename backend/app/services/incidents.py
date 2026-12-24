@@ -29,6 +29,7 @@ import json
 import logging
 import threading
 import uuid
+from collections import OrderedDict
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -54,6 +55,7 @@ from app.realtime.publish import Publisher
 logger = logging.getLogger("transitiq.incidents")
 
 INTERVAL_MINUTES = 5
+EFFECTS_CACHE_MAX = 256  # (version, minute) entries; each is a small dict of affected roads
 LIBRARY_RELATIVE = "incident_library.parquet"
 
 #: Defaults when neither the request nor a template gives them (config ``incidents.*``
@@ -91,7 +93,9 @@ class IncidentServiceImpl:
         self._library_path = library_path or Path(ctx.scenarios_dir) / LIBRARY_RELATIVE
         self._library: dict[str, dict[str, Any]] | None = None
         self._lock = threading.Lock()
-        self._effects_cache: tuple[tuple, dict[str, dict]] | None = None
+        # (store version, minute) -> effects. Several entries, because one request asks for the
+        # current interval and the forecast-horizon intervals; a single slot thrashed between them.
+        self._effects_cache: OrderedDict[tuple, dict[str, dict]] = OrderedDict()
         self._version = 0
 
     # ---- status --------------------------------------------------------------------------
@@ -171,7 +175,7 @@ class IncidentServiceImpl:
     def _invalidate(self) -> None:
         with self._lock:
             self._version += 1
-            self._effects_cache = None
+            self._effects_cache.clear()
 
     # ---- queries -------------------------------------------------------------------------
     def list_incidents(self, limit: int, offset: int,
@@ -350,18 +354,23 @@ class IncidentServiceImpl:
     def active_effects(self, at_interval: int | None = None) -> dict[str, dict]:
         """road_id -> {closed, capacity_multiplier, speed_multiplier, incident_ids, sim_edge_index}.
 
-        Cached per (minute, store version) because the traffic state calls it per request.
+        Cached per (minute, store version) because the traffic state calls it per request, for
+        several intervals at once (now and the forecast horizons).
         """
         when = self._time_for_interval(at_interval)
         key = (self._version, when.replace(second=0, microsecond=0))
         with self._lock:
-            cached = self._effects_cache
-        if cached is not None and cached[0] == key:
-            return cached[1]
+            cached = self._effects_cache.get(key)
+            if cached is not None:
+                self._effects_cache.move_to_end(key)
+        if cached is not None:
+            return cached
         effects = self.effects_at(when)
         with self._lock:
             if self._version == key[0]:
-                self._effects_cache = (key, effects)
+                self._effects_cache[key] = effects
+                while len(self._effects_cache) > EFFECTS_CACHE_MAX:
+                    self._effects_cache.popitem(last=False)
         return effects
 
 
