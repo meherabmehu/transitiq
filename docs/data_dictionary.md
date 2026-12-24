@@ -1,0 +1,100 @@
+# Data Dictionary
+
+Units: length **m**, speed **km/h**, time **s**, flow **veh/h**, counts **vehicles per 5-min interval**, rain **mm/h**. Timestamps are timezone-aware **Asia/Dhaka (UTC+06:00)** and mark the **start** of each 5-minute interval. Missing values are stored as null (Parquet) or empty (CSV), never as infinity.
+
+## 1. `datasets/processed/road_edges.parquet` (GeoParquet, 14,981 rows; WGS84)
+
+| Column | Type | Description |
+|---|---|---|
+| road_id | string | Stable directed edge id `"{source_node}_{target_node}_{edge_key}"` |
+| source_node / target_node | int64 | OSM node ids |
+| edge_key | int32 | OSMnx parallel-edge key |
+| osm_way_id / osm_way_ids | int64 / string | First / all OSM way ids merged by topology simplification |
+| road_name | string | OSM `name` (Bengali or English as tagged; merged names joined with " / ") |
+| highway_raw / highway_class / road_type | string | Raw tag(s); most important class (`road_type` = `highway_class`) |
+| length_m | float | OSMnx great-circle length |
+| length_projected_m | float | Planar length in UTM 46N (EPSG:32646), for verification |
+| oneway, reversed | bool | OSM oneway; OSMnx reversed-direction flag |
+| lanes_osm, maxspeed_osm_kph | float | Parsed OSM values (null when missing) |
+| access, surface, junction | string | OSM tags |
+| is_bridge, is_tunnel | bool | OSM bridge / tunnel |
+| is_restricted, routable | bool | Access in {no, private, delivery, agricultural, forestry, emergency} -> not routable |
+| lanes | int | **Directional** lanes used by the model |
+| lanes_original, lanes_imputed, lanes_method | float, bool, string | Provenance |
+| free_flow_speed_kph, maxspeed_original_kph, speed_imputed, speed_method | | Estimated free-flow speed and provenance |
+| capacity_per_lane_vph, capacity_vph, capacity_method, capacity_imputed | | Directional discharge capacity |
+| free_flow_time_sec | float | length_m / (free_flow_speed_kph / 3.6) |
+| storage_capacity_veh | float | max(min_storage, length x lanes / jam_spacing) |
+| attribute_quality, attribute_source | string | `estimated` or `partial_osm`; parameter source |
+| in_sim_subnetwork, sim_edge_index | bool, int32 | Membership and contiguous index (0..516) in the simulation subnetwork; -1 otherwise |
+| geometry | LineString | WGS84 |
+
+`road_capacity.parquet` repeats the attribute and provenance columns. `road_edges.geojson` and `sim_edges.geojson` hold web-ready subsets. `road_nodes.*` columns: node_id, lat, lon, street_count, highway_tag, in_sim_subnetwork, is_junction (street_count ≥ 3), geometry.
+
+## 2. `datasets/synthetic/historical_traffic.parquet` (4,466,880 rows = 517 roads x 8,640 intervals)
+
+**Observable** columns may be null (sensor missing, outage, closure). **Simulator-internal** columns are complete ground truth for validation only and must never be model features.
+
+| Column | Type | Kind | Description |
+|---|---|---|---|
+| timestamp | timestamp[ns, Asia/Dhaka] | key | Interval start |
+| road_id, source_node, target_node, edge_key | | key | Edge identity |
+| road_type, length_m, lanes, free_flow_speed_kph, capacity_vph, free_flow_time_sec | | static | From road_edges |
+| effective_capacity_vph | float32 | context | capacity x incident multiplier x rain multiplier; 0 when closed |
+| vehicle_count_5min | Int32 | observable | Detector count of vehicles leaving the edge (with ±5 % noise) |
+| flow_vph | float32 | observable | vehicle_count_5min x 12 |
+| avg_speed_kph | float32 | observable | length / travel time x 3.6, with ±3 % noise; null when closed or missing |
+| travel_time_sec | float32 | observable | length / avg_speed (consistent with speed) |
+| volume_capacity_ratio | float32 | observable | flow_vph / effective_capacity_vph (capacity utilisation) |
+| queue_length_vehicles | float32 | observable | Queued vehicles at interval end |
+| congestion_level | Int8 | observable | speed/free-flow ratio: 0 ≥ 0.75, 1 [0.50, 0.75), 2 [0.30, 0.50), 3 < 0.30 |
+| inflow_5min, outflow_5min | float32 | internal | Vehicles entering / leaving (fluid, fractional) |
+| occupancy_start_vehicles, running_vehicles, true_queue_vehicles | float32 | internal | Stock at start; running and queued at end |
+| hour, minute, day_of_week (0 = Monday), is_weekend, is_peak_hour | | calendar | Peaks 08-11 and 16-20 |
+| rain_intensity | float32 | context | mm/h, network-wide, synthetic |
+| incident_active, incident_type, road_closed | bool, string, bool | context | Active synthetic incident on this edge |
+| data_quality_flag | string | quality | ok, missing_random, sensor_outage, road_closed |
+| data_source | string | provenance | `synthetic_queue_model_v1` |
+| simulation_seed, scenario_id | int32, string | provenance | 42, `historical_baseline` |
+
+Conservation: `occupancy_start + inflow - outflow = running + true_queue` per row; next row's `occupancy_start` equals this row's end stock.
+
+## 3. Other synthetic tables
+
+| File | Key columns |
+|---|---|
+| `od_demand.parquet` (1,953,369 rows, non-zero only) | timestamp, origin_zone, destination_zone, expected_trips (Poisson mean), realized_trips |
+| `demand_zones.parquet` (26) | zone_id (Z00-Z17 internal, G00-G07 gateway), zone_type, node_id, loading_nodes (";"-separated), n_loading_nodes, loading_capacity_vph, lat, lon, x, y (UTM), residential/commercial/education/health/hub scores (OSM counts), production_weight, attraction_weight, weight_source |
+| `demand_events.parquet` | day, event_type (special_event / demand_surge), zone_row, zone_id, start/end_interval, multiplier |
+| `incidents.parquet` (88) | incident_id, incident_type, sim_edge_index, road_id, start_time, end_time, duration_min, capacity_multiplier, road_closed, known_in_advance (true only for road_works), scenario_id, simulation_seed |
+| `weather.parquet` | timestamp, rain_intensity_mm_h |
+| `network_state.parquet` | timestamp, trips_generated_interval, cumulative counters cum_generated / entered / completed / diverted_closure / diverted_gridlock / unserved / waiting_at_origin / in_network, rain_intensity, active_incidents |
+| `candidate_paths.parquet` (1,680) | path_id, origin_zone, destination_zone, rank, free_flow_time_sec, n_edges, road_ids (";"-separated) |
+
+## 4. ML tables (`traffic_features.parquet`, `traffic_targets.parquet`)
+
+Keys: timestamp, road_id (same row order as historical_traffic).
+
+| Feature | Definition (all causal: uses times ≤ t) |
+|---|---|
+| speed_kph, speed_ratio, flow_vph, queue_vehicles, capacity_utilization | Current observation (null if missing) |
+| speed_lag_5min / 10min / 15min, flow_lag_5min | Same road, t-1 / t-2 / t-3 intervals |
+| speed_roll_mean_15min / 60min | NaN-aware mean over [t-2, t] / [t-11, t] |
+| speed_hist_same_slot | Mean of the same time slot on strictly earlier days of the same day type |
+| upstream_speed_ratio_mean, downstream_speed_ratio_mean, downstream_queue_mean | NaN-aware means over adjacent edges (U-turn reverse edge excluded) |
+| incident_active, road_closed, rain_intensity | Known current conditions |
+| is_observation_missing | 1 if the current observation is missing (not closed) |
+| hour_sin, hour_cos, day_of_week, is_weekend, is_peak_hour | Calendar |
+| road_type_code, free_flow_speed_kph, capacity_vph, lanes, length_m | Static |
+
+| Target | Definition |
+|---|---|
+| target_speed_5min / 15min / 30min | avg_speed_kph of the same road at t+1 / t+3 / t+6 |
+| target_travel_time_15min | travel_time_sec at t+3 |
+| target_congestion_15min | congestion_level at t+3 |
+
+Targets are null when the future observation is missing, the road is closed, or t+h is beyond the dataset. The split is defined in `split_manifest.json`.
+
+## 5. Scenario files (`simulation/scenarios/SXX_*.yaml`)
+
+scenario_id, name, description, scenario_level (`generator` or `strategy_evaluation`), seed, start_date, days, interval_minutes, initial_conditions, status, demand {demand_multiplier, zone_events}, incident {type, start, end, road_ids, road_names, capacity_multiplier}, generator_overrides, expected_behavior, evaluation_metrics, strategy_parameters (S09-S12), selection_basis.
