@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from fastapi import APIRouter, Request, status
+from fastapi import APIRouter, Depends, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from starlette.concurrency import run_in_threadpool
@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 from app.api.pagination import Page, PageParams
 from app.core.container import ContainerDep
 from app.core.errors import AppError, error_responses
-from app.core.security import AdminPrincipal, OperatorPrincipal, Principal
+from app.core.security import AdminPrincipal, OperatorPrincipal, Principal, get_principal
 from app.core.timeutils import DhakaDatetime
 from app.db.database import Database
 from app.db.models import AdminAuditLog
@@ -58,6 +58,25 @@ class InfraTestEventResponse(BaseModel):
     test: bool
     deliveries: int
     subscribers: int
+
+
+class SessionInfo(BaseModel):
+    authenticated: bool
+    name: str
+    role: str
+    auth_configured: bool
+
+
+@router.get(
+    "/session",
+    response_model=SessionInfo,
+    responses=error_responses(401),
+    summary="Who the bearer token belongs to (role only; the token is never echoed)",
+)
+def session_info(container: ContainerDep, principal: Principal = Depends(get_principal)) -> dict[str, Any]:
+    """Lets a client show role-appropriate controls. Authorization stays on every protected route."""
+    return {"authenticated": principal.is_authenticated, "name": principal.name,
+            "role": principal.role.value, "auth_configured": container.authenticator.configured}
 
 
 @router.get("/services", response_model=list[ServiceStatusRow], summary="Domain service status")

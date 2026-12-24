@@ -110,6 +110,10 @@ class Settings(BaseSettings):
     max_request_body_bytes: int = Field(default=1_048_576, ge=1)
     request_timeout_s: float | None = Field(default=30.0, gt=0)
     hsts_enabled: bool = False
+    serve_frontend: bool = Field(
+        default=True, description="Serve the built web application (frontend/dist) at / when it exists."
+    )
+    frontend_dist: Path | None = Field(default=None, description="Override the frontend build folder.")
 
     # Authentication
     auth_tokens: list[TokenConfig] = Field(default_factory=list)

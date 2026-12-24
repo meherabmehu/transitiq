@@ -146,3 +146,16 @@ def test_request_logs_carry_request_id_and_no_token(
     assert access and access[-1]["request_id"] == "trace-42"
     assert access[-1]["status"] == 501
     assert TOKENS["traffic_operator"] not in output
+
+
+def test_session_reports_role_without_echoing_token(client: TestClient) -> None:
+    anon = client.get("/api/v1/system/session")
+    assert anon.status_code == 200
+    assert anon.json()["authenticated"] is False and anon.json()["role"] == "public"
+    for role in ("traffic_operator", "emergency_operator", "admin"):
+        headers = auth(role)
+        body = client.get("/api/v1/system/session", headers=headers).json()
+        assert body["authenticated"] is True and body["role"] == role
+        assert headers["Authorization"].split()[1] not in json.dumps(body)
+    bad = client.get("/api/v1/system/session", headers={"Authorization": "Bearer not-a-real-token"})
+    assert bad.status_code == 401

@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * TransitIQ design tokens.
+ * A light operational palette: warm paper canvas, charcoal ink, one petrol accent for
+ * interaction, a distinct cobalt for selected routes, and traffic colours that are never
+ * the only carrier of meaning (every status also has a label, icon or line style).
+ */
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-canvas: #f4f3ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #f9f8f5;
+  --color-sunken: #eceae4;
+  --color-ink: #1a2126;
+  --color-ink-2: #46515b;
+  --color-ink-3: #6b7680;
+  --color-line: #dedbd3;
+  --color-line-strong: #c6c2b8;
+
+  --color-accent: #0e5e6f;
+  --color-accent-strong: #0a4855;
+  --color-accent-soft: #e2edef;
+
+  --color-route: #1f5fd6;
+  --color-route-soft: #e5edfb;
+
+  --color-good: #2e7d32;
+  --color-good-soft: #e6f1e6;
+  --color-caution: #b7790a;
+  --color-caution-soft: #fbf1dc;
+  --color-bad: #c62828;
+  --color-bad-soft: #f9e3e1;
+  --color-severe: #6a1b9a;
+  --color-unknown: #8c9196;
+  --color-unknown-soft: #eef0f1;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-pop: 0 6px 24px -8px rgb(26 33 38 / 0.22), 0 1px 2px rgb(26 33 38 / 0.08);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .indeterminate {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-sunken);
+  }
+  .indeterminate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 35%;
+    background: var(--color-accent);
+    animation: indeterminate 1.4s ease-in-out infinite;
+  }
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+/* MapLibre controls restyled to match the interface */
+.maplibregl-ctrl-group {
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 1px 2px rgb(26 33 38 / 0.12) !important;
+  border: 1px solid var(--color-line);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  background: rgb(255 255 255 / 0.85) !important;
+}
+.maplibregl-popup-content {
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-sans);
+}

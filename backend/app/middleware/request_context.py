@@ -56,6 +56,16 @@ def build_route_labels(routes: object) -> dict[int, str]:
     return labels
 
 
+# Same-origin scripts only. MapLibre needs blob: workers and inline style attributes; the optional
+# OpenStreetMap raster basemap is the only third-party origin (the app works without it).
+FRONTEND_CSP = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob: https://tile.openstreetmap.org; worker-src 'self' blob:; "
+    "child-src blob:; connect-src 'self' ws: wss: https://tile.openstreetmap.org; "
+    "font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+)
+
+
 def security_headers(path: str, hsts: bool) -> dict[str, str]:
     headers = {
         "X-Content-Type-Options": "nosniff",
@@ -65,7 +75,10 @@ def security_headers(path: str, hsts: bool) -> dict[str, str]:
         "Cross-Origin-Resource-Policy": "same-site",
         "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
     }
-    if not path.endswith(_DOCS_SUFFIXES):
+    if not path.startswith("/api"):
+        # The bundled web application (served from frontend/dist when it is built).
+        headers["Content-Security-Policy"] = FRONTEND_CSP
+    elif not path.endswith(_DOCS_SUFFIXES):
         # API responses are JSON: forbid everything. The interactive docs load their own assets.
         headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     if hsts:

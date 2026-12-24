@@ -11,14 +11,17 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+
 from fastapi import APIRouter, FastAPI
+from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 
 from app.api.routes import domains, health, realtime, system, twin
 from app.core.config import Settings, get_settings
 from app.core.container import ServiceContainer
-from app.core.errors import install_exception_handlers
+from app.core.errors import AppError, install_exception_handlers
 from app.core.logging import configure_logging
 from app.core.metrics import MetricsRegistry
 from app.core.rate_limit import SlidingWindowRateLimiter
@@ -125,6 +128,32 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         logger.info("shutdown complete", extra={"websockets_closed": closed})
 
 
+_DEFAULT_FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+
+
+def mount_frontend(app: FastAPI, dist: Path) -> bool:
+    """Serve the built single-page application at / (index.html for client-side routes).
+
+    Paths under /api are never shadowed. Nothing is mounted when the build folder is absent.
+    """
+    index = dist / "index.html"
+    if not index.is_file():
+        logger.info("frontend build not found at %s; serving the API only", dist)
+        return False
+    root = dist.resolve()
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        if path == "api" or path.startswith("api/"):
+            raise AppError(404, "NOT_FOUND", "Not found.")
+        candidate = (root / path).resolve() if path else index
+        if path and candidate.is_file() and candidate.is_relative_to(root):
+            return FileResponse(candidate)
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
+
+    return True
+
+
 def create_app(
     settings: Settings | None = None, *, registry: ServiceRegistry | None = None
 ) -> FastAPI:
@@ -170,6 +199,8 @@ def create_app(
         api.include_router(realtime.router)
     app.include_router(api)
     app.include_router(health.legacy_router)
+    if settings.serve_frontend:
+        mount_frontend(app, settings.frontend_dist or _DEFAULT_FRONTEND_DIST)
 
     # Middleware: the last added is the outermost.
     if settings.request_timeout_s:
