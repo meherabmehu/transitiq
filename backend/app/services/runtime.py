@@ -32,6 +32,7 @@ class Runtime:
     errors: dict[str, str] = field(default_factory=dict)
     timings_s: dict[str, float] = field(default_factory=dict)
     verification: dict[str, Any] | None = None
+    incident_status: dict[str, Any] = field(default_factory=dict)
 
 
 def _try(rt: Runtime, name: str, fn) -> Any:
@@ -56,12 +57,27 @@ def build_runtime(container: Any) -> Runtime | None:
     incidents_holder: dict[str, Any] = {}
 
     def incident_effects(interval: int) -> dict:
+        """Live operator incidents for ``interval``; a failing incident store (e.g. database not
+        migrated) degrades to "no live incidents" and is reported, instead of breaking traffic state."""
         svc = incidents_holder.get("svc")
-        return svc.active_effects(interval) if svc is not None and hasattr(svc, "active_effects") else {}
+        if svc is None or not hasattr(svc, "active_effects"):
+            return {}
+        try:
+            effects = svc.active_effects(interval)
+            incidents_holder.pop("error", None)
+            return effects
+        except Exception as exc:  # noqa: BLE001 - degrade, do not fail every snapshot
+            msg = f"{type(exc).__name__}: {str(exc).splitlines()[0][:200]}"
+            if incidents_holder.get("error") != msg:
+                logger.warning("live incidents unavailable; routing ignores operator incidents",
+                               extra={"error": msg})
+            incidents_holder["error"] = msg
+            return {}
 
     state = TrafficState(ctx, graph.length_m, graph.tff_s, incident_effects)
     engine = RoutingEngine(ctx, graph, state)
     rt = Runtime(ctx, graph, state, engine)
+    rt.incident_status = incidents_holder  # "error" key present while live incidents are unavailable
     rt.timings_s["core"] = round(time.perf_counter() - t0, 3)
 
     if settings.dataset_verify_checksums:
@@ -116,13 +132,25 @@ def build_runtime(container: Any) -> Runtime | None:
 
         return build_emergency_service(ctx, graph, engine)
 
+    def impact():
+        from app.services.impact import build_impact_service
+
+        return build_impact_service(ctx)
+
+    def twin_comparison():
+        from app.services.twin_compare import build_comparison_service
+
+        return build_comparison_service(ctx, rt.services.get("scenarios_simulation"),
+                                        container.event_bus, rt.services.get("incidents"))
+
     def analytics():
         from app.services.analytics import build_analytics_services
 
         return build_analytics_services(ctx, graph, rt)
 
     for name, fn in (("incidents", incidents), ("congestion_predictions", prediction), ("alerts", alerts),
-                     ("scenarios_simulation", simulation), ("emergency_requests", emergency)):
+                     ("scenarios_simulation", simulation), ("emergency_requests", emergency),
+                     ("network_impact", impact), ("twin_comparison", twin_comparison)):
         svc = _try(rt, name, fn)
         if svc is not None:
             reg.register(svc)
@@ -132,4 +160,30 @@ def build_runtime(container: Any) -> Runtime | None:
         reg.register(svc)
         rt.services[svc.info.name] = svc
     rt.timings_s["total"] = round(time.perf_counter() - t0, 3)
+    if getattr(settings, "environment", "") != "test":
+        _prewarm(rt)
     return rt
+
+
+def _prewarm(rt: Runtime) -> None:
+    """Warm the per-interval caches (state snapshot, forecasts, alert warm-up) in the background
+    so the first requests do not pay several seconds; failures are only logged."""
+    import threading
+
+    def run() -> None:
+        t0 = time.perf_counter()
+        try:
+            i = rt.ctx.clock.current_interval()
+            rt.state.snapshot(i)
+            pred = rt.services.get("congestion_predictions")
+            for h in (5, 15, 30):
+                if pred is not None and hasattr(pred, "predict_arrays"):
+                    pred.predict_arrays(i, h)
+            alerts = rt.services.get("alerts")
+            if alerts is not None and hasattr(alerts, "alerts_at"):
+                alerts.alerts_at(i)
+            rt.timings_s["prewarm"] = round(time.perf_counter() - t0, 3)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("cache prewarm failed", extra={"error": f"{type(exc).__name__}: {exc}"})
+
+    threading.Thread(target=run, name="runtime-prewarm", daemon=True).start()

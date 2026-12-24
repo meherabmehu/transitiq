@@ -26,19 +26,37 @@ simulated and labelled `simulated: true`; `sim_time` is on the synthetic calenda
 their real content (name, purpose, demand profile, start time, duration, incident
 configuration, metrics, implementation status) plus `twin_support`:
 
-* `full`: S01-S10, S19, S20. Demand profile (`peak_hour_profiles.json`: hourly
-  multipliers and `demand_scale_vs_base`; weekend volume factor for P07) and the
-  scenario's incident(s): one road (S05-S07, S09, S20: capacity multiplier from the
-  catalog, speed multiplier from the incident library; multiplier 0 = closure), two
-  library incidents from a common start (S19), or a network-wide multiplier (S08 heavy
-  rain: capacity 0.86, speed 0.9 on every edge in the window).
-* `demand_only`: S11-S18. Their special configuration (diversion, sensor failure, delayed
-  observations, prediction error, adoption levels, emergency probes) is evaluated by other
-  services; the twin runs their demand profile only, and says so in `twin_notes`.
+* `full`: S01-S10, S19, S20. Demand profile and the scenario's incident(s): one road
+  (S05-S07, S09, S20: capacity multiplier from the catalog, speed multiplier from the
+  incident library; multiplier 0 = closure), two library incidents from a common start
+  (S19), or a network-wide multiplier (S08 heavy rain: capacity 0.86, speed 0.9 on every
+  edge in the window).
+* `partial`: S11. The diversion's incident context (DIV001 of
+  `diversion_scenarios.parquet`: closure of the source road 08:00-10:00) is applied; the
+  rerouting itself is evaluated by `/twin/comparisons` (strategy-driven); fixed-percentage
+  diversion plans are not imposed.
+* `demand_only` (live twin): S12-S18. S12-S15 are evaluated by `/twin/comparisons`
+  (observation layer, prediction error, adoption); S16-S18 (emergency probes, simulated
+  signal priority) only in `experiments/phase2b/emergency.py`.
 
-Not applied (documented gaps): the profiles' `directional_peak_bias` and `focus_zones`
-(the OD model's configured bias is used), random incidents / rain / demand events of the
-generator (the twin is "controlled", like the harness).
+The per-scenario audit (live twin vs comparison, gaps, tests, measured results) is
+`docs/scenario_capability_matrix.md` and `GET /twin/scenarios/capabilities`.
+
+Demand profiles (`peak_hour_profiles.json`): the `hourly_multipliers` are absolute shapes
+relative to the configured weekday profile (`scripts/generation/build_scenarios.py`), so
+trips per interval = `base_daily_trips x demand_multiplier x hourly[h] / sum(weekday
+profile) / 12`; P10's x1.3 peaks are in its shape, so `demand_scale_vs_base` is not applied
+a second time. The weekend profile P07 is normalised as in the V2.1 generator (weekend
+profile sum x weekend volume factor) on Friday 2026-09-04. The profile's
+`directional_peak_bias` is applied by rebuilding the OD matrices for that bias (P03, P04,
+P06, P07 use 0.5; the configuration's 0.65 otherwise). `focus_zones` (P08, P09) are not
+applied; no S01-S20 scenario uses those profiles. Random incidents, rain and demand events
+of the generator are off (controlled mode, like the harness).
+
+Correction (24 Dec 2026, evening): the first version normalised each profile by its own sum
+and multiplied `demand_scale_vs_base` and, for P07, the weekend volume factor on top, which
+double-counted P07 (x0.75 twice) and P10 (peaks about x1.45 instead of x1.3). Runs made
+before the fix with S04 or S10 are not comparable with later ones.
 
 Run horizon: from 00:00 (empty network, warm-up) to scenario start + duration + recovery,
 capped at 24 h (S01: 156 intervals).
@@ -114,9 +132,56 @@ different network counters than the same seed without it.
 where `base_cls` is `QueueModelV2`; the returned class is instantiated with the same
 arguments, and `engine.adoption = request.adoption` is set after construction. The
 request's `strategy` selects the factory (`baseline` = unmodified engine, always present;
-unknown names give 422 `UNKNOWN_STRATEGY`). Route-choice policies belong in
-`backend/app/intelligence/`; none is wired here. Tested with a subclass that overrides
-`split_demand`.
+unknown names give 422 `UNKNOWN_STRATEGY`).
+
+`app.services.twin_compare.policy_factories()` provides factories `A`-`F` built on
+`app.intelligence.assign_many` (adopting share `adoption` of every OD's demand routed by the
+strategy over the legal canonical candidate paths; the rest keeps the canonical choice).
+Passing them to `build_simulation_service(strategies=...)` lets `/simulation/start` run a
+strategy live (tested with `D`). C/E/F need the local historical traffic table for the
+predictor.
+
+## Paired comparisons (baseline vs TransitIQ)
+
+`app/services/twin_compare.py` (`TwinComparisonService`, routes in
+`app/api/routes/twin.py`, tests in `tests/test_twin_compare.py`):
+
+* two engines share one canonical warm-up snapshot (00:00 to the strategy start), the same
+  Poisson draws (same stream as the live twin), incident schedule, rain, signal plans,
+  timestamps, evaluation window, drain-down and unfinished-trip accounting; only the route
+  choice of the adopting share differs (`baseline_strategy`, `treatment_strategy`:
+  `canonical` or A-F; `adoption`, `epsilon`);
+* `execution: "lockstep_paired"`: both engines advanced alternately per interval in one
+  worker thread (deterministic, not parallel), so playback frames are aligned by interval;
+* window defaults: strategies active 60 min before the scenario start, evaluation from the
+  start for the scenario duration (at least 60 min), demand then stops, 60 min drain-down;
+  all overridable (`eval_start`, `eval_minutes`, `drain_minutes`, `strategy_warmup_minutes`);
+* KPIs per side and `delta = treatment - baseline` (plus relative delta): TSTT (veh.h, in
+  window + remaining free-flow time of unfinished trips), mean and P95 trip time
+  (time-dependent traversal of the departing cohorts), completed / unfinished / unserved /
+  closure-diverted trips, max queue, overloaded road-hours (non-connector edges with
+  v/c > 0.9 or queue > 50 % of storage), max v/c, adopted trips, conservation residual;
+* observation layer (true state unchanged): `delay_intervals`, `sensor_missing_rate`
+  (fixed seeded set of failed sensors filled with the historical same-slot profile),
+  `prediction_sigma`; S12 / S13 apply SF03 / SF14 automatically;
+* live incidents (`include_live_incidents`) are frozen at creation for reproducibility;
+* bounded: at most `max_queue` (4) queued or running jobs (429 `QUEUE_FULL`), one worker;
+  the newest 20 results kept on disk (`backend/var/runs/comparisons/cmp_*.json` +
+  `.npz` frames, compressed, no pickle) and in memory; frames of the newest 3 in memory,
+  older ones re-read from disk;
+* deterministic reset: `POST /twin/comparisons/{id}/rerun` (same request, new id, identical
+  results: tested).
+
+Endpoints (prefix `/api/v1`): `GET /twin/scenarios/capabilities` (public);
+`POST /twin/comparisons`, `POST /twin/comparisons/{id}/rerun`,
+`POST /twin/comparisons/{id}/cancel` (admin); `GET /twin/comparisons`,
+`GET /twin/comparisons/{id}`, `.../timeseries`, `.../frames?from_interval=&limit=`
+(traffic / emergency operator, admin). Events `comparison.progress`,
+`comparison.completed`, `comparison.failed` on the `simulation` channel.
+
+Difference from `experiments/phase2b`: adopters use the legal canonical candidate paths
+only (the experiments add 251 penalty alternatives from `alternative_paths.parquet`), so the
+twin's comparison values are comparable in method, not identical in value.
 
 ## Measured performance
 
@@ -131,6 +196,11 @@ this machine (setup build time, per-interval step time).
 | `TRANSITIQ_SIM_PREWARM` | `true` | build the network setup in a background thread when the service is created (first `initialize` is then fast) |
 | `TRANSITIQ_SIM_STEP_WAIT_S` | `10` | how long `step` blocks before returning `running` |
 | `TRANSITIQ_SIM_PUBLISH_FRAMES` | `true` | publish `simulation.frame` events |
+| `TRANSITIQ_SIM_KEEP_RUNS` | `20` | newest run JSON files kept in the runs directory |
+
+In-memory bounds: one run at a time; per-run KPI rows and step times are bounded by the
+horizon (at most 288 intervals; step times in a 288-entry deque); one network setup and one
+alternative OD model per process.
 
 ## Limitations
 

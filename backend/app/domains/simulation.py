@@ -51,7 +51,7 @@ class ScenarioSummary(ProvisionalModel):
     incident_configuration: dict[str, Any] | None = None
     evaluation_metrics: list[str] = Field(default_factory=list)
     implementation_status: str | None = None
-    twin_support: str | None = Field(default=None, description="full | demand_only")
+    twin_support: str | None = Field(default=None, description="live twin: full | partial | demand_only (see GET /twin/scenarios/capabilities)")
     twin_notes: str | None = None
 
 

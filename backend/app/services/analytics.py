@@ -129,6 +129,58 @@ class DemandAnalysisServiceImpl:
                 "note": "synthetic demand events of the generation run (special events, surges)"}
 
 
+    def _zone_xy(self) -> dict[str, tuple[float, float]]:
+        z = self.zones
+        return {str(r.zone_id): (float(r.lat), float(r.lon)) for r in z.itertuples()}
+
+    @staticmethod
+    def _bearing(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, str]:
+        lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+        y = math.sin(lon2 - lon1) * math.cos(lat2)
+        x = math.cos(lat1) * math.sin(lat2) - math.sin(lat1) * math.cos(lat2) * math.cos(lon2 - lon1)
+        deg = (math.degrees(math.atan2(y, x)) + 360) % 360
+        return deg, ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][int((deg + 22.5) // 45) % 8]
+
+    def corridors(self, top: int = 20) -> dict[str, Any]:
+        """Top origin-destination corridors over the whole synthetic history (mean trips per day)."""
+        od = self.od
+        days = max(1, od["timestamp"].dt.normalize().nunique())
+        g = od[od["origin_zone"] != od["destination_zone"]].groupby(["origin_zone", "destination_zone"])["realized_trips"].sum()
+        total = float(g.sum()) or 1.0
+        xy = self._zone_xy()
+        rows = []
+        for (o, d), v in g.nlargest(top).items():
+            a, b = xy.get(str(o)), xy.get(str(d))
+            dist = bear = None
+            if a and b:
+                dist = 6371.0 * 2 * math.asin(math.sqrt(math.sin(math.radians(b[0] - a[0]) / 2) ** 2 + math.cos(
+                    math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2))
+                bear = self._bearing(a, b)
+            rows.append({"origin_zone": str(o), "destination_zone": str(d), "mean_trips_per_day": _num(float(v) / days),
+                         "share_of_trips": _num(float(v) / total), "straight_line_km": _num(dist),
+                         "direction": bear[1] if bear else None})
+        return {"corridors": rows, "days": int(days), "basis": "realized_trips, inter-zonal only", "synthetic": True,
+                "note": "synthetic OD demand between simulation zones; assumed demand pattern, not measured travel"}
+
+    def directional(self) -> dict[str, Any]:
+        """Per zone: trips produced vs attracted in the morning (07-10) and evening (16-19) peaks."""
+        od = self.od
+        h = od["timestamp"].dt.hour
+        days = max(1, od["timestamp"].dt.normalize().nunique())
+        out = []
+        for name, mask in (("am_peak_07_10", (h >= 7) & (h < 10)), ("pm_peak_16_19", (h >= 16) & (h < 19)),
+                           ("all_day", h >= 0)):
+            w = od[mask]
+            prod = w.groupby("origin_zone")["realized_trips"].sum() / days
+            attr = w.groupby("destination_zone")["realized_trips"].sum() / days
+            for zid in sorted(set(prod.index) | set(attr.index)):
+                p_, a_ = float(prod.get(zid, 0.0)), float(attr.get(zid, 0.0))
+                out.append({"period": name, "zone_id": str(zid), "produced_per_day": _num(p_), "attracted_per_day": _num(a_),
+                            "net_outbound_per_day": _num(p_ - a_),
+                            "outbound_share": _num(p_ / (p_ + a_)) if p_ + a_ > 0 else None})
+        return {"zones": out, "days": int(days), "definition": "outbound_share = produced / (produced + attracted)",
+                "synthetic": True}
+
 class AnalyticsServiceImpl:
     info = ANALYTICS_INFO
     implementation = "stored dataset tables and simulation runs"
@@ -197,6 +249,101 @@ class AnalyticsServiceImpl:
                 "note": "computed on training days from simulator state (analysis only, not an ML input)",
                 "synthetic": True}
 
+    def utilization(self, interval: int | None = None, limit: int = 20) -> dict[str, Any]:
+        """Observed flow over effective capacity per road at one replay interval (demand vs capacity)."""
+        i = self.ctx.clock.current_interval() if interval is None else int(interval)
+        if not 0 <= i < self.ctx.n_intervals:
+            raise AppError(422, "OUT_OF_RANGE", "interval outside the stored history", {"interval": i})
+        df = self.ctx.read_interval("historical_traffic", i, ["road_id", "flow_vph", "effective_capacity_vph",
+                                                               "capacity_vph", "data_quality_flag", "length_m"])
+        ok = df["data_quality_flag"] == "ok"
+        vc = (df["flow_vph"] / df["effective_capacity_vph"].replace(0, np.nan)).where(ok)
+        bins = [0, 0.25, 0.5, 0.75, 0.9, 1.0, np.inf]
+        hist = pd.cut(vc.dropna(), bins, right=False).value_counts().sort_index()
+        top = df.assign(vc=vc).dropna(subset=["vc"]).nlargest(limit, "vc")
+        veh_km = float((df["flow_vph"].where(ok, 0) * df["length_m"] / 1000.0).sum() / 12.0)
+        return {"interval": i, "timestamp": self.ctx.timestamp_of(i).isoformat(), "time_basis": "replay",
+                "observed_roads": int(ok.sum()), "mean_utilization": _num(float(vc.mean())),
+                "p95_utilization": _num(float(vc.quantile(0.95))) if vc.notna().any() else None,
+                "histogram": [{"bin": f"[{iv.left}, {iv.right})", "roads": int(n)} for iv, n in hist.items()],
+                "hotspots": [{"road_id": r.road_id, "utilization": _num(r.vc), "flow_vph": _num(r.flow_vph),
+                              "effective_capacity_vph": _num(r.effective_capacity_vph)} for r in top.itertuples()],
+                "utilization": [_num(x) for x in vc.tolist()], "veh_km_this_interval": _num(veh_km),
+                "definition": "observed flow_vph / effective_capacity_vph (capacity after incidents and rain); "
+                              "missing observations are null; a saturated road can show utilization below 1 while its queue grows",
+                "synthetic": True}
+
+    def incident_impact(self) -> dict[str, Any]:
+        """Speed on the incident road during each synthetic dataset incident vs the same road at the
+        same time of day on days without an incident on it (median)."""
+        cache = getattr(self, "_incident_impact", None)
+        if cache is not None:
+            return cache
+        import pyarrow.parquet as pq
+
+        path = self.ctx.synthetic_dir / "historical_traffic.parquet"
+        if not path.is_file():
+            from app.data.context import DatasetUnavailableError
+
+            raise DatasetUnavailableError("historical_traffic", path)
+        tab = pq.read_table(path, columns=["avg_speed_kph", "incident_active", "data_quality_flag"])
+        n = self.ctx.n_edges
+        speed = tab.column("avg_speed_kph").to_numpy(zero_copy_only=False).astype(float).reshape(-1, n)
+        inc = tab.column("incident_active").to_numpy(zero_copy_only=False).astype(bool).reshape(-1, n)
+        ok = (tab.column("data_quality_flag").to_numpy(zero_copy_only=False) == "ok").reshape(-1, n)
+        speed[~ok] = np.nan
+        ipd = INTERVALS_PER_DAY
+        incidents = self.ctx.table(str((self.ctx.synthetic_dir / "incidents.parquet").relative_to(self.ctx.repo_root)))
+        def change(e: int, t0: int, t1: int) -> tuple[float, float, float]:
+            during = speed[t0:t1 + 1, e]
+            base = []
+            for sl in np.arange(t0, t1 + 1) % ipd:
+                col = np.where(inc[sl::ipd, e], np.nan, speed[sl::ipd, e])
+                base.append(np.nanmedian(col) if np.isfinite(col).any() else np.nan)
+            base = np.asarray(base, float)
+            d = during - base
+            f = (lambda x: float(np.nanmean(x)) if np.isfinite(x).any() else float("nan"))
+            return f(during), f(base), f(d)
+
+        rows = []
+        for r in incidents.to_dict("records"):
+            e = int(r["sim_edge_index"])
+            t0 = self.ctx.interval_of(pd.Timestamp(r["start_time"]))
+            t1 = min(self.ctx.interval_of(pd.Timestamp(r["end_time"])), speed.shape[0] - 1)
+            if t1 < t0:
+                continue
+            dur, base, d = change(e, t0, t1)
+            closed = bool(r["road_closed"])
+            feeders = [] if self.graph is None else [int(x) for x in self.graph.in_edges.get(int(self.graph.source[e]), [])
+                                                     if int(x) != e]
+            up = [change(f, t0, t1)[2] for f in feeders]
+            up = [x for x in up if math.isfinite(x)]
+            rows.append({"incident_id": r["incident_id"], "road_id": r["road_id"], "incident_type": r["incident_type"],
+                         "duration_min": _num(r["duration_min"]), "capacity_multiplier": _num(r["capacity_multiplier"]),
+                         "road_closed": closed,
+                         "mean_speed_during_kph": None if closed else _num(dur),
+                         "baseline_speed_kph": _num(base),
+                         "mean_speed_change_kph": None if closed else _num(d),
+                         "upstream_roads": len(feeders),
+                         "upstream_mean_speed_change_kph": _num(float(np.mean(up))) if up else None,
+                         "upstream_min_speed_change_kph": _num(float(np.min(up))) if up else None})
+        df = pd.DataFrame(rows)
+        by_type = (df.groupby("incident_type").agg(incidents=("incident_id", "count"),
+                                                    mean_speed_change_kph=("mean_speed_change_kph", "mean"),
+                                                    upstream_mean_speed_change_kph=("upstream_mean_speed_change_kph", "mean"),
+                                                    mean_duration_min=("duration_min", "mean")).reset_index()
+                   if len(df) else pd.DataFrame())
+        out = {"incidents": rows, "by_type": [{k: _num(v) for k, v in x.items()} for x in by_type.to_dict("records")],
+               "definition": "observed speed during the incident minus the median observed speed of the same road "
+                             "and time slot on days without an incident on that road; upstream = the roads feeding "
+                             "the incident road (where its queue spills back)",
+               "closure_note": "on a closed road the observed speed rises toward free flow because the road empties, so "
+                               "the on-road speed change is not reported for closures; use the upstream change",
+               "note": "synthetic incidents of the generation run; observed (noisy, possibly missing) speeds",
+               "synthetic": True}
+        self._incident_impact = out
+        return out
+
     def network_health(self) -> dict[str, Any]:
         st = self.runtime.state
         i = self.ctx.clock.current_interval()
@@ -210,6 +357,7 @@ class AnalyticsServiceImpl:
         services = {k: getattr(v, "implementation", type(v).__name__) for k, v in self.runtime.services.items()}
         return {"as_of": self.ctx.timestamp_of(i).isoformat(), "time_basis": "replay", "current": now,
                 "trend_last_hour": trend, "services": services, "optional_service_errors": self.runtime.errors,
+                "live_incidents_error": getattr(self.runtime, "incident_status", {}).get("error"),
                 "dataset_verification": (self.runtime.verification or {}).get("status")}
 
 
@@ -246,6 +394,23 @@ class EvaluationServiceImpl:
             except (KeyError, TypeError, ValueError):
                 continue
         return out
+
+    def compare(self, metric: str, scenario_ids: list[str] | None = None) -> dict[str, Any]:
+        """Strategy x scenario matrix of one metric from the stored evaluation summary."""
+        rows = [r for r in self.results(None, None) if r.metric == metric
+                and (not scenario_ids or r.scenario_id in scenario_ids)]
+        if not rows:
+            metrics = sorted({r.metric for r in self.results(None, None)})
+            raise AppError(404, "NOT_FOUND", "no stored results for this metric", {"metric": metric, "available": metrics})
+        scen = sorted({r.scenario_id for r in rows})
+        strat = sorted({r.strategy for r in rows})
+        cell = {(r.scenario_id, r.strategy): r for r in rows}
+        return {"metric": metric, "scenarios": scen, "strategies": strat,
+                "cells": [{"scenario_id": sc, "strategy": st, "mean": cell[(sc, st)].mean, "sd": cell[(sc, st)].sd,
+                           "n_seeds": cell[(sc, st)].n_seeds, "ci95": cell[(sc, st)].ci95}
+                          for sc in scen for st in strat if (sc, st) in cell],
+                "source": (RESULTS_DIR / "evaluation_summary.json").as_posix(), "result_type": "simulation",
+                "synthetic": True}
 
     def artifacts(self) -> dict[str, Any]:
         out: dict[str, Any] = {}

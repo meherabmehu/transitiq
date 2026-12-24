@@ -332,6 +332,86 @@ def get_demand_events(service: Annotated[Any, Depends(get_demand_service)]) -> d
     return _op(service, "events")()
 
 
+@analytics_router.get("/demand/corridors", responses=PUBLIC, summary="Top demand corridors (synthetic OD)")
+def get_demand_corridors(
+    service: Annotated[Any, Depends(get_demand_service)],
+    top: Annotated[int, Query(ge=1, le=200)] = 20,
+) -> dict[str, Any]:
+    return _op(service, "corridors")(top)
+
+
+@analytics_router.get("/demand/directional", responses=PUBLIC,
+                      summary="Directional demand per zone (AM / PM peak, all day)")
+def get_demand_directional(service: Annotated[Any, Depends(get_demand_service)]) -> dict[str, Any]:
+    return _op(service, "directional")()
+
+
+@analytics_router.get("/analytics/utilization", responses=PUBLIC,
+                      summary="Demand vs capacity per road (observed flow / effective capacity)")
+def get_utilization(
+    service: Annotated[Any, Depends(get_analytics_service)],
+    interval: Annotated[int | None, Query(ge=0)] = None,
+    limit: Annotated[int, Query(ge=1, le=517)] = 20,
+) -> dict[str, Any]:
+    return _op(service, "utilization")(interval, limit)
+
+
+@analytics_router.get("/analytics/incident-impact", responses=PUBLIC,
+                      summary="Speed impact of the synthetic dataset incidents")
+def get_incident_impact(service: Annotated[Any, Depends(get_analytics_service)]) -> dict[str, Any]:
+    return _op(service, "incident_impact")()
+
+
+@analytics_router.get("/evaluation/compare", responses=PUBLIC,
+                      summary="Strategy x scenario matrix of one stored metric")
+def get_evaluation_compare(
+    service: Annotated[Any, Depends(get_evaluation_service)],
+    metric: Annotated[str, Query(pattern=r"^[A-Za-z0-9_.]{1,64}$")] = "tstt_veh_h",
+    scenario_ids: Annotated[str | None, Query(pattern=r"^[A-Za-z0-9_,]{1,200}$")] = None,
+) -> dict[str, Any]:
+    ids = [x for x in scenario_ids.split(",") if x] if scenario_ids else None
+    return _op(service, "compare")(metric, ids)
+
+
+EXPORTS = {
+    "demand_profile": ("demand", lambda s: [{"day_type": k, **r} for k, v in s.profile()["profiles"].items() for r in v]),
+    "demand_corridors": ("demand", lambda s: s.corridors(200)["corridors"]),
+    "demand_directional": ("demand", lambda s: s.directional()["zones"]),
+    "bottlenecks": ("analytics", lambda s: s.bottlenecks(limit=517)["bottlenecks"]),
+    "utilization": ("analytics", lambda s: s.utilization(limit=517)["hotspots"]),
+    "incident_impact": ("analytics", lambda s: s.incident_impact()["incidents"]),
+    "evaluation_summary": ("evaluation", lambda s: [r.model_dump() for r in s.results(None, None)]),
+}
+
+
+@analytics_router.get("/analytics/export/{name}.csv", responses=PUBLIC, summary="CSV export of an analytics table",
+                      response_class=Response)
+def export_analytics_csv(
+    name: Annotated[str, Path(pattern="^(" + "|".join(EXPORTS) + ")$")],
+    demand: Annotated[Any, Depends(get_demand_service)],
+    analytics: Annotated[Any, Depends(get_analytics_service)],
+    evaluation: Annotated[Any, Depends(get_evaluation_service)],
+) -> Response:
+    import csv
+    import io
+
+    kind, fn = EXPORTS[name]
+    svc = {"demand": demand, "analytics": analytics, "evaluation": evaluation}[kind]
+    _op(svc, "status")
+    if type(svc).__name__.startswith("Unavailable"):
+        _op(svc, "__export__")  # placeholder service: 501
+    rows = fn(svc)
+    buf = io.StringIO()
+    if rows:
+        cols = list(dict.fromkeys(k for r in rows for k in r))
+        w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: (";".join(map(str, v)) if isinstance(v, list) else v) for k, v in r.items()})
+    return Response(buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="transitiq_{name}_synthetic.csv"'})
+
+
 @analytics_router.get("/analytics/congestion", responses=PUBLIC, summary="Congestion event analytics")
 def get_congestion_analytics(service: Annotated[Any, Depends(get_analytics_service)]) -> dict[str, Any]:
     return _op(service, "congestion")()

@@ -49,6 +49,7 @@ import logging
 import threading
 import time
 import uuid
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -91,6 +92,7 @@ class SimulationSettings(BaseSettings):
     sim_prewarm: bool = True
     sim_step_wait_s: float = Field(default=10.0, ge=0)
     sim_publish_frames: bool = True
+    sim_keep_runs: int = Field(default=20, ge=1, le=1000)
 
 
 # ---- network setup cache (k-shortest paths take ~25 s; built once per process) ------------
@@ -158,6 +160,60 @@ class ScenarioPlan:
     network: list[dict[str, Any]] = field(default_factory=list)     # network-wide (rain)
     support: str = "full"
     notes: str = ""
+    od_bias: float | None = None          # profile directional_peak_bias (None = configured)
+    profile_id: str | None = None
+    focus_zones: list[str] | None = None  # recorded; no S01-S20 scenario uses a focus profile
+
+
+_OD_CACHE: dict[tuple[str, float], Any] = {}
+_OD_LOCK = threading.Lock()
+
+
+def od_model_for(cfg: dict, setup: Any, plan: ScenarioPlan) -> Any:
+    """OD model with the profile's ``directional_peak_bias`` (cached; the configured bias reuses
+    the setup's model). Rebuilding the OD matrices is cheap (zones and paths are unchanged)."""
+    bias = plan.od_bias
+    if bias is None or abs(bias - float(cfg["demand"]["directional_peak_bias"])) < 1e-12:
+        return setup.od
+    key = (str(id(setup)), round(float(bias), 6))
+    with _OD_LOCK:
+        if key not in _OD_CACHE:
+            from scripts.generation import demand as dm
+
+            c = copy.deepcopy(cfg)
+            c["demand"]["directional_peak_bias"] = float(bias)
+            od = dm.build_od_model(setup.zones, c)
+            if list(od.od_pairs) != list(setup.od.od_pairs):  # path set is indexed by OD pair
+                raise RuntimeError("OD pair order changed with the bias")
+            _OD_CACHE.clear()  # bounded: keep one alternative model
+            _OD_CACHE[key] = od
+        return _OD_CACHE[key]
+
+
+def interval_scale(cfg: dict, plan: ScenarioPlan, demand_multiplier: float) -> float:
+    """Trips per interval per unit of hourly multiplier.
+
+    The profiles' ``hourly_multipliers`` are absolute shapes relative to the configured weekday
+    profile (``scripts/generation/build_scenarios.py::peak_profiles``): P10 already carries its
+    x1.3 peaks, so ``demand_scale_vs_base`` is descriptive and not applied again. The weekend
+    profile is normalised like the V2.1 generator does (weekend profile sum, times the weekend
+    volume factor)."""
+    dcfg = cfg["demand"]
+    vol = float(dcfg["base_daily_trips"]) * float(demand_multiplier)
+    if plan.weekend:
+        return vol * float(dcfg["weekend_volume_factor"]) / float(
+            np.sum(dcfg["weekend_hourly_profile"])) / (60 / INTERVAL_MINUTES)
+    return vol / float(np.sum(dcfg["weekday_hourly_profile"])) / (60 / INTERVAL_MINUTES)
+
+
+def expected_demand(cfg: dict, od: Any, plan: ScenarioPlan, scale: float, interval: int
+                    ) -> np.ndarray:
+    from scripts.generation import demand as dm
+
+    hour = (interval % IPD) * INTERVAL_MINUTES // 60
+    a, b = dm.hourly_mix(hour, cfg)
+    return (od.m_off * (1 - min(1.0, a + b)) + od.m_am * a + od.m_pm * b) * (
+        scale * float(plan.hourly_profile[hour]))
 
 
 def _support(scen: dict) -> tuple[str, str]:
@@ -166,9 +222,20 @@ def _support(scen: dict) -> tuple[str, str]:
         return "full", "demand profile only (no incident in the scenario)"
     if "affected_edge_id" in cfg or "incidents" in cfg:
         return "full", "scenario incident(s) applied as capacity multipliers / closures"
+    if "diversion_id" in cfg:
+        return "partial", ("the diversion's incident context (closure of the source road, "
+                           "diversion_scenarios.parquet) is applied; strategy-driven rerouting is "
+                           "evaluated with /twin/comparisons; fixed-percentage diversion plans are "
+                           "not imposed in the twin")
+    if "sensor_profile" in cfg:
+        return "demand_only", ("the live twin has no observation consumer; the sensor profile "
+                               "is applied by /twin/comparisons (observation layer)")
+    if "forecast_error" in cfg or "adoption_levels" in cfg:
+        return "demand_only", ("evaluated by /twin/comparisons (prediction error / adoption "
+                               "parameters); the live twin runs the demand profile")
     return "demand_only", ("the scenario's special configuration (" + ", ".join(sorted(cfg))
-                           + ") is evaluated by other services; the twin runs its demand "
-                           "profile only")
+                           + ") is evaluated outside the twin (experiments); the twin runs its "
+                           "demand profile only")
 
 
 class ScenarioCatalog:
@@ -206,6 +273,16 @@ class ScenarioCatalog:
                 "closure_status"])
             self._library = {r["incident_id"]: r for r in df.to_dict("records")}
         return self._library
+
+    def diversion(self, diversion_id: str) -> dict[str, Any] | None:
+        path = self.dir / "diversion_scenarios.parquet"
+        if not path.is_file():
+            return None
+        df = pd.read_parquet(path, columns=["diversion_id", "source_road", "start_time",
+                                            "duration_minutes", "incident_context",
+                                            "incident_capacity_multiplier"])
+        rows = df[df["diversion_id"] == diversion_id]
+        return None if rows.empty else rows.iloc[0].to_dict()
 
     def get(self, scenario_id: str) -> dict[str, Any]:
         for s in self.scenarios:
@@ -247,7 +324,10 @@ class ScenarioCatalog:
                   // INTERVAL_MINUTES)
         support, notes = _support(scen)
         plan = ScenarioPlan(scen, hourly, scale, weekend, max(end, start + 1),
-                            support=support, notes=notes)
+                            support=support, notes=notes,
+                            od_bias=float(profile["directional_peak_bias"]) if profile else None,
+                            profile_id=profile.get("profile_id") if profile else None,
+                            focus_zones=profile.get("focus_zones") if profile else None)
         ic = scen.get("incident_configuration") or {}
         entries: list[tuple[dict[str, Any], str]] = []
         if "affected_edge_id" in ic:
@@ -257,6 +337,13 @@ class ScenarioCatalog:
                                        "capacity_multiplier": ic["capacity_multiplier"],
                                        "incident_id": ic.get("incident_id")}},
                             ic["start_time"]))
+        if "diversion_id" in ic:
+            div = self.diversion(ic["diversion_id"])
+            if div is not None and str(div.get("incident_context")) == "complete_road_closure":
+                entries.append(({"incident_id": ic["diversion_id"], "affected_edge_id":
+                                 div["source_road"], "duration_minutes": int(div["duration_minutes"]),
+                                 "capacity_multiplier": float(div["incident_capacity_multiplier"]),
+                                 "speed_multiplier": 1.0}, str(div["start_time"])))
         for inc_id in ic.get("incidents", []):
             lib = self.library.get(inc_id)
             if lib is None:
@@ -280,6 +367,41 @@ class ScenarioCatalog:
                                "network.", {"road_id": road})
             plan.incidents.append({**item, "road_id": road, "edge": sim_index[road]})
         return plan
+
+
+def interval_conditions(plan: ScenarioPlan, n_edges: int, i: int,
+                        live: dict[str, dict] | None = None, index: dict[str, int] | None = None
+                        ) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str]]:
+    """(capacity multiplier, speed multiplier, closed mask, live incident ids) for interval ``i``.
+
+    Network-wide effects multiply; road incidents (scenario and live) combine by minimum (rule
+    of the V2.1 generator); any closure closes the road; live speed multipliers multiply."""
+    cap = np.ones(n_edges)
+    spd = np.ones(n_edges)
+    closed = np.zeros(n_edges, bool)
+    for net_inc in plan.network:
+        if net_inc["start"] <= i < net_inc["end"]:
+            cap *= net_inc["capacity_multiplier"]
+            spd *= net_inc["speed_multiplier"]
+    inc_cap = np.ones(n_edges)
+    for inc in plan.incidents:
+        if inc["start"] <= i < inc["end"]:
+            if inc["closed"]:
+                closed[inc["edge"]] = True
+            else:
+                inc_cap[inc["edge"]] = min(inc_cap[inc["edge"]], inc["capacity_multiplier"])
+    live_ids: list[str] = []
+    for road, eff in (live or {}).items():
+        e = (index or {}).get(road)
+        if e is None:
+            continue
+        live_ids.extend(eff.get("incident_ids", []))
+        if eff.get("closed"):
+            closed[e] = True
+        else:
+            inc_cap[e] = min(inc_cap[e], float(eff.get("capacity_multiplier", 1.0)))
+        spd[e] *= max(float(eff.get("speed_multiplier", 1.0)), 0.05)
+    return cap * inc_cap, spd, closed, live_ids
 
 
 # ---- the steppable twin -------------------------------------------------------------------
@@ -308,12 +430,8 @@ class DigitalTwin:
         self.demand_multiplier = float(demand_multiplier)
         ss = np.random.SeedSequence(self.seed)
         self.rng_poi = np.random.default_rng(ss.spawn(6)[5])
-        dcfg = self.cfg["demand"]
-        vol = dcfg["base_daily_trips"] * plan.volume_scale * self.demand_multiplier
-        if plan.weekend:
-            vol *= dcfg["weekend_volume_factor"]
-        self.hourly = plan.hourly_profile
-        self.scale = vol / self.hourly.sum() / (60 / INTERVAL_MINUTES)
+        self.od = od_model_for(self.cfg, setup, plan)
+        self.scale = interval_scale(self.cfg, plan, self.demand_multiplier)
         self.dt = INTERVAL_MINUTES * 60.0
         self.storage = getattr(self.model, "storage_eff", self.net.storage_veh)
         self.start_ts = pd.Timestamp(WEEKEND_START if plan.weekend else WEEKDAY_START,
@@ -322,7 +440,7 @@ class DigitalTwin:
         self.total_intervals = plan.end_interval
         self.last: dict[str, Any] | None = None
         self.max_abs_residual = 0.0
-        self.step_ms: list[float] = []
+        self.step_ms: deque[float] = deque(maxlen=IPD)  # bounded (one day of intervals)
         self.kpi_rows: list[dict[str, Any]] = []
 
     @property
@@ -334,33 +452,8 @@ class DigitalTwin:
             self.interval if interval is None else interval))
 
     def _multipliers(self, i: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str]]:
-        cap = np.ones(self.N)
-        spd = np.ones(self.N)
-        closed = np.zeros(self.N, bool)
-        for net_inc in self.plan.network:
-            if net_inc["start"] <= i < net_inc["end"]:
-                cap *= net_inc["capacity_multiplier"]
-                spd *= net_inc["speed_multiplier"]
-        inc_cap = np.ones(self.N)
-        for inc in self.plan.incidents:
-            if inc["start"] <= i < inc["end"]:
-                if inc["closed"]:
-                    closed[inc["edge"]] = True
-                else:
-                    inc_cap[inc["edge"]] = min(inc_cap[inc["edge"]], inc["capacity_multiplier"])
-        live_ids: list[str] = []
-        if self.live_effects is not None:
-            for road, eff in (self.live_effects() or {}).items():
-                e = self.index.get(road)
-                if e is None:
-                    continue
-                live_ids.extend(eff.get("incident_ids", []))
-                if eff.get("closed"):
-                    closed[e] = True
-                else:
-                    inc_cap[e] = min(inc_cap[e], float(eff.get("capacity_multiplier", 1.0)))
-                spd[e] *= max(float(eff.get("speed_multiplier", 1.0)), 0.05)
-        return cap * inc_cap, spd, closed, live_ids
+        live = self.live_effects() if self.live_effects is not None else None
+        return interval_conditions(self.plan, self.N, i, live, self.index)
 
     def step(self) -> dict[str, Any]:
         """Advance one interval and return the frame (compact per-edge arrays + KPIs)."""
@@ -368,13 +461,10 @@ class DigitalTwin:
             raise AppError(409, "CONFLICT", "The run reached the end of its horizon.")
         t0 = time.perf_counter()
         i = self.interval
-        hour = (i * INTERVAL_MINUTES) // 60
         cap_mult, spd_mult, closed, live_ids = self._multipliers(i)
-        od = self.setup.od
-        a, b = self.dm.hourly_mix(hour, self.cfg)
-        expected = (od.m_off * (1 - min(1.0, a + b)) + od.m_am * a + od.m_pm * b) * (
-            self.scale * self.hourly[hour])
+        expected = expected_demand(self.cfg, self.od, self.plan, self.scale, i)
         realised = self.rng_poi.poisson(expected).astype(float)
+        self.model.cap_mult_now = cap_mult  # read by policy engines (strategy hook)
         path_trips = self.model.split_demand(realised, self.model.last_tt, closed)
         st = self.model.run_interval(path_trips, cap_mult, spd_mult, closed)
         c = dict(st.counters)
@@ -808,6 +898,23 @@ class SimulationServiceImpl:
         tmp.write_text(json.dumps(data, default=str), encoding="utf-8")
         tmp.replace(path)
         run.result_path = str(path)
+        prune_files(out_dir, "run_*.json", self.settings.sim_keep_runs, keep={path})
+
+
+def prune_files(directory: Path, pattern: str, keep_last: int, keep: set[Path] | None = None
+                ) -> list[Path]:
+    """Bounded retention: delete all but the ``keep_last`` newest files matching ``pattern``."""
+    files = sorted(Path(directory).glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True)
+    removed = []
+    for f in files[keep_last:]:
+        if keep and f in keep:
+            continue
+        try:
+            f.unlink()
+            removed.append(f)
+        except OSError:
+            pass
+    return removed
 
 
 def build_simulation_service(ctx: Any, event_bus: Any = None, incident_service: Any = None,

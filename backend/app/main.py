@@ -15,7 +15,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 
-from app.api.routes import domains, health, realtime, system
+from app.api.routes import domains, health, realtime, system, twin
 from app.core.config import Settings, get_settings
 from app.core.container import ServiceContainer
 from app.core.errors import install_exception_handlers
@@ -165,6 +165,7 @@ def create_app(
     api.include_router(health.router)
     api.include_router(system.router)
     api.include_router(domains.router)
+    api.include_router(twin.router)
     if settings.ws_enabled:
         api.include_router(realtime.router)
     app.include_router(api)

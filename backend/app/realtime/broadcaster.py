@@ -27,6 +27,7 @@ from typing import Any
 from starlette.concurrency import run_in_threadpool
 
 from app.realtime.bus import EventBus
+from app.core.timeutils import now_dhaka
 from app.realtime.events import Channel, EventEnvelope
 
 logger = logging.getLogger("transitiq.realtime.broadcaster")
@@ -48,45 +49,63 @@ class ReplayBroadcaster:
         self._task: asyncio.Task | None = None
 
     # -- payloads (run in a worker thread) ---------------------------------------------------
-    def build(self, interval: int) -> list[EventEnvelope]:
-        rt = self.rt
-        snap = rt.state.snapshot(interval)
-        base = {"interval": interval, "timestamp": snap.timestamp.isoformat(), "time_basis": "replay",
-                "synthetic": True, "dataset_version": rt.ctx.version}
+    def _base(self, interval: int, snap: Any) -> dict[str, Any]:
+        return {"interval": interval, "timestamp": snap.timestamp.isoformat(), "time_basis": "replay",
+                "synthetic": True, "dataset_version": self.rt.ctx.version}
+
+    def build_traffic(self, interval: int) -> list[EventEnvelope]:
+        """traffic.updated and network_health.updated (fast: one cached state snapshot)."""
+        snap = self.rt.state.snapshot(interval)
+        base = self._base(interval, snap)
         summary = snap.summary()
-        events = [EventEnvelope(type="traffic.updated", channel=Channel.TRAFFIC, payload={
-            **base, "summary": summary,
-            "speed_kph": [_num(v) for v in snap.speed_obs.tolist()],
-            "congestion_level": [int(v) for v in snap.congestion_level.tolist()],
-            "closed": [bool(v) for v in snap.closed.tolist()],
-        })]
-        alerts_svc = rt.services.get("alerts")
-        if alerts_svc is not None and hasattr(alerts_svc, "alerts_at"):
-            try:
-                alerts = [a.model_dump(mode="json") for a in alerts_svc.alerts_at(interval)]
-                ids = {a["alert_id"] for a in alerts}
-                events.append(EventEnvelope(type="alerts.updated", channel=Channel.ALERTS, payload={
-                    **base, "alerts": alerts, "count": len(alerts),
-                    "added": sorted(ids - self._alert_ids), "removed": sorted(self._alert_ids - ids)}))
-                self._alert_ids = ids
-            except Exception as exc:  # noqa: BLE001 - alerts are optional
-                logger.debug("alerts not broadcast", extra={"reason": str(exc)})
-        events.append(EventEnvelope(type="network_health.updated", channel=Channel.NETWORK_HEALTH, payload={
-            **base, **{k: summary.get(k) for k in ("edges", "observed", "missing", "stale")},
-            "closed_edges": int(snap.closed.sum()), "live_incidents": len(snap.live_incidents or {}),
-        }))
-        return events
+        return [
+            EventEnvelope(type="traffic.updated", channel=Channel.TRAFFIC, payload={
+                **base, "summary": summary,
+                "speed_kph": [_num(v) for v in snap.speed_obs.tolist()],
+                "congestion_level": [int(v) for v in snap.congestion_level.tolist()],
+                "closed": [bool(v) for v in snap.closed.tolist()],
+            }),
+            EventEnvelope(type="network_health.updated", channel=Channel.NETWORK_HEALTH, payload={
+                **base, **{k: summary.get(k) for k in ("edges", "observed", "missing", "stale")},
+                "closed_edges": int(snap.closed.sum()), "live_incidents": len(snap.live_incidents or {}),
+            }),
+        ]
+
+    def build_alerts(self, interval: int) -> list[EventEnvelope]:
+        """alerts.updated (slower: advances the alert state and its forecasts)."""
+        alerts_svc = self.rt.services.get("alerts")
+        if alerts_svc is None or not hasattr(alerts_svc, "alerts_at"):
+            return []
+        try:
+            alerts = [a.model_dump(mode="json") for a in alerts_svc.alerts_at(interval)]
+        except Exception as exc:  # noqa: BLE001 - alerts are optional
+            logger.debug("alerts not broadcast", extra={"reason": str(exc)})
+            return []
+        ids = {a["alert_id"] for a in alerts}
+        ev = EventEnvelope(type="alerts.updated", channel=Channel.ALERTS, payload={
+            **self._base(interval, self.rt.state.snapshot(interval)), "alerts": alerts, "count": len(alerts),
+            "added": sorted(ids - self._alert_ids), "removed": sorted(self._alert_ids - ids)})
+        self._alert_ids = ids
+        return [ev]
+
+    def build(self, interval: int) -> list[EventEnvelope]:
+        return self.build_traffic(interval) + self.build_alerts(interval)
 
     # -- loop --------------------------------------------------------------------------------
+    async def _publish(self, events: list[EventEnvelope]) -> None:
+        for ev in events:
+            ev.emitted_at = now_dhaka()  # stamped when sent, so delivery delay excludes build time
+            await self.bus.publish(ev)
+            self.published += 1
+
     async def tick(self) -> bool:
         interval = self.rt.ctx.clock.current_interval()
         if interval == self.last_interval:
             return False
-        events = await run_in_threadpool(self.build, interval)
-        for ev in events:
-            await self.bus.publish(ev)
-            self.published += 1
         self.last_interval = interval
+        await self._publish(await run_in_threadpool(self.build_traffic, interval))
+        if self.rt.ctx.clock.current_interval() == interval:  # skip stale alert work if the clock moved on
+            await self._publish(await run_in_threadpool(self.build_alerts, interval))
         return True
 
     async def run(self) -> None:

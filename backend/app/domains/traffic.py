@@ -83,6 +83,11 @@ class EdgePrediction(ProvisionalModel):
     predicted_congestion_level: int | None = Field(default=None, ge=0, le=4)
     model: str
     reliability: Literal["high", "medium", "low"]
+    # Phase 2B (optional, backward compatible): degraded input / fallback flag, whether the interval bounds are
+    # supported by measured coverage for this condition, and an out-of-distribution input flag
+    degraded: bool | None = None
+    uncertainty_reliable: bool | None = None
+    ood: bool | None = None
 
 
 class PredictionSet(Freshness):

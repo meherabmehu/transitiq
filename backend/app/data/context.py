@@ -123,6 +123,7 @@ class DatasetContext:
         self.scenarios_dir = p(shared["scenarios"])
         self.manifests_dir = self.repo_root / "datasets" / "manifests"
         self._cache: OrderedDict[tuple, pd.DataFrame] = OrderedDict()
+        self.cache_stats: dict[str, int] = {"hits": 0, "misses": 0}
         self._cache_days = max(1, cache_days)
         self._cache_lock = threading.Lock()
         self._pf_lock = threading.Lock()
@@ -233,27 +234,49 @@ class DatasetContext:
 
     def read_day(self, name: str, day: int, columns: list[str]) -> pd.DataFrame:
         """One row group (one day, 288 × 517 rows, sim order within each interval)."""
+        cols = list(dict.fromkeys(["timestamp", "road_id", *columns]))
+        return self._ensure_day(name, day, cols)[cols]
+
+    def _ensure_day(self, name: str, day: int, cols: list[str]) -> pd.DataFrame:
+        """The cached day frame of ``name`` containing at least ``cols`` (not a copy: do not mutate)."""
         if not 0 <= day < self.n_intervals // INTERVALS_PER_DAY:
             raise AppError(422, "OUT_OF_RANGE", "day outside the stored history", {"day": day})
-        cols = tuple(dict.fromkeys(["timestamp", "road_id", *columns]))
-        key = (name, day, cols)
+        # One cached frame per (table, day) holding the union of the columns asked for so far:
+        # a request for new columns reads only those (callers with different column sets used
+        # to evict each other and re-read whole days).
+        key = (name, day)
         with self._cache_lock:
             hit = self._cache.get(key)
             if hit is not None:
                 self._cache.move_to_end(key)
-                return hit
+                missing = [c for c in cols if c not in hit.columns]
+                if not missing:
+                    self.cache_stats["hits"] += 1
+                    return hit
+            else:
+                missing = cols
         pf = self._parquet(name)
         with self._pf_lock:  # ParquetFile is not documented as thread-safe
-            df = pf.read_row_group(day, columns=list(cols)).to_pandas()
-        if len(df) != INTERVALS_PER_DAY * self.n_edges:
+            part = pf.read_row_group(day, columns=missing).to_pandas()
+        if len(part) != INTERVALS_PER_DAY * self.n_edges:
             raise AppError(500, "DATASET_INTEGRITY", "unexpected row-group size",
-                           {"table": name, "day": day, "rows": len(df)})
+                           {"table": name, "day": day, "rows": len(part)})
         with self._cache_lock:
-            self._cache[key] = df
+            self.cache_stats["misses"] += 1
+            cur = self._cache.get(key)
+            if cur is None:
+                merged = part
+            else:
+                merged = cur.copy()
+                for c in part.columns:
+                    if c not in merged.columns:
+                        merged[c] = part[c].to_numpy()
+            self._cache[key] = merged
+            self._cache.move_to_end(key)
             dynamic = [k for k in self._cache if k[0] != "static"]
             while len(dynamic) > self._cache_days * 3:
                 self._cache.pop(dynamic.pop(0), None)
-        return df
+        return merged
 
     def read_interval(self, name: str, interval: int, columns: list[str]) -> pd.DataFrame:
         """The 517 rows of one 5-min interval, in ``sim_edge_index`` order."""
@@ -261,9 +284,10 @@ class DatasetContext:
             raise AppError(422, "OUT_OF_RANGE", "interval outside the stored history",
                            {"interval": interval})
         day, k = divmod(int(interval), INTERVALS_PER_DAY)
-        df = self.read_day(name, day, columns)
+        cols = list(dict.fromkeys(["timestamp", "road_id", *columns]))
+        df = self._ensure_day(name, day, cols)
         n = self.n_edges
-        return df.iloc[k * n:(k + 1) * n].reset_index(drop=True)
+        return df.iloc[k * n:(k + 1) * n][cols].reset_index(drop=True)
 
     def read_range(self, name: str, start: int, end: int, columns: list[str],
                    sim_indices: list[int] | None = None) -> pd.DataFrame:
@@ -276,14 +300,15 @@ class DatasetContext:
         n = self.n_edges
         parts = []
         for day in range(start // INTERVALS_PER_DAY, (end - 1) // INTERVALS_PER_DAY + 1):
-            df = self.read_day(name, day, columns)
+            cols = list(dict.fromkeys(["timestamp", "road_id", *columns]))
+            df = self._ensure_day(name, day, cols)
             lo = max(start, day * INTERVALS_PER_DAY) - day * INTERVALS_PER_DAY
             hi = min(end, (day + 1) * INTERVALS_PER_DAY) - day * INTERVALS_PER_DAY
             block = df.iloc[lo * n:hi * n]
             if sim_indices is not None:
                 pos = (np.arange(hi - lo)[:, None] * n + np.asarray(sim_indices)[None, :]).ravel()
                 block = block.iloc[pos]
-            parts.append(block)
+            parts.append(block[cols])
         return pd.concat(parts, ignore_index=True)
 
     # ---- metadata ------------------------------------------------------------------------

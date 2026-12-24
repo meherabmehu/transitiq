@@ -1,5 +1,9 @@
 # Frontend page → backend capability mapping
 
+> **Phase 2A record.** The statuses below describe the Phase 2A foundation (most domains answered 501).
+> For the implemented Phase 2B API use [`../../docs/frontend_integration/README.md`](../../docs/frontend_integration/README.md)
+> and the traceability matrix [`../../docs/requirements_traceability.md`](../../docs/requirements_traceability.md).
+
 Sources: the 8 pages of `docs/frontend_product_plan.md` and the feature IDs **F01–F24** of
 `docs/feature_dataset_matrix.md`. Both are uncommitted Phase 1.6 files at the time of
 writing (read from the Phase 1.6 working tree, not copied here). This mapping uses the
