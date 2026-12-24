@@ -1,0 +1,186 @@
+{
+  "checks": [
+    {
+      "group": "traffic",
+      "check": "required columns present",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "group": "traffic",
+      "check": "no duplicate (timestamp, road_id)",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "all road ids valid simulation edges",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "regular 5-minute timestamps",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "complete road coverage per timestamp",
+      "passed": true,
+      "detail": [
+        517
+      ]
+    },
+    {
+      "group": "traffic",
+      "check": "no infinite values",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "no negative vehicle counts/flows",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "no negative queues",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "speeds within [0, 1.1 x free-flow]",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "travel time consistent with speed and length",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "congestion levels in {0,1,2,3}",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "positive capacities",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "weekend flag matches configured weekend days",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "closed roads receive no inflow",
+      "passed": true,
+      "detail": {
+        "closed_rows": 52,
+        "inflow": 0.0
+      }
+    },
+    {
+      "group": "traffic",
+      "check": "per-edge vehicle conservation",
+      "passed": true,
+      "detail": 0.00202
+    },
+    {
+      "group": "traffic",
+      "check": "occupancy carried over between intervals",
+      "passed": true,
+      "detail": 0.00103
+    },
+    {
+      "group": "traffic",
+      "check": "network-wide vehicle conservation",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "group": "traffic",
+      "check": "diverted trips <= 3 % of generated",
+      "passed": true,
+      "detail": 0.00083
+    },
+    {
+      "group": "traffic",
+      "check": "incident road ids valid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "traffic",
+      "check": "incident end after start",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "traffic",
+      "check": "same seed reproduces identical data (day 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "traffic",
+      "check": "different seed produces different data",
+      "passed": true,
+      "detail": 0.1528
+    }
+  ],
+  "rows": 4466880,
+  "columns": 37,
+  "row_groups": 30,
+  "missing_value_rates_pct": {
+    "vehicle_count_5min": 1.557,
+    "flow_vph": 1.557,
+    "avg_speed_kph": 1.558,
+    "travel_time_sec": 1.558,
+    "volume_capacity_ratio": 1.558,
+    "queue_length_vehicles": 1.557,
+    "congestion_level": 1.558
+  },
+  "data_quality_flags": {
+    "ok": 4397267,
+    "missing_random": 67221,
+    "sensor_outage": 2340,
+    "road_closed": 52
+  },
+  "closed_road_rows": 52,
+  "max_edge_conservation_error_veh": 0.00202178955078125,
+  "max_carryover_error_veh": 0.00102996826171875,
+  "network_balance_max_abs_error_veh": 2.6542693376541138e-08,
+  "final_network_counters": {
+    "cum_generated": 3633673.0,
+    "cum_entered": 3632162.6398024852,
+    "cum_completed": 3628602.2429081844,
+    "cum_diverted_closure": 804.3898856161404,
+    "cum_diverted_gridlock": 2216.67673640754,
+    "cum_unserved": 1510.3601975023962,
+    "cum_waiting_at_origin": 0.0,
+    "cum_in_network": 539.3302722687433
+  },
+  "diverted_share": 0.0008314085009916083,
+  "n_incidents": 88,
+  "incidents_by_type": {
+    "minor_accident": 36,
+    "vehicle_breakdown": 19,
+    "major_accident": 17,
+    "road_works": 12,
+    "road_closure": 4
+  },
+  "determinism": {
+    "same_seed_identical": true,
+    "different_seed_mean_abs_outflow_diff_relative": 0.15276897138819986
+  }
+}

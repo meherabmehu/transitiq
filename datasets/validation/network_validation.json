@@ -1,0 +1,255 @@
+{
+  "checks": [
+    {
+      "group": "network",
+      "check": "corridor Shyamoli->Mohakhali has >= 2 diverse alternatives",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "group": "network",
+      "check": "corridor Farmgate->Agargaon has >= 2 diverse alternatives",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "group": "network",
+      "check": "corridor Mohakhali->Farmgate has >= 2 diverse alternatives",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "group": "network",
+      "check": "corridor Agargaon->Bijoy Sarani has >= 2 diverse alternatives",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "group": "network",
+      "check": "no duplicate directed edge ids",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "network",
+      "check": "no invalid geometries",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "network",
+      "check": "single weakly connected component",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "group": "network",
+      "check": ">= 95 % random OD pairs reachable",
+      "passed": true,
+      "detail": "295/300"
+    },
+    {
+      "group": "network",
+      "check": "simulation subnetwork strongly connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "network",
+      "check": "simulation subnetwork >= 200 edges",
+      "passed": true,
+      "detail": 517
+    },
+    {
+      "group": "network",
+      "check": "all landmarks covered by simulation network",
+      "passed": true,
+      "detail": {
+        "Agargaon": 122.3,
+        "Farmgate": 153.6,
+        "Bijoy Sarani": 5.1,
+        "Shyamoli": 37.9,
+        "Mohakhali": 198.3
+      }
+    },
+    {
+      "group": "network",
+      "check": "positive lengths, capacities and speeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "network",
+      "check": "lanes within [1, max]",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "full_network": {
+    "n_intersections": 6267,
+    "n_junctions_street_count_ge3": 4920,
+    "n_directed_segments": 14981,
+    "n_unique_road_names": 737,
+    "total_directed_length_km": 1163.52,
+    "highway_class_distribution": {
+      "residential": 10501,
+      "living_street": 1481,
+      "tertiary": 952,
+      "unclassified": 650,
+      "secondary": 414,
+      "primary": 399,
+      "trunk": 293,
+      "secondary_link": 72,
+      "tertiary_link": 72,
+      "primary_link": 64,
+      "trunk_link": 57,
+      "motorway_link": 14,
+      "motorway": 10,
+      "road": 2
+    },
+    "oneway_segments": 1447,
+    "missing_maxspeed_pct": 93.92,
+    "missing_lanes_pct": 86.62,
+    "restricted_segments_not_routable": 26,
+    "invalid_geometries": 0,
+    "duplicate_road_ids": 0,
+    "weakly_connected_components": 1,
+    "strongly_connected_components": 43,
+    "largest_scc_nodes": 6208,
+    "nodes_outside_largest_scc": 59,
+    "random_od_pairs_tested": 300,
+    "random_od_pairs_reachable": 295,
+    "isolated_segments": 0,
+    "free_flow_time_sec_min": 0.125,
+    "free_flow_time_sec_max": 236.343,
+    "coordinate_bounds": {
+      "lat_min": 23.7466727,
+      "lat_max": 23.8087184,
+      "lon_min": 90.3488644,
+      "lon_max": 90.4129776
+    },
+    "max_abs_length_difference_m_osmnx_vs_utm": 9.954999999999927
+  },
+  "simulation_subnetwork": {
+    "n_nodes": 367,
+    "n_directed_edges": 517,
+    "total_length_km": 53.97,
+    "strongly_connected": true,
+    "highway_class_distribution": {
+      "primary": 173,
+      "trunk": 147,
+      "secondary": 112,
+      "primary_link": 35,
+      "trunk_link": 31,
+      "secondary_link": 19
+    },
+    "lanes_imputed_pct": 22.05,
+    "maxspeed_missing_pct": 56.87,
+    "capacity_vph_min": 560.0,
+    "capacity_vph_max": 5400.0,
+    "edges_shorter_than_20m": 148
+  },
+  "landmark_coverage": {
+    "Agargaon": {
+      "nearest_node_m": 122.3,
+      "nearest_sim_node_m": 122.3,
+      "nearest_sim_node_id": 11411630760,
+      "covered": true
+    },
+    "Farmgate": {
+      "nearest_node_m": 52.5,
+      "nearest_sim_node_m": 153.6,
+      "nearest_sim_node_id": 1990872077,
+      "covered": true
+    },
+    "Bijoy Sarani": {
+      "nearest_node_m": 5.1,
+      "nearest_sim_node_m": 5.1,
+      "nearest_sim_node_id": 1552436542,
+      "covered": true
+    },
+    "Shyamoli": {
+      "nearest_node_m": 37.9,
+      "nearest_sim_node_m": 37.9,
+      "nearest_sim_node_id": 2965085103,
+      "covered": true
+    },
+    "Mohakhali": {
+      "nearest_node_m": 72.7,
+      "nearest_sim_node_m": 198.3,
+      "nearest_sim_node_id": 5734862174,
+      "covered": true
+    }
+  },
+  "demonstration_corridors": {
+    "Shyamoli -> Mohakhali": [
+      {
+        "free_flow_time_min": 10.33,
+        "length_km": 6.313,
+        "n_edges": 47
+      },
+      {
+        "free_flow_time_min": 10.81,
+        "length_km": 6.675,
+        "n_edges": 53
+      },
+      {
+        "free_flow_time_min": 11.27,
+        "length_km": 7.396,
+        "n_edges": 71
+      }
+    ],
+    "Farmgate -> Agargaon": [
+      {
+        "free_flow_time_min": 5.64,
+        "length_km": 3.288,
+        "n_edges": 27
+      },
+      {
+        "free_flow_time_min": 7.13,
+        "length_km": 4.158,
+        "n_edges": 34
+      },
+      {
+        "free_flow_time_min": 7.63,
+        "length_km": 4.132,
+        "n_edges": 26
+      }
+    ],
+    "Mohakhali -> Farmgate": [
+      {
+        "free_flow_time_min": 6.62,
+        "length_km": 4.147,
+        "n_edges": 40
+      },
+      {
+        "free_flow_time_min": 8.14,
+        "length_km": 5.137,
+        "n_edges": 53
+      },
+      {
+        "free_flow_time_min": 8.25,
+        "length_km": 4.835,
+        "n_edges": 41
+      }
+    ],
+    "Agargaon -> Bijoy Sarani": [
+      {
+        "free_flow_time_min": 4.23,
+        "length_km": 2.455,
+        "n_edges": 14
+      },
+      {
+        "free_flow_time_min": 5.66,
+        "length_km": 3.308,
+        "n_edges": 22
+      },
+      {
+        "free_flow_time_min": 6.26,
+        "length_km": 3.786,
+        "n_edges": 32
+      }
+    ]
+  },
+  "turn_restrictions": "not processed (documented limitation)"
+}
