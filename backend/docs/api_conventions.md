@@ -81,7 +81,7 @@ traffic operator role.
 | `X-Response-Time-Ms` | out | time until the response started, in ms |
 | `X-RateLimit-Limit/Remaining/Reset`, `Retry-After` | out | rate-limit state |
 | `Cache-Control: no-store` | out | on every `/api` response unless the endpoint sets its own |
-| security headers | out | `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Permissions-Policy`, `Content-Security-Policy` (not on the docs pages), `Strict-Transport-Security` only if `TRANSITIQ_HSTS_ENABLED=true` |
+| security headers | out | `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` (web-app pages: `strict-origin-when-cross-origin`, required by the OpenStreetMap tile policy), `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Permissions-Policy`, `Content-Security-Policy` (not on the docs pages), `Strict-Transport-Security` only if `TRANSITIQ_HSTS_ENABLED=true` |
 
 CORS: only `TRANSITIQ_CORS_ORIGINS`; exposed headers include the request id, timing and rate-limit headers.
 

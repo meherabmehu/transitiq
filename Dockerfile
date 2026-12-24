@@ -60,6 +60,9 @@ COPY experiments/phase2b/ experiments/phase2b/
 COPY ml/ ml/
 COPY models/ models/
 COPY datasets/ datasets/
+# The traffic tables are stored through Git LFS. Fail the image build if checkout supplied
+# LFS pointer text instead of the Parquet objects.
+RUN python -c "import pyarrow.parquet as pq; from pathlib import Path; root=Path('datasets/synthetic/v2_1'); [pq.ParquetFile(str(root / name)) for name in ('historical_traffic.parquet', 'traffic_features.parquet', 'traffic_targets.parquet')]"
 COPY backend/ backend/
 COPY --from=frontend /build/dist/ frontend/dist/
 

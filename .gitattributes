@@ -4,3 +4,6 @@
 *.png binary
 *.graphml text eol=lf
 *.geojson text eol=lf
+datasets/synthetic/v2_1/historical_traffic.parquet filter=lfs diff=lfs merge=lfs -text
+datasets/synthetic/v2_1/traffic_features.parquet filter=lfs diff=lfs merge=lfs -text
+datasets/synthetic/v2_1/traffic_targets.parquet filter=lfs diff=lfs merge=lfs -text

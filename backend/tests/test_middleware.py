@@ -181,3 +181,10 @@ def test_metrics_record_real_requests(make_settings: Callable[..., Settings]) ->
     assert snapshot["websocket"]["active_connections"] == 0
     for name in ("routing_latency_ms", "prediction_latency_ms", "dataset_freshness_s"):
         assert snapshot["not_available"][name]["status"] == "not_available"
+
+
+def test_frontend_pages_send_origin_referrer_for_map_tiles() -> None:
+    from app.middleware.request_context import security_headers
+
+    assert security_headers("/", hsts=False)["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert security_headers("/api/v1/traffic", hsts=False)["Referrer-Policy"] == "no-referrer"

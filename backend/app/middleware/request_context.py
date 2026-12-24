@@ -78,6 +78,10 @@ def security_headers(path: str, hsts: bool) -> dict[str, str]:
     if not path.startswith("/api"):
         # The bundled web application (served from frontend/dist when it is built).
         headers["Content-Security-Policy"] = FRONTEND_CSP
+        # OpenStreetMap's tile usage policy requires browser requests to carry a Referer;
+        # without one the tile servers may answer "Access blocked". Send the origin only
+        # (never paths or query strings) on cross-origin requests from the pages.
+        headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     elif not path.endswith(_DOCS_SUFFIXES):
         # API responses are JSON: forbid everything. The interactive docs load their own assets.
         headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
