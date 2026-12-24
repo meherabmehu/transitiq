@@ -1,0 +1,57 @@
+{
+  "dataset_version": "v2",
+  "feature_set": "operational",
+  "keys": [
+    "timestamp",
+    "road_id"
+  ],
+  "features": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "observation_age_intervals",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m",
+    "control_type_code"
+  ],
+  "row_filter": "is_junction_connector == False",
+  "excluded_privileged": [
+    "queue_vehicles",
+    "capacity_utilization",
+    "downstream_queue_mean"
+  ],
+  "targets": [
+    "target_speed_5min",
+    "target_speed_15min",
+    "target_speed_30min"
+  ],
+  "derived_targets_not_independent": [
+    "target_travel_time_15min",
+    "target_congestion_15min"
+  ],
+  "notes": [
+    "incident_active / road_closed assume instant knowledge (no detection delay): optimistic",
+    "flow_vph is available only on instrumented roads in reality"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "dataset_version": "v2.1",
+  "feature_set": "simulator_enhanced_upper_bound",
+  "keys": [
+    "timestamp",
+    "road_id"
+  ],
+  "features": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "observation_age_intervals",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m",
+    "control_type_code",
+    "queue_vehicles",
+    "capacity_utilization",
+    "downstream_queue_mean"
+  ],
+  "simulator_only_additions": [
+    "queue_vehicles",
+    "capacity_utilization",
+    "downstream_queue_mean"
+  ],
+  "label": "EXPERIMENTAL UPPER BOUND - uses privileged simulator state not observable in the real world"
+}
