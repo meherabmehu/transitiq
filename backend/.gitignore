@@ -1,0 +1,11 @@
+# Backend-local ignores (the root .gitignore already covers .venv, __pycache__, .env, *.log)
+var/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.coverage
+htmlcov/
