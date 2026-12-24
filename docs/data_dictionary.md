@@ -134,3 +134,59 @@ machine-readable dictionary is `datasets/synthetic/v2/data_dictionary.json`. V1 
 - Targets: the V1 targets, plus `target_congestion_class_15min` (0–4, null for closed or unknown) and
   `target_true_speed_15min` (noise-free; evaluation only).
 - `split_manifest.json` lists the derived targets and the columns excluded from features.
+
+## 7. Phase 1.6 tables
+
+Machine-readable schemas (column types, units, null counts) are in each version's `data_dictionary.json` and in
+`datasets/manifests/complete_dataset_manifest.json`. Join keys: `road_id` = `"{u}_{v}_{key}"` of the OSM graph;
+`sim_edge_index` (0-516) for simulated edges, -1 elsewhere; node ids are OSM node ids. Path columns
+(`ordered_edge_ids`, `road_ids`) are `;`-separated `road_id` lists.
+
+### 7.1 Dataset V2.1 (`datasets/synthetic/v2_1/`)
+
+Same tables and columns as V2 (§6), generated with the V2.1 configuration (`config/data_pipeline_v2_1.yaml`), plus:
+
+| Table | Rows | Content |
+|---|---|---|
+| `signal_parameters.parquet` | 1,752 (73 approaches × 24 h) | `road_id`, `sim_edge_index`, `hour`, `cycle_s`, `green_ratio`, `green_s`, `green_start_s`, `capacity_vph`, `source_type` (assumed timing) |
+
+### 7.2 Supplementary data (`datasets/supplementary/`, real OSM / Open-Meteo unless stated)
+
+| Table | Rows | Key columns |
+|---|---|---|
+| `hospitals.parquet` / `.geojson` | 250 | `hospital_id`, OSM id, names (bn/en), coordinates, `emergency_tag`, snapping (`nearest_sim_node`, `sim_edge_distance_m`, `network_distance_m`, `access_sim_node`), `network_accessible`, `verification_status`, `license` |
+| `emergency_facilities.parquet` / `.geojson` | 95 | as hospitals, `facility_type` ∈ police, hospital, fire_station |
+| `traffic_signals.parquet` | 79 | `signal_id`, `osm_node_id`, `signal_kind` (junction / crossing), OSM tags, network membership, `matched_sim_junction`, `matched_sim_cluster_id` (30 m rule) |
+| `turn_restrictions.parquet` | 524 | `record_kind` (edge rule / turn relation), `from_edge`, `via_node`, `to_edge`, `restriction_type`, `vehicle_type`, `except`, `condition`, `mapping_status` (mapped sim / full network only / unresolved reason) |
+| `weather_dhaka_hourly.parquet` | 4,392 | `timestamp` (Asia/Dhaka), `precipitation_mm`, `rain_mm`, `weather_code_wmo`, `temperature_2m_c`, grid point, `use` |
+| `emergency_requests.parquet` | 2,000 | **synthetic**: `request_id`, `vehicle_type`, `origin_node`, destination facility and node, `request_timestamp`, `time_period`, `traffic_scenario`, `network_reachability`, free-flow times, `seed`, `data_classification`, `personal_data` (always none) |
+| `emergency_vehicle_profiles.json` | 3 profiles | simulation-only assumptions (size in PCU, road access, priority eligibility) |
+
+### 7.3 Derived network (`datasets/derived/`)
+
+| Table | Rows | Content |
+|---|---|---|
+| `road_adjacency.parquet` | 1,544 | `road_id` → `neighbor_road_id` through `connection_node`; up/downstream, `movement_type`, `turn_angle_deg`, validity, restriction status |
+| `intersection_movements.parquet` | 772 | one row per from→to movement at a node: type, angle, connector flags, junction cluster, control type, restriction status |
+| `signal_approaches.parquet` | 73 | signal-controlled approaches with cluster, control source (OSM / inferred), phase, cycle, green, saturation flow, capacity, OSM-tag match |
+| `road_dependencies.parquet` | 7,480 | `source_road`, `affected_road`, `relationship_type` (upstream / downstream structural, historical correlation), `hop_distance`, `shared_path_ratio`, `dependency_score`, `estimation_method` |
+| `road_criticality.parquet` | 517 | betweenness (unweighted and free-flow-time weighted), OD pairs using, mean detour, disconnected pairs, hospital paths using, train-period usage and bottleneck frequency |
+| `alternative_paths.parquet` | 1,931 | per OD: `route_id`, `route_rank`, `route_source`, `ordered_edge_ids`, distance, free-flow time, detour ratio, overlap, `restriction_status`, `reachable` |
+| `route_overlap.parquet` | 2,320 | pairwise overlap of routes of an OD (Jaccard on edges, shared length) |
+| `od_connectivity.parquet` | 3,569 | zone / emergency origin → zone / hospital: reachability, free-flow time, number of alternatives, worst single-closure detour, `disconnected_by_a_single_closure` |
+| `hospital_access_mapping.parquet` | 6,500 | hospital × zone: access node, accessibility, reachability, free-flow time, distances |
+| `bottlenecks.parquet` | 1,506 | per road (or junction) and period: utilization, persistent queue share, delay, queue, standstill share, `bottleneck_score`, `is_bottleneck_top10pct`, `ml_safe` |
+| `congestion_events.parquet` | 2,909 | one row per hysteresis event: start, end, duration, maximum severity, minimum speed (ratio), maximum queue, incident association, recovery |
+| `congestion_event_targets.parquet` | 2,911,680 | future alert labels per road and interval (`congestion_within_5/15/30min`, onset, recovery, levels). **Targets only, never model inputs** |
+
+### 7.4 Scenarios (`datasets/scenarios/`, synthetic)
+
+| File | Rows | Content |
+|---|---|---|
+| `scenario_catalog.json` | 20 | scenarios S01-S20 with start time, duration, datasets, metrics and labelled hypotheses ([scenario_catalog.md](scenario_catalog.md)) |
+| `incident_library.parquet` | 150 | incident type, affected edge, start, duration, severity, capacity and speed multipliers, recovery profile, seed, parameter source |
+| `diversion_scenarios.parquet` | 80 | source road, alternative road, affected OD pairs, diversion percentage, window, incident context, connectivity check |
+| `network_impact_pairs.parquet` | 70 | reference vs intervention configurations with identical demand, seed, initial conditions and incidents; measurement windows |
+| `emergency_priority_pairs.parquet` | 100 | E1/E2/E3 comparison pairs on identical traffic states |
+| `signal_plans.json`, `peak_hour_profiles.json`, `weather_profiles.json`, `sensor_failure_profiles.json`, `adoption_profiles.json`, `special_events.json` | - | scenario parameters (assumptions, labelled) |
+| `result_schemas.json` | - | output schemas for Phase 2 experiment results |

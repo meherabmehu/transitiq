@@ -90,3 +90,18 @@ estimated, experimental assumption, calibrated.
 | demand level | 65,000 trips/day (0.5 × V1) | calibrated | DhaTraX approach speeds; feasibility ≤ 1 % unfinished |
 | congestion classes | 0.75 / 0.50 / 0.30 / 0.15 of free-flow speed, plus closed and unknown | experimental assumption | not calibrated to a Dhaka definition |
 | mixed traffic | average vehicle ≈ 1 PCU (DhaTraX mix with RHD PCU values ≈ 0.9–1.0) | estimated | full multi-class model deferred |
+
+## 8. Phase 1.6: V2.1 and supplementary-data assumptions
+
+| Item | Value | Basis | Effect / test |
+|---|---|---|---|
+| time-of-day signal plan (V2.1) | cycle 90 s 00-06 h and 22-24 h, 150 s 06-07 h and 21-22 h, 240 s 07-21 h; equal split; saturation scale 1.0 | assumption informed by general practice (shorter off-peak cycles); no Dhaka plan available | night speed ratio on controlled approaches 0.17 → 0.36; daytime score unchanged ([final_calibration_report.md §2](final_calibration_report.md)) |
+| demand level (V2.1) | 0.5 × V1 = 65,000 base trips per weekday | calibrated in Phase 1.5, re-tested 0.50-0.70 | stable to 0.55; infeasible from about 0.6 |
+| substep | 10 s | timestep test 5 / 10 / 30 s | 10 s within 2-7 % of 5 s |
+| hospital access snapping | access node within 500 m of a hospital; network access leg at most 2,000 m (search cut-off 5,000 m) | assumption | 90 of 250 hospitals accessible; the others are reported as not network accessible, not snapped far away |
+| emergency vehicle profiles | ambulance 1 PCU (all edges), fire service 3 PCU (trunk to tertiary only), rescue 2 PCU | simulation-only assumption, not an operating policy | used by the emergency probe and the E1-E3 scenarios |
+| emergency requests | 2,000 synthetic requests; ambulance origins are demand loading nodes that are not hospital access nodes | synthetic | 1,463 reachable, 151 reachable with detour, 386 unreachable |
+| alert levels | true speed ratio r: Critical < 0.15 (or standstill), Warning 0.15-0.30, Watch 0.30-0.50, Normal ≥ 0.50; event starts after 2 intervals at Warning or worse and ends after 2 intervals at r ≥ 0.35 | experimental assumption, not a Dhaka definition | hysteresis removes 97.4 % of level switches |
+| road dependencies | structural (upstream and downstream within 3 hops on the line graph, weighted by shared candidate paths) plus historical correlation of speed residuals by weekday/weekend × time-of-day slot (weekend = Friday, Saturday); correlation is not causation | method assumption | 7,480 rows (3,355 + 3,355 structural, 770 correlation) |
+| alternative routes | the generator's candidate paths plus penalty-method alternatives between the same endpoints (edge weight × 1.6), each within 1.5 × the fastest free-flow time and sharing at most 80 % of edges with every accepted route, 1-5 per OD | method assumption | 1,931 routes over 650 ODs (251 added by the penalty method, legal paths only); 6 generator candidate paths use a turn prohibited by mapped restrictions |
+| diversion source roads | non-connector simulated edges of at least 40 m, bottlenecks first | method assumption (connectors are modelling devices) | 10 source roads × 8 settings = 80 diversion scenarios |

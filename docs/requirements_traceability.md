@@ -28,7 +28,7 @@ Priority: P0 essential demo, P1 competitive, P2 advanced, P3 future. Status as o
 | F6 Data validation | Sources, assumptions, limits | Manifest, quality report | all | datasets/validation | 49 checks | Pass rate | Slide | P0 | **Done** |
 | F7 Testing | Normal, edge, failure cases | pytest + validation + scenarios | - | tests | 41 tests passing (Phase 1.5) | - | Slide | P0 | Phase 1 done; app tests pending |
 | F8 Evaluation | Measured evidence | Paired experiments | - | experiments | - | evaluation.md | Results | P0 | Designed (no results yet) |
-| F9 Security and reliability | Auth, validation, failure handling | Token auth, rate limits, fallbacks | - | backend | Failure-mode tests | - | Slide | P1 | Designed (plan.md §41-42) |
+| F9 Security and reliability | Auth, validation, failure handling | Token auth, rate limits, fallbacks | - | backend | Failure-mode tests | - | Slide | P1 | Designed (plan.md §55-56) |
 | F10 Future scalability | Production path | PostGIS, Redis, streaming | - | docs | - | - | Slide | P1 | Documented |
 | Q1 Shortest worse for network? | Braess/UE-vs-SO demonstration | Strategy A/B vs D on corridors | scenarios | experiments | - | ΔTSTT | Slide + twin | P0 | Designed |
 | Q2 Adapt to unusual patterns | Incident/out-of-distribution evaluation, residual-based reliability | Incident features, fallback | S04-S07 | ml | OOD test | MAE under incidents | Forecast page | P1 | Designed |

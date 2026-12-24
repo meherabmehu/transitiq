@@ -57,3 +57,19 @@ No synthetic value is presented anywhere as an observed Dhaka measurement.
 
 Full source assessment: `docs/research/traffic_calibration_sources.md`. No new raw dataset was downloaded in Phase 1.5. No
 commercial traffic layer was used.
+
+## 6. Phase 1.6 additions
+
+All files were retrieved on 24 December 2026 with `python scripts/download/download_supplementary.py`. Queries, endpoints,
+retrieval times, OSM base timestamps and SHA-256 checksums are in `datasets/raw/supplementary/download_metadata.json`.
+
+| Source | Query / window | Use | In Git | Classification |
+|---|---|---|---|---|
+| OSM via Overpass API, `amenity`/`healthcare` = hospital, clinic; `amenity` = fire_station, police; `emergency=ambulance_station` (472 elements) | bounding box 23.74-23.815 N, 90.345-90.425 E | `datasets/supplementary/hospitals.*` (250 hospitals, 234 named, 90 network accessible), `emergency_facilities.*` (66 police, 19 hospital-type, 10 fire stations) | yes (ODbL, attribution kept) | Real geographic data, volunteer-mapped, not verified on the ground |
+| OSM via Overpass API, `type=restriction*` relations (25 elements) plus edge-level rules from the cached graph | same box | `turn_restrictions.parquet`: 499 edge-level rules (419 on simulated edges), 25 turn relations (1 mapped to the simulated network, 8 to the full network only, 16 unresolved) | yes | Real geographic data |
+| OSM via Overpass API, `highway=traffic_signals` and `crossing=traffic_signals` nodes (79 elements) | same box | `traffic_signals.parquet`; 34 match a simulated junction within 30 m (18 clusters) | yes | Real geographic data (signal location only, no timing) |
+| Open-Meteo Historical Weather API (ERA5-based reanalysis), point 23.77 N 90.38 E, hourly precipitation, rain, weather code, temperature | September 2026 and 1 June-31 October 2025 | `weather_dhaka_hourly.parquet` (4,392 rows; September 2026 total 214.4 mm) and `datasets/scenarios/weather_profiles.json` | yes (CC BY 4.0, "Weather data by Open-Meteo.com") | Real reanalysis (modelled, not a rain gauge) |
+
+Not found or not used: open Dhaka signal timing plans, ambulance operating rules, segment-level speed histories, incident
+logs and OD matrices. Emergency vehicle profiles (`emergency_vehicle_profiles.json`) and `emergency_requests.parquet` are
+simulation assumptions and synthetic requests, labelled as such in the files.

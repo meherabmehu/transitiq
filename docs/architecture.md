@@ -183,3 +183,80 @@ flowchart LR
 | Traffic feeds | Synthetic | Streaming ingestion (probe vehicles, cameras such as DhaTraX-style pipelines), data-quality service |
 | Storage | Parquet + SQLite | PostgreSQL + PostGIS, time-series store |
 | Models | Single XGBoost per horizon | Scheduled retraining, drift monitoring, per-region models |
+
+## 13. Phase 1.6 final architecture (planned; revised with dataset findings)
+
+Nothing in this section is implemented. It records the planned stack and the decisions that the Phase 1.6 dataset results changed.
+
+### 13.1 Planned stack
+
+| Layer | Components |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, MapLibre GL JS, Recharts, optional Deck.gl. Pages: [frontend_product_plan.md](frontend_product_plan.md) |
+| Backend | Python 3.12, FastAPI, Pydantic v2, WebSocket (`/ws/traffic`, `/ws/simulation`) |
+| Data | Parquet (history, features, derived network), GeoJSON (map layers), GraphML (OSM graph), SQLite (runs, incidents, experiment results), `datasets/dataset_registry.json` as the single entry point |
+| GIS | OSMnx, NetworkX, GeoPandas, Shapely, PyProj |
+| Machine learning | scikit-learn, XGBoost, optional quantile prediction |
+| Simulation | The existing corrected engine (`scripts/generation/queue_model_v2.py`): aggregate spatial-queue flow, 10 s substeps, fixed-time signals with time-of-day plans, emergency probe compatibility, reproducible scenario replay |
+| Testing | pytest now; API load testing and frontend testing later |
+
+```mermaid
+flowchart LR
+  subgraph Data["Data layer (Phase 1-1.6, implemented)"]
+    REG[(dataset_registry.json)]
+    V21[(synthetic/v2_1<br/>traffic, features, signals)]
+    SUP[(supplementary<br/>hospitals, facilities, restrictions,<br/>signals, weather)]
+    DER[(derived<br/>adjacency, dependencies, criticality,<br/>alternatives, OD, bottlenecks, events)]
+    SCN[(scenarios<br/>catalog S01-S20, incidents,<br/>diversions, emergency pairs)]
+  end
+  subgraph Backend["FastAPI modular monolith (planned)"]
+    LOAD[Dataset loader<br/>reads the registry]
+    GRAPH[Graph service<br/>restriction-aware]
+    SIM[Simulation service<br/>engine v2.1, step/replay]
+    PRED[Prediction service<br/>operational features only]
+    ROUTE[Routing + coordinator<br/>strategies A-F, E1-E3]
+    ALERT[Alert service<br/>hysteresis levels]
+    IMPACT[Network impact analytics]
+    EXP[(SQLite: runs, incidents,<br/>results)]
+  end
+  subgraph Frontend["React + MapLibre (planned)"]
+    P[8 pages]
+  end
+  REG --> LOAD
+  V21 & SUP & DER & SCN --> LOAD
+  LOAD --> GRAPH & SIM & PRED & ALERT & IMPACT
+  SIM -- observations --> PRED --> ROUTE
+  GRAPH --> ROUTE
+  PRED --> ALERT
+  SIM --> IMPACT --> EXP
+  ROUTE & ALERT & IMPACT & SIM --> API[REST + WebSocket] <--> P
+```
+
+### 13.2 Decisions revised by the Phase 1.6 findings
+
+| Finding | Architecture consequence |
+|---|---|
+| The simulated network has 517 edges and loads in memory as numpy arrays; one V2.1 day runs in about 110 s on this laptop (30 days in about 55 min) | The simulator runs in-process, faster than real time. A live 5-minute frame is cheap; a full-day what-if run must be a background job with progress, not a blocking request |
+| Most edges stay near free flow; congestion is concentrated on the signal-controlled approaches and a few bottlenecks (`datasets/derived/bottlenecks.parquet`) | The prediction service and alerts are evaluated on the congested subset, not only overall. The Command Center highlights bottlenecks, not average speed |
+| Junction connectors under 25 m are a modelling device | The graph service keeps them for routing continuity but hides them on the map and excludes them from road-level metrics and ML targets |
+| 30 of the simulated junction clusters are signal-controlled, and only 12 of them match an OSM signal tag within 30 m | Signals are configuration, not ground truth. The signal plan comes from `signal_parameters.parquet` and `signal_plans.json` and is shown as "assumed" in the UI |
+| OSM gives 499 edge-level rules (one-way, access; 419 on simulated edges) but only 25 turn-restriction relations, of which 1 maps to the simulated network and 16 cannot be resolved | Turn restrictions are a thin layer: the routing graph applies `turn_restrictions.parquet` on the full network, the simulator uses only the mapped subset, and API responses say which graph was used |
+| 90 of 250 hospitals are reachable on the network within the snap limits | The emergency module routes only to the mapped hospitals and reports "not network accessible" for the others, rather than snapping far away |
+| Some features in `traffic_features.parquet` are simulator-only (true queue, true demand) | Two manifests: `datasets/manifests/operational_features.json` (allowed as prediction input) and `simulator_features.json` (experimental upper bound only). The prediction service loads only the operational list |
+| DhaTraX covers 3 sites over a few hours per day in April 2026 | Calibration reference only, never a runtime input. The Analytics page shows it as a separate, labelled series |
+| Simulated flow on the comparable approaches is about 15 % of their capacity and of the DhaTraX flow; their low speed comes from fixed-time red time, not from volume ([traffic_flow_audit.md](audits/traffic_flow_audit.md)) | No absolute flow claims in the UI; flows are shown relative to capacity, and delay is split into signal and queue delay |
+
+### 13.3 Future module boundaries
+
+| Module | Input contract | Output contract |
+|---|---|---|
+| `data.loader` | `dataset_registry.json` | typed tables keyed by `road_id` and `sim_edge_index` |
+| `graph` | `road_edges`, `road_nodes`, `turn_restrictions`, `intersection_movements` | NetworkX DiGraph, restriction-aware |
+| `simulation` | scenario entry from `scenario_catalog.json`, seed | per-interval edge state with the `historical_traffic` columns |
+| `prediction` | operational features at time t | speed, level and probability per horizon, with the model id |
+| `routing` | OD request, strategy id, state | ranked routes with ETA, detour and explanation |
+| `alerts` | predictions + observed level | alert events with level, lead time and confidence |
+| `impact` | diversion request (road, percentage, window) | per-edge deltas, ΔTSTT, secondary congestion, recovery |
+| `emergency` | emergency request, strategy E1/E2/E3 | response metrics in the `result_schemas.json` format |
+
+Details: [phase_2_handoff.md](phase_2_handoff.md).

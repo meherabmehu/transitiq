@@ -51,6 +51,17 @@ though `config/data_pipeline_v2.yaml` now holds the calibrated values.
   Phase 1.5 code into a scratch folder. All 8 traffic parquet files are byte-identical to the SHA-256 values in
   `datasets/manifests/v1_baseline_manifest.json`, including `historical_traffic.parquet` (`a725b8c6…`). The run took
   801.5 s because other jobs were running at the same time; the recorded single-job time is 289 s.
+- V2 full regeneration check (24 December 2026, Phase 1.6 Issue 11): the 30-day V2 dataset and its features were
+  regenerated into a scratch folder (`generate_traffic.py --output-dir`, `build_features.py --data-dir`) and compared with
+  `scripts/diagnostics/compare_regeneration.py`. 13 of 14 files, including `historical_traffic.parquet` and
+  `traffic_features.parquet`, are byte-identical and equal to the SHA-256 values in `dataset_manifest.json`;
+  `generation_metadata.json` differs only in `command`, `generated_utc` and `runtime_s`. Result:
+  `datasets/validation/v2/reproducibility_30day.json`.
+- V2.1 determinism: `validate_v2.py --version v2.1` regenerates day 1 and finds it identical; seed 43 differs.
+- Supplementary data (24 December 2026): `python scripts/preprocessing/build_supplementary.py` re-run from the cached raw
+  downloads in `datasets/raw/supplementary/` reproduced all 13 output files byte for byte (hospitals, facilities, signals,
+  restrictions, weather, summary, hospital access mapping, intersection movements, signal approaches). A fresh Overpass
+  download on another date can differ, because OSM changes.
 - V2 provenance: `datasets/synthetic/v2/generation_config.json` stores the full resolved configuration and its SHA-256.
   `datasets/synthetic/v2/dataset_manifest.json` stores file checksums.
 
@@ -58,7 +69,7 @@ though `config/data_pipeline_v2.yaml` now holds the calibrated values.
 
 The large tables are reproducible with the commands above and are listed in `.gitignore`:
 
-- `historical_traffic.parquet`, `traffic_features.parquet` and `traffic_targets.parquet`, for V1 and V2
+- `historical_traffic.parquet`, `traffic_features.parquet` and `traffic_targets.parquet`, for V1, V2 and V2.1
 - the extracted DhaTraX folder (`Traffic_Analysis/`), rebuilt from the committed zip
 
 Small companion tables, samples (`datasets/samples/`, `datasets/samples/v2/`), validation reports and calibration outputs
