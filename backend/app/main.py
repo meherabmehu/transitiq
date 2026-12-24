@@ -38,15 +38,13 @@ from app.realtime.manager import CLOSE_GOING_AWAY, ConnectionManager
 logger = logging.getLogger("transitiq.startup")
 
 API_DESCRIPTION = """
-TransitIQ backend **foundation (Phase 2A)**.
+TransitIQ backend (Phase 2B): predictive urban mobility intelligence on the SYNTHETIC V2.1
+dataset of the Farmgate / Agargaon / Bijoy Sarani / Mohakhali study area.
 
-Working: health/readiness, configuration, error envelope, request ids, rate limiting,
-bearer-token roles, metrics, admin audit log, WebSocket infrastructure with labelled test events.
-
-Domain endpoints (network, traffic, predictions, routes, incidents, emergency, simulation,
-alerts, analytics, experiments) use **PROVISIONAL** contracts and return
-`501 NOT_IMPLEMENTED` until the Phase 2B services are registered. No endpoint returns
-fabricated traffic data, predictions or routes.
+Data-backed domains are served when the dataset registry is present; a domain whose
+service could not start answers `501 NOT_IMPLEMENTED` (see `GET /system/services`).
+Traffic is **replayed synthetic history** or **interactive simulation**, never live Dhaka
+traffic. No endpoint returns fabricated traffic data, predictions or routes.
 """
 
 
@@ -59,6 +57,21 @@ def _startup(container: ServiceContainer) -> None:
         logger.info("database migrations applied (auto-migrate)")
     db_check = database.check_connection()
     registry_present = settings.resolved_dataset_registry_path.is_file()
+    if registry_present and settings.data_services_enabled:
+        from app.services.runtime import build_runtime
+
+        try:
+            container.runtime = build_runtime(container)
+        except Exception as exc:  # noqa: BLE001 - a broken dataset degrades the API, never crashes it
+            container.runtime = None
+            container.runtime_error = f"{type(exc).__name__}: {exc}"
+            logger.error("data runtime unavailable; data-backed domains stay 501",
+                         extra={"error": container.runtime_error})
+        rt = container.runtime
+        if rt is not None:
+            logger.info("data runtime ready", extra={
+                "dataset_version": rt.ctx.version, "timings_s": rt.timings_s, "optional_errors": rt.errors,
+                "verification": (rt.verification or {}).get("status")})
     if settings.require_dataset_registry and not registry_present:
         raise RuntimeError("dataset registry is required but missing: "
                            f"{settings.resolved_dataset_registry_path}")

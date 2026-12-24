@@ -37,6 +37,8 @@ from app.domains.operations import (
 )
 from app.domains.routing import (
     AlternativeRoutesRequest,
+    RerouteRequest,
+    RouteValidateRequest,
     DiversionImpactRequest,
     DiversionImpactResult,
     OptimizationPlan,
@@ -79,6 +81,16 @@ RoadIdsQuery = Annotated[
 
 router = APIRouter()
 
+
+def _op(service: Any, name: str) -> Any:
+    """A service method, or 501 if the registered service (e.g. a placeholder) lacks it."""
+    fn = getattr(service, name, None)
+    if fn is None:
+        from app.core.errors import ServiceNotImplementedError
+
+        raise ServiceNotImplementedError(service.info.name, service.info.dependency, name)
+    return fn
+
 # Road network ------------------------------------------------------------------------------
 network_router = APIRouter(prefix="/network", tags=["road network (provisional)"])
 
@@ -100,6 +112,35 @@ def get_road(
     return service.get_road(road_id)
 
 
+@network_router.get("/metadata", responses=PUBLIC, summary="Dataset and graph metadata")
+def get_network_metadata(service: Annotated[Any, Depends(get_road_network_service)]) -> dict[str, Any]:
+    return _op(service, "metadata")()
+
+
+@network_router.get("/zones", responses=PUBLIC, summary="Synthetic demand zones (GeoJSON)")
+def get_zones(service: Annotated[Any, Depends(get_road_network_service)]) -> dict[str, Any]:
+    return _op(service, "zones")()
+
+
+@network_router.get("/signals", responses=PUBLIC, summary="Signal approaches (assumed timings)")
+def get_signals(service: Annotated[Any, Depends(get_road_network_service)]) -> dict[str, Any]:
+    return _op(service, "signals")()
+
+
+@network_router.get("/restrictions", responses=PUBLIC, summary="Road and turn restrictions (OSM)")
+def get_restrictions(service: Annotated[Any, Depends(get_road_network_service)]) -> dict[str, Any]:
+    return _op(service, "restrictions")()
+
+
+@network_router.get("/facilities", responses=PUBLIC, summary="Hospitals or emergency facilities (GeoJSON)")
+def get_facilities(
+    service: Annotated[Any, Depends(get_road_network_service)],
+    kind: Annotated[str, Query(pattern="^(hospitals|emergency)$")] = "hospitals",
+    accessible_only: bool = False,
+) -> dict[str, Any]:
+    return _op(service, "facilities")(kind, accessible_only)
+
+
 # Traffic conditions and predictions -------------------------------------------------------
 traffic_router = APIRouter(tags=["traffic (provisional)"])
 
@@ -112,6 +153,36 @@ def get_traffic(
     include_missing: bool = True,
 ) -> TrafficSnapshot:
     return service.get_current(parse_road_ids(road_ids), include_missing)
+
+
+@traffic_router.get("/traffic/summary", responses=PUBLIC, summary="Network traffic summary")
+def get_traffic_summary(service: Annotated[Any, Depends(get_traffic_service)]) -> dict[str, Any]:
+    return _op(service, "summary")()
+
+
+@traffic_router.get("/traffic/roads/{road_id}/history", responses=PUBLIC, summary="Road traffic history")
+def get_traffic_history(
+    road_id: RoadIdPath, service: Annotated[Any, Depends(get_traffic_service)],
+    hours: Annotated[int, Query(ge=1, le=72)] = 6,
+) -> dict[str, Any]:
+    return _op(service, "history")(road_id, hours)
+
+
+@traffic_router.get("/traffic/replay", responses=PUBLIC, summary="Replay clock (synthetic time)")
+def get_replay_clock(service: Annotated[Any, Depends(get_traffic_service)]) -> dict[str, Any]:
+    return _op(service, "replay_clock")()
+
+
+@traffic_router.post("/traffic/replay", responses=PROTECTED, summary="Set the replay clock (admin)")
+def set_replay_clock(
+    principal: AdminPrincipal,
+    service: Annotated[Any, Depends(get_traffic_service)],
+    timestamp: Annotated[str, Query(max_length=40)],
+    speed: Annotated[float | None, Query(ge=0, le=3600)] = None,
+) -> dict[str, Any]:
+    ctx = _op(service, "ctx")
+    ctx.clock.set(ctx.interval_of(timestamp), speed)
+    return _op(service, "replay_clock")()
 
 
 @traffic_router.get("/predictions", response_model=PredictionSet, responses=PUBLIC,
@@ -142,6 +213,43 @@ def post_alternatives(
     body: AlternativeRoutesRequest, service: Annotated[Any, Depends(get_alternatives_service)]
 ) -> RouteResponse:
     return service.alternatives(body)
+
+
+@routing_router.post("/routes/compare", responses=PUBLIC, summary="Compare strategies A-F for one trip")
+def post_compare(
+    body: RouteRequest, service: Annotated[Any, Depends(get_routing_service)]
+) -> dict[str, Any]:
+    return _op(service, "compare")(body)
+
+
+@routing_router.post("/routes/validate", responses=PUBLIC, summary="Check a route against hard constraints")
+def post_validate(
+    body: RouteValidateRequest, service: Annotated[Any, Depends(get_routing_service)]
+) -> dict[str, Any]:
+    return _op(service, "validate_route")(body.road_ids)
+
+
+@routing_router.post("/routes/reroute", responses=PUBLIC, summary="Dynamic rerouting with hysteresis")
+def post_reroute(
+    body: RerouteRequest, service: Annotated[Any, Depends(get_routing_service)]
+) -> dict[str, Any]:
+    return _op(service, "reroute")(body.road_ids, body.position_index, body.session_id, body.strategy)
+
+
+@routing_router.get("/routes/assignments", responses=PUBLIC, summary="Assignment ledger status")
+def get_assignments(service: Annotated[Any, Depends(get_routing_service)]) -> dict[str, Any]:
+    return _op(service, "engine").ledger.report()
+
+
+@routing_router.patch("/routes/assignments/{assignment_id}", responses=PUBLIC,
+                      summary="Accept or release a recommended route")
+def patch_assignment(
+    assignment_id: IdentifierPath,
+    service: Annotated[Any, Depends(get_routing_service)],
+    status_value: Annotated[str, Query(alias="status", pattern="^(accepted|released)$")],
+) -> dict[str, Any]:
+    a = _op(service, "engine").ledger.set_status(assignment_id, status_value)
+    return {"assignment_id": a.assignment_id, "status": a.status, "strategy": a.strategy}
 
 
 @routing_router.post("/optimization/plans", response_model=OptimizationPlan,
@@ -176,6 +284,61 @@ def get_demand(
     zone_id: Annotated[str | None, Query(pattern=r"^[A-Za-z0-9_.-]{1,64}$")] = None,
 ) -> DemandSummary:
     return service.summary(window, zone_id)
+
+
+@analytics_router.get("/demand/profile", responses=PUBLIC, summary="Time-of-day demand profile")
+def get_demand_profile(
+    service: Annotated[Any, Depends(get_demand_service)],
+    zone_id: Annotated[str | None, Query(pattern=r"^[A-Za-z0-9_.-]{1,64}$")] = None,
+) -> dict[str, Any]:
+    return _op(service, "profile")(zone_id)
+
+
+@analytics_router.get("/demand/od-matrix", responses=PUBLIC, summary="OD matrix (heatmap data)")
+def get_od_matrix(
+    service: Annotated[Any, Depends(get_demand_service)],
+    window: Annotated[str, Query(pattern="^(hour|day|week)$")] = "hour",
+) -> dict[str, Any]:
+    return _op(service, "od_matrix")(window)
+
+
+@analytics_router.get("/demand/events", responses=PUBLIC, summary="Synthetic demand events")
+def get_demand_events(service: Annotated[Any, Depends(get_demand_service)]) -> dict[str, Any]:
+    return _op(service, "events")()
+
+
+@analytics_router.get("/analytics/congestion", responses=PUBLIC, summary="Congestion event analytics")
+def get_congestion_analytics(service: Annotated[Any, Depends(get_analytics_service)]) -> dict[str, Any]:
+    return _op(service, "congestion")()
+
+
+@analytics_router.get("/analytics/bottlenecks", responses=PUBLIC, summary="Network bottlenecks")
+def get_bottlenecks(
+    service: Annotated[Any, Depends(get_analytics_service)],
+    period: Annotated[str | None, Query(pattern=r"^[A-Za-z0-9_.-]{1,32}$")] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+) -> dict[str, Any]:
+    return _op(service, "bottlenecks")(period, limit)
+
+
+@analytics_router.get("/analytics/network-health", responses=PUBLIC, summary="Network and service health")
+def get_network_health(service: Annotated[Any, Depends(get_analytics_service)]) -> dict[str, Any]:
+    return _op(service, "network_health")()
+
+
+@analytics_router.get("/evaluation/artifacts", responses=PUBLIC, summary="Stored result files")
+def get_artifacts(service: Annotated[Any, Depends(get_evaluation_service)]) -> dict[str, Any]:
+    return _op(service, "artifacts")()
+
+
+@analytics_router.get("/evaluation/artifacts/{folder}/{name}", responses=PUBLIC,
+                      summary="One stored result file (JSON)")
+def get_artifact(
+    folder: Annotated[str, Path(pattern="^(experiments|ml)$")],
+    name: Annotated[str, Path(pattern=r"^[A-Za-z0-9_.-]{1,100}\.json$")],
+    service: Annotated[Any, Depends(get_evaluation_service)],
+) -> Any:
+    return _op(service, "artifact")(folder, name)
 
 
 @analytics_router.get("/analytics", response_model=AnalyticsResult, responses=PUBLIC,
@@ -269,6 +432,23 @@ def create_emergency_request(
     service: Annotated[Any, Depends(get_emergency_service)],
 ) -> EmergencyResponse:
     return service.submit(body, principal.name)
+
+
+@operations_router.get("/emergency/facilities", responses=PUBLIC,
+                       summary="Nearest reachable network-accessible hospitals")
+def get_emergency_facilities(
+    service: Annotated[Any, Depends(get_emergency_service)],
+    lat: Annotated[float, Query(ge=-90, le=90)],
+    lon: Annotated[float, Query(ge=-180, le=180)],
+    limit: Annotated[int, Query(ge=1, le=12)] = 5,
+) -> dict[str, Any]:
+    return _op(service, "facilities")(lat, lon, limit)
+
+
+@operations_router.get("/emergency/dataset", responses=PUBLIC,
+                       summary="Synthetic emergency request set (reachability counts)")
+def get_emergency_dataset(service: Annotated[Any, Depends(get_emergency_service)]) -> dict[str, Any]:
+    return _op(service, "dataset_summary")()
 
 
 @operations_router.get("/emergency/requests/{request_id}", response_model=EmergencyResponse,

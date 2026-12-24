@@ -67,6 +67,9 @@ class RouteRequest(ProvisionalModel):
     mode: RouteMode = RouteMode.BALANCED
     alternatives: int = Field(default=3, ge=1, le=5)
     session_id: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")
+    strategy: str | None = Field(default=None, pattern="^[A-F]$",
+                                 description="Overrides mode: A-F as defined in docs/evaluation.md")
+    fairness_epsilon: float | None = Field(default=None, ge=0, le=1)
 
 
 class LineString(ProvisionalModel):
@@ -86,6 +89,12 @@ class RouteOption(ProvisionalModel):
     marginal_network_cost_s: float | None = None
     max_predicted_congestion: int | None = Field(default=None, ge=0, le=4)
     explanation: str
+    eta_low_s: float | None = Field(default=None, ge=0)
+    eta_high_s: float | None = Field(default=None, ge=0)
+    reliability: str | None = None
+    legal: bool = True
+    u_turn_nodes: list[int] = Field(default_factory=list)
+    eta_sources: list[str] = Field(default_factory=list)
 
 
 class RouteResponse(ProvisionalModel):
@@ -97,6 +106,15 @@ class RouteResponse(ProvisionalModel):
     fairness_fallback: bool
     routes: list[RouteOption]
     reason: str | None = None
+    strategy: str | None = None
+    assignment_id: str | None = None
+    snapping: dict[str, Any] | None = None
+    cost_basis: str | None = None
+    prediction_model: str | None = None
+    time_basis: str | None = None
+    dataset_version: str | None = None
+    synthetic: bool = True
+    limitations: list[str] = Field(default_factory=list)
 
 
 class AlternativeRoutesRequest(ProvisionalModel):
@@ -108,6 +126,12 @@ class AlternativeRoutesRequest(ProvisionalModel):
     max_overlap: float = Field(default=0.8, gt=0, le=1)
 
 
+class ODPair(ProvisionalModel):
+    origin_zone: str = Field(pattern=r"^[A-Za-z0-9_.-]{1,32}$")
+    destination_zone: str = Field(pattern=r"^[A-Za-z0-9_.-]{1,32}$")
+    vehicles: float = Field(gt=0, le=10_000)
+
+
 class OptimizationRequest(ProvisionalModel):
     """PROVISIONAL. Weights of the multi-objective score (normalised by the service)."""
 
@@ -116,6 +140,9 @@ class OptimizationRequest(ProvisionalModel):
     weight_distance: float = Field(default=0.0, ge=0)
     weight_congestion: float = Field(default=0.5, ge=0)
     fairness_epsilon: float = Field(default=0.2, ge=0, le=1)
+    od_pairs: list[ODPair] | None = Field(default=None, max_length=200)
+    max_od_pairs: int = Field(default=20, ge=1, le=200)
+    adoption_share: float = Field(default=1.0, ge=0, le=1)
 
 
 class OptimizationPlan(ProvisionalModel):
@@ -125,6 +152,20 @@ class OptimizationPlan(ProvisionalModel):
     as_of: DhakaDatetime
     objective: dict[str, float]
     assignments: list[dict[str, Any]]
+    independent_assignments: list[dict[str, Any]] = Field(default_factory=list)
+    method: str | None = None
+    synthetic: bool = True
+
+
+class RouteValidateRequest(ProvisionalModel):
+    road_ids: list[RoadId] = Field(min_length=1, max_length=500)
+
+
+class RerouteRequest(ProvisionalModel):
+    road_ids: list[RoadId] = Field(min_length=1, max_length=500)
+    position_index: int = Field(default=0, ge=0)
+    session_id: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")
+    strategy: str = Field(default="B", pattern="^[A-F]$")
 
 
 class DiversionImpactRequest(ProvisionalModel):

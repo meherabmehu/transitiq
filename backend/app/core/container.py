@@ -32,6 +32,8 @@ class ServiceContainer:
     metrics: MetricsRegistry
     rate_limiter: SlidingWindowRateLimiter
     authenticator: TokenAuthenticator
+    runtime: Any = None  # Phase 2B data runtime (app.services.runtime.Runtime) or None
+    runtime_error: str | None = None
 
 
 def get_container(request: Request) -> ServiceContainer:
