@@ -1,0 +1,21 @@
+{
+  "version": "v2.1",
+  "requests": 50,
+  "both_completed": 34,
+  "unserved_status": {
+    "served": 34,
+    "unreachable": 16
+  },
+  "median_normal_eta_s": 155.31349968910217,
+  "median_aware_eta_s": 155.31349968910217,
+  "median_saved_s_aware_vs_normal": 0.0,
+  "share_aware_faster": 0.11764705882352941,
+  "median_hypothetical_priority_bound_eta_s": 99.72499930858612,
+  "interpretation": "Passive probe: travel times of the stored aggregate traffic state, no feedback of the vehicle on traffic. The signal-priority figure is an upper bound (signal delay removed), not an evaluated policy.",
+  "fields_left_empty": [
+    "priority_eta",
+    "additional_network_delay",
+    "additional_queue",
+    "recovery_time"
+  ]
+}

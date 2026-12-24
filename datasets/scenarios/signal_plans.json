@@ -1,0 +1,243 @@
+{
+  "note": "Simulation-only signal configurations. No interface with real traffic infrastructure.",
+  "plans": [
+    {
+      "plan_id": "SP01",
+      "name": "fixed_time_baseline_240",
+      "type": "fixed_time",
+      "description": "V2 baseline: 240 s, equal split, one approach per phase",
+      "cycle_s": 240,
+      "green_split": "equal",
+      "lost_time_per_phase_s": 4,
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP02",
+      "name": "fixed_180",
+      "type": "fixed_time",
+      "description": "shorter cycle",
+      "cycle_s": 180,
+      "green_split": "equal",
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP03",
+      "name": "fixed_120",
+      "type": "fixed_time",
+      "description": "short cycle",
+      "cycle_s": 120,
+      "green_split": "equal",
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP04",
+      "name": "fixed_90",
+      "type": "fixed_time",
+      "description": "very short cycle (tested only off-peak)",
+      "cycle_s": 90,
+      "green_split": "equal",
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP05",
+      "name": "saturation_proportional_240",
+      "type": "fixed_time",
+      "description": "green proportional to approach saturation flow",
+      "cycle_s": 240,
+      "green_split": "saturation_proportional",
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP06",
+      "name": "tod_night_120",
+      "type": "time_of_day",
+      "description": "120 s 22-06, 240 s otherwise",
+      "time_of_day_plans": [
+        {
+          "from_hour": 0,
+          "to_hour": 6,
+          "cycle_s": 120
+        },
+        {
+          "from_hour": 22,
+          "to_hour": 24,
+          "cycle_s": 120
+        }
+      ],
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP07",
+      "name": "tod_night_90_shoulder_150",
+      "type": "time_of_day",
+      "description": "90 s night, 150 s shoulders, 240 s day",
+      "time_of_day_plans": [
+        {
+          "from_hour": 0,
+          "to_hour": 6,
+          "cycle_s": 90
+        },
+        {
+          "from_hour": 6,
+          "to_hour": 7,
+          "cycle_s": 150
+        },
+        {
+          "from_hour": 21,
+          "to_hour": 22,
+          "cycle_s": 150
+        },
+        {
+          "from_hour": 22,
+          "to_hour": 24,
+          "cycle_s": 90
+        }
+      ],
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP08",
+      "name": "tod_night_60",
+      "type": "time_of_day",
+      "description": "60 s night (stress test of short cycles)",
+      "time_of_day_plans": [
+        {
+          "from_hour": 0,
+          "to_hour": 6,
+          "cycle_s": 60
+        },
+        {
+          "from_hour": 6,
+          "to_hour": 7,
+          "cycle_s": 120
+        },
+        {
+          "from_hour": 21,
+          "to_hour": 22,
+          "cycle_s": 120
+        },
+        {
+          "from_hour": 22,
+          "to_hour": 24,
+          "cycle_s": 60
+        }
+      ],
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP09",
+      "name": "tod_midday_180",
+      "type": "time_of_day",
+      "description": "SP07 + 180 s 11-16",
+      "time_of_day_plans": [
+        {
+          "from_hour": 0,
+          "to_hour": 6,
+          "cycle_s": 90
+        },
+        {
+          "from_hour": 6,
+          "to_hour": 7,
+          "cycle_s": 150
+        },
+        {
+          "from_hour": 11,
+          "to_hour": 16,
+          "cycle_s": 180
+        },
+        {
+          "from_hour": 21,
+          "to_hour": 22,
+          "cycle_s": 150
+        },
+        {
+          "from_hour": 22,
+          "to_hour": 24,
+          "cycle_s": 90
+        }
+      ],
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP10",
+      "name": "peak_long_cycle_285",
+      "type": "time_of_day",
+      "description": "285 s in peaks (upper DHUTS-observed range), 240 s otherwise",
+      "time_of_day_plans": [
+        {
+          "from_hour": 8,
+          "to_hour": 11,
+          "cycle_s": 285
+        },
+        {
+          "from_hour": 16,
+          "to_hour": 20,
+          "cycle_s": 285
+        }
+      ],
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP11",
+      "name": "demand_responsive_simplified",
+      "type": "demand_responsive_hourly",
+      "description": "cycle chosen per hour from the previous day's hourly network inflow tercile: low 120 s, mid 180 s, high 240 s (no real-time detection)",
+      "tercile_cycles_s": [
+        120,
+        180,
+        240
+      ],
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP12",
+      "name": "incident_signal_failure",
+      "type": "degradation",
+      "description": "failed junction: approaches revert to priority-type operation (capacity x0.75 of saturation, no cycle)",
+      "unsignalized_approach_factor": 0.75,
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP13",
+      "name": "incident_extended_red",
+      "type": "degradation",
+      "description": "one approach gets green x0.5 for the incident duration (blocked exit)",
+      "green_multiplier": 0.5,
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP14",
+      "name": "emergency_preemption_hypothetical",
+      "type": "emergency_priority_experimental",
+      "description": "approach on the emergency route receives green for up to 60 s when the probe is within 1 interval; conflicting approaches red; 2-cycle recovery to the base plan",
+      "max_priority_green_s": 60,
+      "recovery_cycles": 2,
+      "min_conflicting_green_s": 10,
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "plan_id": "SP15",
+      "name": "emergency_green_wave_hypothetical",
+      "type": "emergency_priority_experimental",
+      "description": "consecutive approaches on the emergency corridor offset to the probe travel time; at most one request at a time per junction cluster",
+      "max_concurrent_requests_per_cluster": 1,
+      "recovery_cycles": 2,
+      "simulation_only": true,
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    }
+  ]
+}

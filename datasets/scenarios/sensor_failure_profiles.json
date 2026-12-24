@@ -1,0 +1,212 @@
+{
+  "note": "Applied to observable columns only; evaluation always uses the untouched ground truth.",
+  "profiles": [
+    {
+      "profile_id": "SF01",
+      "type": "random_missing",
+      "missing_rate": 0.05,
+      "scope": "all roads",
+      "duration": "whole evaluation window",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF02",
+      "type": "random_missing",
+      "missing_rate": 0.1,
+      "scope": "all roads",
+      "duration": "whole evaluation window",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF03",
+      "type": "random_missing",
+      "missing_rate": 0.2,
+      "scope": "all roads",
+      "duration": "whole evaluation window",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF04",
+      "type": "random_missing",
+      "missing_rate": 0.3,
+      "scope": "all roads",
+      "duration": "whole evaluation window",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF05",
+      "type": "outage",
+      "scope": "single_road",
+      "duration_minutes": 15,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF06",
+      "type": "outage",
+      "scope": "single_road",
+      "duration_minutes": 30,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF07",
+      "type": "outage",
+      "scope": "single_road",
+      "duration_minutes": 60,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF08",
+      "type": "outage",
+      "scope": "neighborhood_2_hops",
+      "duration_minutes": 15,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF09",
+      "type": "outage",
+      "scope": "neighborhood_2_hops",
+      "duration_minutes": 30,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF10",
+      "type": "outage",
+      "scope": "neighborhood_2_hops",
+      "duration_minutes": 60,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF11",
+      "type": "outage",
+      "scope": "corridor_route",
+      "duration_minutes": 15,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF12",
+      "type": "outage",
+      "scope": "corridor_route",
+      "duration_minutes": 30,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF13",
+      "type": "outage",
+      "scope": "corridor_route",
+      "duration_minutes": 60,
+      "recovery": "immediate at end",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF14",
+      "type": "delayed_readings",
+      "delay_intervals": 1,
+      "scope": "all roads",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF15",
+      "type": "delayed_readings",
+      "delay_intervals": 2,
+      "scope": "all roads",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF16",
+      "type": "delayed_readings",
+      "delay_intervals": 3,
+      "scope": "all roads",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF17",
+      "type": "noisy_observations",
+      "speed_noise_cv": 0.05,
+      "flow_noise_cv": 0.07500000000000001,
+      "scope": "all roads",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF18",
+      "type": "noisy_observations",
+      "speed_noise_cv": 0.1,
+      "flow_noise_cv": 0.15000000000000002,
+      "scope": "all roads",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF19",
+      "type": "noisy_observations",
+      "speed_noise_cv": 0.2,
+      "flow_noise_cv": 0.30000000000000004,
+      "scope": "all roads",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF20",
+      "type": "stuck_value",
+      "scope": "single_road",
+      "duration_minutes": 60,
+      "rule": "last value repeated",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF21",
+      "type": "gradual_recovery",
+      "scope": "neighborhood_2_hops",
+      "duration_minutes": 60,
+      "rule": "missing 100 % -> 0 % linearly over the last 30 min",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF22",
+      "type": "combined",
+      "components": [
+        "SF02",
+        "SF10",
+        "SF20"
+      ],
+      "scope": "mixed",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    },
+    {
+      "profile_id": "SF23",
+      "type": "peak_hour_outage",
+      "scope": "corridor_route",
+      "duration_minutes": 60,
+      "window": "08:00-09:00",
+      "ground_truth": "kept unchanged in true_* columns; only observable columns are degraded",
+      "source_type": "experimental assumption (documented in docs/scenario_catalog.md)"
+    }
+  ]
+}

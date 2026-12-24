@@ -1,0 +1,851 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "name": "Normal traffic",
+      "description": "Normal traffic (historical V2.1 days)",
+      "research_purpose": "reference weekday behaviour",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P03",
+      "random_seed": 42,
+      "incident_configuration": null,
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet"
+      ],
+      "expected_qualitative_behavior": "free flow on most edges; delay concentrated at signal-controlled approaches (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S02",
+      "name": "Morning rush hour",
+      "description": "Morning rush hour (weekday 08-11)",
+      "research_purpose": "peak congestion and prediction",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": null,
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 180,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 180,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/peak_hour_profiles.json"
+      ],
+      "expected_qualitative_behavior": "queues grow at controlled approaches and bottlenecks from 08:00, peak about 09:00-10:00 (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S03",
+      "name": "Evening rush hour",
+      "description": "Evening rush hour (weekday 16-20)",
+      "research_purpose": "peak congestion and prediction",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P05",
+      "random_seed": 42,
+      "incident_configuration": null,
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "17:00",
+      "duration_minutes": 180,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 180,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/peak_hour_profiles.json"
+      ],
+      "expected_qualitative_behavior": "evening queues similar to the morning; slower recovery after 20:00 (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S04",
+      "name": "Weekend traffic",
+      "description": "Weekend traffic (Friday / Saturday)",
+      "research_purpose": "lower demand day type",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P07",
+      "random_seed": 42,
+      "incident_configuration": null,
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "10:00",
+      "duration_minutes": 240,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 240,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/peak_hour_profiles.json"
+      ],
+      "expected_qualitative_behavior": "lower demand (weekend factor 0.75); shorter queues (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S05",
+      "name": "Minor accident",
+      "description": "Minor accident",
+      "research_purpose": "local capacity loss",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incident_id": "INC001",
+        "affected_edge_id": "2320081764_2984706161_0",
+        "affected_intersection": 9822652892,
+        "start_time": "10:00",
+        "duration_minutes": 18,
+        "capacity_multiplier": 0.55
+      },
+      "affected_roads": [
+        "2320081764_2984706161_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [
+        9822652892
+      ],
+      "start_time": "10:00",
+      "duration_minutes": 18,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet"
+      ],
+      "expected_qualitative_behavior": "local speed drop on the affected edge, short spillback, quick recovery (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "recovery time"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S06",
+      "name": "Major accident",
+      "description": "Major accident",
+      "research_purpose": "spillback and diversion need",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incident_id": "INC031",
+        "affected_edge_id": "2418163975_2999716282_0",
+        "affected_intersection": 2999716282,
+        "start_time": "10:22",
+        "duration_minutes": 98,
+        "capacity_multiplier": 0.24
+      },
+      "affected_roads": [
+        "2418163975_2999716282_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [
+        2999716282
+      ],
+      "start_time": "10:22",
+      "duration_minutes": 98,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet"
+      ],
+      "expected_qualitative_behavior": "spillback to upstream edges; diversion benefit expected on alternatives (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "recovery time",
+        "secondary congestion"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S07",
+      "name": "Complete road closure",
+      "description": "Complete road closure",
+      "research_purpose": "rerouting and unserved demand",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incident_id": "INC051",
+        "affected_edge_id": "9734226782_12836355204_0",
+        "affected_intersection": 12836355206,
+        "start_time": "09:04",
+        "duration_minutes": 158,
+        "capacity_multiplier": 0.0
+      },
+      "affected_roads": [
+        "9734226782_12836355204_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [
+        12836355206
+      ],
+      "start_time": "09:04",
+      "duration_minutes": 158,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 158,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/derived/od_connectivity.parquet",
+        "datasets/derived/road_criticality.parquet"
+      ],
+      "expected_qualitative_behavior": "reroute; unserved trips for OD pairs whose every candidate path uses the closed edge (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "unserved trips",
+        "recovery time"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S08",
+      "name": "Heavy rain",
+      "description": "Heavy rain",
+      "research_purpose": "network-wide capacity and speed loss",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P05",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incident_id": "INC096",
+        "affected_edge_id": "ALL",
+        "affected_intersection": null,
+        "start_time": "09:41",
+        "duration_minutes": 209,
+        "capacity_multiplier": 0.86
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "09:41",
+      "duration_minutes": 209,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 209,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/weather_profiles.json"
+      ],
+      "expected_qualitative_behavior": "network-wide capacity loss (about 14 %); speeds fall everywhere, most on near-saturated edges (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S09",
+      "name": "Waterlogging",
+      "description": "Waterlogging",
+      "research_purpose": "severe local capacity loss (hypothetical location)",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P05",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incident_id": "INC106",
+        "affected_edge_id": "6333909840_642586855_0",
+        "affected_intersection": 642586855,
+        "start_time": "10:25",
+        "duration_minutes": 435,
+        "capacity_multiplier": 0.5
+      },
+      "affected_roads": [
+        "6333909840_642586855_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [
+        642586855
+      ],
+      "start_time": "10:25",
+      "duration_minutes": 435,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 435,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/weather_profiles.json"
+      ],
+      "expected_qualitative_behavior": "severe local capacity loss for hours (hypothetical location); long spillback (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "recovery time"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S10",
+      "name": "Demand surge",
+      "description": "Demand surge",
+      "research_purpose": "demand above calibrated level",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P10",
+      "random_seed": 42,
+      "incident_configuration": null,
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 180,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 180,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/peak_hour_profiles.json",
+        "datasets/scenarios/special_events.json"
+      ],
+      "expected_qualitative_behavior": "near-saturation: network speed falls sharply above 0.55 x V1 demand (calibration report) (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "unfinished trips",
+        "standstill edges"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S11",
+      "name": "Traffic diversion",
+      "description": "Traffic diversion",
+      "research_purpose": "network-wide impact of diversion",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "diversion_id": "DIV001",
+        "source_road": "5612405821_6897347988_0"
+      },
+      "affected_roads": [
+        "5612405821_6897347988_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "D-F (coordinated diversion)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/diversion_scenarios.parquet",
+        "datasets/scenarios/network_impact_pairs.parquet",
+        "datasets/derived/road_dependencies.parquet"
+      ],
+      "expected_qualitative_behavior": "relief on the source road, extra delay on the alternative and its dependent roads (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "delta TSTT",
+        "secondary congestion",
+        "recovery time"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "pilot_executed"
+    },
+    {
+      "scenario_id": "S12",
+      "name": "Sensor failure",
+      "description": "Sensor failure",
+      "research_purpose": "prediction robustness to missing data",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "sensor_profile": "SF03"
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/sensor_failure_profiles.json"
+      ],
+      "expected_qualitative_behavior": "traffic unchanged; prediction inputs missing on the failed sensors (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "prediction MAE on affected roads"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S13",
+      "name": "Delayed observations",
+      "description": "Delayed observations",
+      "research_purpose": "stale inputs",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "sensor_profile": "SF14"
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/sensor_failure_profiles.json"
+      ],
+      "expected_qualitative_behavior": "traffic unchanged; prediction inputs stale (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "prediction MAE",
+        "route quality"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S14",
+      "name": "Prediction error",
+      "description": "Prediction error",
+      "research_purpose": "routing robustness to forecast error",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "forecast_error": "persistence baseline errors"
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C / E (predicted fastest, predictive coordinated) under forecast error",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/validation/v2_1/baseline_metrics.json"
+      ],
+      "expected_qualitative_behavior": "route quality degrades as forecast error grows; break-even error level to be measured (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "TSTT",
+        "prediction MAE"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "future_phase"
+    },
+    {
+      "scenario_id": "S15",
+      "name": "Partial recommendation adoption",
+      "description": "Partial recommendation adoption",
+      "research_purpose": "compliance sensitivity",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "adoption_levels": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ]
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "D-F at adoption 0/25/50/75/100 %",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/scenarios/adoption_profiles.json"
+      ],
+      "expected_qualitative_behavior": "benefit of coordination changes non-linearly with adoption (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "TSTT",
+        "P95 detour"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "future_phase"
+    },
+    {
+      "scenario_id": "S16",
+      "name": "Emergency vehicle",
+      "description": "Emergency vehicle",
+      "research_purpose": "emergency routing in normal traffic",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P03",
+      "random_seed": 42,
+      "incident_configuration": {
+        "requests": 298
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "E1 (normal routing for the emergency vehicle); general traffic as in the reference day",
+      "future_intervention_strategy": "E1 vs E2",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/supplementary/emergency_requests.parquet",
+        "datasets/derived/hospital_access_mapping.parquet"
+      ],
+      "expected_qualitative_behavior": "emergency travel time close to the congestion-aware route time (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "response time"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "passive_probe_pilot"
+    },
+    {
+      "scenario_id": "S17",
+      "name": "Emergency vehicle with accident",
+      "description": "Emergency vehicle with accident",
+      "research_purpose": "routing around incidents",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "requests": 1278
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:00",
+      "duration_minutes": 120,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "E1 (normal routing for the emergency vehicle); general traffic as in the reference day",
+      "future_intervention_strategy": "E1 vs E2",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/supplementary/emergency_requests.parquet",
+        "datasets/scenarios/incident_library.parquet"
+      ],
+      "expected_qualitative_behavior": "detour around the incident; some requests unreachable when the hospital access is closed (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "response time",
+        "unserved requests"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "passive_probe_pilot"
+    },
+    {
+      "scenario_id": "S18",
+      "name": "Emergency vehicle during rush hour",
+      "description": "Emergency vehicle during rush hour",
+      "research_purpose": "peak emergency routing",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P05",
+      "random_seed": 42,
+      "incident_configuration": {
+        "requests": 424
+      },
+      "affected_roads": [],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "17:00",
+      "duration_minutes": 180,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 180,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "E1 (normal routing for the emergency vehicle); general traffic as in the reference day",
+      "future_intervention_strategy": "E1 vs E2 vs E3 (E3 requires active simulation)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/supplementary/emergency_requests.parquet",
+        "datasets/derived/signal_approaches.parquet"
+      ],
+      "expected_qualitative_behavior": "longest emergency delays at controlled approaches; signal priority bound largest here (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "response time",
+        "additional general traffic delay"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "passive_probe_pilot"
+    },
+    {
+      "scenario_id": "S19",
+      "name": "Multiple simultaneous incidents",
+      "description": "Multiple simultaneous incidents",
+      "research_purpose": "interacting disruptions",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P05",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incidents": [
+          "INC035",
+          "INC005"
+        ],
+        "common_start_time": "08:22",
+        "note": "both incidents start at common_start_time with their own duration and capacity multiplier"
+      },
+      "affected_roads": [
+        "11411630765_11411630760_0",
+        "4963776933_5612405821_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [],
+      "start_time": "08:22",
+      "duration_minutes": 101,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet",
+        "datasets/derived/road_dependencies.parquet"
+      ],
+      "expected_qualitative_behavior": "two disruptions interact when their spillback areas overlap (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "recovery time",
+        "secondary congestion"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    },
+    {
+      "scenario_id": "S20",
+      "name": "Post-incident recovery",
+      "description": "Post-incident recovery",
+      "research_purpose": "recovery dynamics",
+      "initial_traffic_state": "simulation from empty network at 00:00 with warm-up",
+      "demand_profile": "P02",
+      "random_seed": 42,
+      "incident_configuration": {
+        "incident_id": "INC033",
+        "affected_edge_id": "6235001291_4963776925_0",
+        "affected_intersection": 4963776925,
+        "start_time": "12:39",
+        "duration_minutes": 110,
+        "capacity_multiplier": 0.25
+      },
+      "affected_roads": [
+        "6235001291_4963776925_0"
+      ],
+      "affected_roads_resolve": true,
+      "affected_intersections": [
+        4963776925
+      ],
+      "start_time": "12:39",
+      "duration_minutes": 110,
+      "warm_up_duration": "00:00 to the start (same day)",
+      "evaluation_duration_minutes": 120,
+      "recovery_duration_minutes": 180,
+      "reference_strategy": "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+      "future_intervention_strategy": "C-F (Phase 2+)",
+      "required_datasets": [
+        "datasets/synthetic/v2_1",
+        "datasets/scenarios/incident_library.parquet",
+        "datasets/derived/alternative_paths.parquet"
+      ],
+      "expected_qualitative_behavior": "queues dissipate after clearance; recovery time measured until speed returns to the matched normal day (hypothesis, not a measured result)",
+      "evaluation_metrics": [
+        "network speed",
+        "TSTT incl. origin waiting",
+        "queue",
+        "unfinished trips",
+        "recovery time",
+        "residual queue"
+      ],
+      "acceptance_criteria": "vehicle conservation residual < 1e-6; reproducible with the seed",
+      "known_limitations": "aggregate fluid model; assumed signal timing; synthetic demand",
+      "implementation_status": "executable"
+    }
+  ]
+}

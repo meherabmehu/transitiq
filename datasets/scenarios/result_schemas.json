@@ -1,0 +1,50 @@
+{
+  "note": "Columns of future result tables. No values are stored until real runs exist.",
+  "network_impact_results": [
+    "scenario_id",
+    "strategy_id",
+    "road_id",
+    "timestamp",
+    "baseline_speed",
+    "intervention_speed",
+    "delta_speed",
+    "baseline_travel_time",
+    "intervention_travel_time",
+    "delta_travel_time",
+    "baseline_queue",
+    "intervention_queue",
+    "delta_queue",
+    "impact_type",
+    "hop_distance",
+    "recovery_time"
+  ],
+  "emergency_priority_results": [
+    "emergency_request_id",
+    "scenario_id",
+    "origin_node",
+    "destination_node",
+    "hospital_id",
+    "normal_eta",
+    "priority_eta",
+    "response_time_saved",
+    "additional_network_delay",
+    "affected_intersections",
+    "additional_queue",
+    "recovery_time",
+    "route_distance",
+    "unserved_status"
+  ],
+  "congestion_alert_results": [
+    "alert_id",
+    "road_id",
+    "prediction_timestamp",
+    "prediction_horizon",
+    "predicted_level",
+    "actual_level",
+    "event_start",
+    "warning_lead_time",
+    "false_alarm",
+    "missed_event",
+    "prediction_confidence"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "levels_pct": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "assignment": {
+    "unit": "trip cohort = (od_index, departure_interval, cohort_k) with K = 20 equal cohorts of the realised OD demand",
+    "rule": "cohort adopts at level L if u < L/100, u = SHA-256(seed:od_index:interval:cohort_k) / 2^256",
+    "property": "nested: every adopter at 25 % also adopts at 50 %, 75 % and 100 %; demand (Poisson draw) identical across levels",
+    "seed": 42,
+    "anonymous": true
+  },
+  "sample_u": {
+    "0:96:0": 0.78553,
+    "0:96:1": 0.977145,
+    "0:96:2": 0.62503,
+    "0:97:0": 0.289273,
+    "0:97:1": 0.929753,
+    "0:97:2": 0.603404,
+    "1:96:0": 0.08932,
+    "1:96:1": 0.165071,
+    "1:96:2": 0.422402,
+    "1:97:0": 0.735046,
+    "1:97:1": 0.217928,
+    "1:97:2": 0.967606
+  },
+  "comparison_protocol": "same seed, demand, incidents and initial state; only the adopters' route choice follows the strategy"
+}
