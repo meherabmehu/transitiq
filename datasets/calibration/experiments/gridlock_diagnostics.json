@@ -1,0 +1,821 @@
+{
+  "note": "Synthetic controlled experiments. 'diverted_gridlock' = vehicles deleted by the V1 gridlock release.",
+  "first_failure": {
+    "v1_x1.0": {
+      "metric": "released_veh",
+      "edges_affected": 0,
+      "top_edges": [
+        {
+          "road_id": "10013687604_364972329_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 85.924,
+          "storage_veh": 49.1,
+          "capacity_vph": 1600.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 51.31452262016543
+        },
+        {
+          "road_id": "10013687611_10013687604_0",
+          "road_name": null,
+          "highway_class": "primary_link",
+          "length_m": 71.264,
+          "storage_veh": 61.08,
+          "capacity_vph": 1920.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 8.675545373261878
+        },
+        {
+          "road_id": "10013687611_386845646_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 31.591,
+          "storage_veh": 26.666666666666668,
+          "capacity_vph": 1600.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "10013687612_10013687604_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 51.37,
+          "storage_veh": 29.36,
+          "capacity_vph": 1600.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 36.154866884582916
+        },
+        {
+          "road_id": "10013687612_386845646_0",
+          "road_name": null,
+          "highway_class": "primary_link",
+          "length_m": 32.813,
+          "storage_veh": 32.0,
+          "capacity_vph": 1920.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "10013690613_10013745020_0",
+          "road_name": null,
+          "highway_class": "primary_link",
+          "length_m": 57.129,
+          "storage_veh": 48.96,
+          "capacity_vph": 1920.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 7.681942525141308e-13
+        },
+        {
+          "road_id": "10013690613_10013745029_0",
+          "road_name": "Shahid Tajuddin Ahmad Avenue",
+          "highway_class": "primary",
+          "length_m": 61.677,
+          "storage_veh": 35.24,
+          "capacity_vph": 1600.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "10013710126_10013710140_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 65.754,
+          "storage_veh": 37.58,
+          "capacity_vph": 1600.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 1.291613832259795
+        },
+        {
+          "road_id": "10013710126_1574357018_0",
+          "road_name": "Tejgaon Link Flyover",
+          "highway_class": "primary",
+          "length_m": 76.283,
+          "storage_veh": 43.6,
+          "capacity_vph": 1600.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 48.89557588036428
+        },
+        {
+          "road_id": "10013710133_10013710135_0",
+          "road_name": null,
+          "highway_class": "primary",
+          "length_m": 24.995,
+          "storage_veh": 40.0,
+          "capacity_vph": 2400.0,
+          "released_veh": 0.0,
+          "max_queue_veh": 0.0
+        }
+      ],
+      "short_edges_share_of_affected": null
+    },
+    "v1_x1.5": {
+      "metric": "released_veh",
+      "edges_affected": 30,
+      "top_edges": [
+        {
+          "road_id": "4963776925_6234996944_0",
+          "road_name": "মানিক মিয়া এভিনিউ",
+          "highway_class": "trunk",
+          "length_m": 97.204,
+          "storage_veh": 166.64,
+          "capacity_vph": 5400.0,
+          "released_veh": 1869.2623905073956,
+          "max_queue_veh": 210.1556352248343
+        },
+        {
+          "road_id": "9993222696_9993222691_0",
+          "road_name": "লেক সড়ক",
+          "highway_class": "primary",
+          "length_m": 44.047,
+          "storage_veh": 53.333333333333336,
+          "capacity_vph": 3200.0,
+          "released_veh": 1813.0931172706073,
+          "max_queue_veh": 78.58105102679745
+        },
+        {
+          "road_id": "123044750_6234996944_0",
+          "road_name": "মানিক মিয়া এভিনিউ",
+          "highway_class": "trunk",
+          "length_m": 77.422,
+          "storage_veh": 132.72,
+          "capacity_vph": 5400.0,
+          "released_veh": 1687.515603838458,
+          "max_queue_veh": 176.2356352255867
+        },
+        {
+          "road_id": "9988994227_9993222691_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 52.186,
+          "storage_veh": 44.74,
+          "capacity_vph": 2400.0,
+          "released_veh": 1361.342128746763,
+          "max_queue_veh": 63.675788269996985
+        },
+        {
+          "road_id": "4395831845_4395831852_0",
+          "road_name": "Bir Uttam Mir Shawkat Sarak",
+          "highway_class": "secondary",
+          "length_m": 212.022,
+          "storage_veh": 242.32,
+          "capacity_vph": 2800.0,
+          "released_veh": 1113.092407353903,
+          "max_queue_veh": 263.69976058531853
+        },
+        {
+          "road_id": "10013687611_10013687604_0",
+          "road_name": null,
+          "highway_class": "primary_link",
+          "length_m": 71.264,
+          "storage_veh": 61.08,
+          "capacity_vph": 1920.0,
+          "released_veh": 866.2108761459515,
+          "max_queue_veh": 76.04364141002627
+        },
+        {
+          "road_id": "10013687612_10013687604_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 51.37,
+          "storage_veh": 29.36,
+          "capacity_vph": 1600.0,
+          "released_veh": 728.7364150479979,
+          "max_queue_veh": 41.829701175021896
+        },
+        {
+          "road_id": "10658046557_2984706160_0",
+          "road_name": "সৈয়দ মাহবুব মোর্শেদ এভিনিউ",
+          "highway_class": "primary",
+          "length_m": 57.723,
+          "storage_veh": 65.96,
+          "capacity_vph": 3200.0,
+          "released_veh": 636.1658644280009,
+          "max_queue_veh": 91.47871866289769
+        },
+        {
+          "road_id": "4926544730_1552436542_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 135.097,
+          "storage_veh": 115.8,
+          "capacity_vph": 2400.0,
+          "released_veh": 613.9325710853824,
+          "max_queue_veh": 132.96337712971274
+        },
+        {
+          "road_id": "10013710140_1574357018_0",
+          "road_name": null,
+          "highway_class": "primary",
+          "length_m": 23.353,
+          "storage_veh": 40.0,
+          "capacity_vph": 2400.0,
+          "released_veh": 567.0738522709721,
+          "max_queue_veh": 57.80118539616915
+        }
+      ],
+      "short_edges_share_of_affected": 0.23333333333333334
+    },
+    "v1_x2.0": {
+      "metric": "released_veh",
+      "edges_affected": 30,
+      "top_edges": [
+        {
+          "road_id": "9993222696_9993222691_0",
+          "road_name": "লেক সড়ক",
+          "highway_class": "primary",
+          "length_m": 44.047,
+          "storage_veh": 53.333333333333336,
+          "capacity_vph": 3200.0,
+          "released_veh": 2230.3631621696636,
+          "max_queue_veh": 78.19117577014235
+        },
+        {
+          "road_id": "4395831845_4395831852_0",
+          "road_name": "Bir Uttam Mir Shawkat Sarak",
+          "highway_class": "secondary",
+          "length_m": 212.022,
+          "storage_veh": 242.32,
+          "capacity_vph": 2800.0,
+          "released_veh": 1948.7812586379048,
+          "max_queue_veh": 263.2654784475922
+        },
+        {
+          "road_id": "4963776925_6234996944_0",
+          "road_name": "মানিক মিয়া এভিনিউ",
+          "highway_class": "trunk",
+          "length_m": 97.204,
+          "storage_veh": 166.64,
+          "capacity_vph": 5400.0,
+          "released_veh": 1907.3129217449866,
+          "max_queue_veh": 209.0071399135332
+        },
+        {
+          "road_id": "123044750_6234996944_0",
+          "road_name": "মানিক মিয়া এভিনিউ",
+          "highway_class": "trunk",
+          "length_m": 77.422,
+          "storage_veh": 132.72,
+          "capacity_vph": 5400.0,
+          "released_veh": 1901.7519039448653,
+          "max_queue_veh": 175.08713991353304
+        },
+        {
+          "road_id": "9988994227_9993222691_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 52.186,
+          "storage_veh": 44.74,
+          "capacity_vph": 2400.0,
+          "released_veh": 1674.8315408261842,
+          "max_queue_veh": 63.38338160348967
+        },
+        {
+          "road_id": "10013687611_10013687604_0",
+          "road_name": null,
+          "highway_class": "primary_link",
+          "length_m": 71.264,
+          "storage_veh": 61.08,
+          "capacity_vph": 1920.0,
+          "released_veh": 1418.3988572535557,
+          "max_queue_veh": 75.24400978906932
+        },
+        {
+          "road_id": "10013687612_10013687604_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 51.37,
+          "storage_veh": 29.36,
+          "capacity_vph": 1600.0,
+          "released_veh": 1185.5111741430237,
+          "max_queue_veh": 41.1633414908911
+        },
+        {
+          "road_id": "2412825661_13018528457_0",
+          "road_name": "বিমানবন্দর সড়ক",
+          "highway_class": "trunk",
+          "length_m": 234.312,
+          "storage_veh": 267.78,
+          "capacity_vph": 3600.0,
+          "released_veh": 981.7780841128463,
+          "max_queue_veh": 293.5597269503359
+        },
+        {
+          "road_id": "10591802941_10658046557_0",
+          "road_name": "সৈয়দ মাহবুব মোর্শেদ এভিনিউ",
+          "highway_class": "primary",
+          "length_m": 651.814,
+          "storage_veh": 744.94,
+          "capacity_vph": 3200.0,
+          "released_veh": 531.6286625126124,
+          "max_queue_veh": 767.1769529513691
+        },
+        {
+          "road_id": "9822652892_10591802941_0",
+          "road_name": "সৈয়দ মাহবুব মোর্শেদ এভিনিউ",
+          "highway_class": "primary",
+          "length_m": 30.524,
+          "storage_veh": 53.333333333333336,
+          "capacity_vph": 3200.0,
+          "released_veh": 496.43185944907844,
+          "max_queue_veh": 78.26770379809669
+        }
+      ],
+      "short_edges_share_of_affected": 0.23333333333333334
+    },
+    "v2_x0.5": {
+      "metric": "standstill_intervals",
+      "edges_affected": 1,
+      "top_edges": [
+        {
+          "road_id": "123044261_1551032514_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক / বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 213.724,
+          "storage_veh": 91.596,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 19.0,
+          "max_queue_veh": 103.47100000000005
+        },
+        {
+          "road_id": "10013687612_386845646_0",
+          "road_name": null,
+          "highway_class": "primary_link",
+          "length_m": 32.813,
+          "storage_veh": 14.062714285714287,
+          "capacity_vph": 1920.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "9754812055_1255160765_0",
+          "road_name": "বিমানবন্দর সড়ক",
+          "highway_class": "trunk",
+          "length_m": 143.491,
+          "storage_veh": 81.99485714285716,
+          "capacity_vph": 3600.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "10013710148_318321884_0",
+          "road_name": "Love Road",
+          "highway_class": "secondary",
+          "length_m": 127.125,
+          "storage_veh": 36.32142857142857,
+          "capacity_vph": 1400.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 1.5889719683052694
+        },
+        {
+          "road_id": "9990692324_4961749682_0",
+          "road_name": "মিরপুর রোড",
+          "highway_class": "trunk",
+          "length_m": 261.816,
+          "storage_veh": 112.20685714285712,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 22.481220942249625
+        },
+        {
+          "road_id": "9990562177_4920248726_0",
+          "road_name": null,
+          "highway_class": "trunk",
+          "length_m": 24.388,
+          "storage_veh": 0.0,
+          "capacity_vph": 1800.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "10013687611_386845646_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 31.591,
+          "storage_veh": 10.0,
+          "capacity_vph": 1600.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 6.057277337053819
+        },
+        {
+          "road_id": "10013690613_10013745029_0",
+          "road_name": "Shahid Tajuddin Ahmad Avenue",
+          "highway_class": "primary",
+          "length_m": 61.677,
+          "storage_veh": 17.622,
+          "capacity_vph": 1600.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 0.0
+        },
+        {
+          "road_id": "10013710126_10013710140_0",
+          "road_name": "শহীদ তাজউদ্দীন আহমদ সরণী",
+          "highway_class": "primary",
+          "length_m": 65.754,
+          "storage_veh": 18.786857142857144,
+          "capacity_vph": 1600.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 2.670172057110269
+        },
+        {
+          "road_id": "10013710126_1574357018_0",
+          "road_name": "Tejgaon Link Flyover",
+          "highway_class": "primary",
+          "length_m": 76.283,
+          "storage_veh": 21.795142857142856,
+          "capacity_vph": 1600.0,
+          "standstill_intervals": 0.0,
+          "max_queue_veh": 21.424602324444898
+        }
+      ],
+      "short_edges_share_of_affected": 0.0
+    },
+    "v2_x0.6": {
+      "metric": "standstill_intervals",
+      "edges_affected": 27,
+      "top_edges": [
+        {
+          "road_id": "123044261_1551032514_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক / বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 213.724,
+          "storage_veh": 91.596,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 185.0,
+          "max_queue_veh": 103.47100000000012
+        },
+        {
+          "road_id": "123044248_123044261_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 175.943,
+          "storage_veh": 75.40414285714287,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 170.0,
+          "max_queue_veh": 88.8624761904763
+        },
+        {
+          "road_id": "3701904229_123044248_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 169.366,
+          "storage_veh": 72.58542857142858,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 160.0,
+          "max_queue_veh": 85.72321709470204
+        },
+        {
+          "road_id": "3701902821_3701904229_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 64.182,
+          "storage_veh": 27.506571428571426,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 154.0,
+          "max_queue_veh": 40.793468074355026
+        },
+        {
+          "road_id": "9988994227_9993222691_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 52.186,
+          "storage_veh": 22.36542857142857,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 143.0,
+          "max_queue_veh": 36.990428571428595
+        },
+        {
+          "road_id": "123044305_3701902821_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 120.728,
+          "storage_veh": 51.74057142857142,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 130.0,
+          "max_queue_veh": 65.02776613223071
+        },
+        {
+          "road_id": "9993222691_4926544730_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 392.311,
+          "storage_veh": 168.1332857142857,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 121.0,
+          "max_queue_veh": 460.79979579260896
+        },
+        {
+          "road_id": "123044163_123044305_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 324.338,
+          "storage_veh": 139.002,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 80.0,
+          "max_queue_veh": 150.39163331095227
+        },
+        {
+          "road_id": "9993222696_9993222691_0",
+          "road_name": "লেক সড়ক",
+          "highway_class": "primary",
+          "length_m": 44.047,
+          "storage_veh": 25.169714285714285,
+          "capacity_vph": 3200.0,
+          "standstill_intervals": 66.0,
+          "max_queue_veh": 40.169714285714306
+        },
+        {
+          "road_id": "8986379956_9988994227_0",
+          "road_name": "Begum Rokeya Sharani",
+          "highway_class": "primary",
+          "length_m": 581.916,
+          "storage_veh": 249.39257142857144,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 62.0,
+          "max_queue_veh": 262.67225063580884
+        }
+      ],
+      "short_edges_share_of_affected": 0.0
+    },
+    "v2_x0.8": {
+      "metric": "standstill_intervals",
+      "edges_affected": 271,
+      "top_edges": [
+        {
+          "road_id": "123044261_1551032514_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক / বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 213.724,
+          "storage_veh": 91.596,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 197.0,
+          "max_queue_veh": 218.18349999999975
+        },
+        {
+          "road_id": "123044248_123044261_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 175.943,
+          "storage_veh": 75.40414285714287,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 190.0,
+          "max_queue_veh": 92.89997619047635
+        },
+        {
+          "road_id": "9993222691_4926544730_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 392.311,
+          "storage_veh": 168.1332857142857,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 190.0,
+          "max_queue_veh": 1500.631158359072
+        },
+        {
+          "road_id": "9988994227_9993222691_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 52.186,
+          "storage_veh": 22.36542857142857,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 188.0,
+          "max_queue_veh": 36.9904285714286
+        },
+        {
+          "road_id": "9993222696_9993222691_0",
+          "road_name": "লেক সড়ক",
+          "highway_class": "primary",
+          "length_m": 44.047,
+          "storage_veh": 25.169714285714285,
+          "capacity_vph": 3200.0,
+          "standstill_intervals": 187.0,
+          "max_queue_veh": 50.37069706684717
+        },
+        {
+          "road_id": "3701904229_123044248_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 169.366,
+          "storage_veh": 72.58542857142858,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 185.0,
+          "max_queue_veh": 89.66362415993832
+        },
+        {
+          "road_id": "1551032504_1551032514_0",
+          "road_name": "শহীদ তাজউদ্দীন এভিনিউ",
+          "highway_class": "primary",
+          "length_m": 191.014,
+          "storage_veh": 54.575428571428574,
+          "capacity_vph": 1600.0,
+          "standstill_intervals": 183.0,
+          "max_queue_veh": 173.52506233600977
+        },
+        {
+          "road_id": "1255160765_6905334314_0",
+          "road_name": "বিমানবন্দর সড়ক",
+          "highway_class": "trunk",
+          "length_m": 226.506,
+          "storage_veh": 129.432,
+          "capacity_vph": 3600.0,
+          "standstill_intervals": 182.0,
+          "max_queue_veh": 168.98278199590902
+        },
+        {
+          "road_id": "3701902821_3701904229_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 64.182,
+          "storage_veh": 27.506571428571426,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 182.0,
+          "max_queue_veh": 45.00240476190481
+        },
+        {
+          "road_id": "123044305_3701902821_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 120.728,
+          "storage_veh": 51.74057142857142,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 180.0,
+          "max_queue_veh": 68.76140476190484
+        }
+      ],
+      "short_edges_share_of_affected": 0.0
+    },
+    "v2_x1.0": {
+      "metric": "standstill_intervals",
+      "edges_affected": 271,
+      "top_edges": [
+        {
+          "road_id": "123044261_1551032514_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক / বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 213.724,
+          "storage_veh": 91.596,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 200.0,
+          "max_queue_veh": 228.63349999999986
+        },
+        {
+          "road_id": "9993222691_4926544730_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 392.311,
+          "storage_veh": 168.1332857142857,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 197.0,
+          "max_queue_veh": 1564.1699368737982
+        },
+        {
+          "road_id": "9988994227_9993222691_0",
+          "road_name": "বিজয় সরণী",
+          "highway_class": "primary",
+          "length_m": 52.186,
+          "storage_veh": 22.36542857142857,
+          "capacity_vph": 2400.0,
+          "standstill_intervals": 196.0,
+          "max_queue_veh": 36.99042857142861
+        },
+        {
+          "road_id": "9993222696_9993222691_0",
+          "road_name": "লেক সড়ক",
+          "highway_class": "primary",
+          "length_m": 44.047,
+          "storage_veh": 25.169714285714285,
+          "capacity_vph": 3200.0,
+          "standstill_intervals": 196.0,
+          "max_queue_veh": 50.37069706684755
+        },
+        {
+          "road_id": "123044248_123044261_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 175.943,
+          "storage_veh": 75.40414285714287,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 195.0,
+          "max_queue_veh": 92.89997619047634
+        },
+        {
+          "road_id": "1255160765_6905334314_0",
+          "road_name": "বিমানবন্দর সড়ক",
+          "highway_class": "trunk",
+          "length_m": 226.506,
+          "storage_veh": 129.432,
+          "capacity_vph": 3600.0,
+          "standstill_intervals": 191.0,
+          "max_queue_veh": 157.7859094609732
+        },
+        {
+          "road_id": "3701904229_123044248_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 169.366,
+          "storage_veh": 72.58542857142858,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 191.0,
+          "max_queue_veh": 89.57644699018316
+        },
+        {
+          "road_id": "3701902821_3701904229_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 64.182,
+          "storage_veh": 27.506571428571426,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 190.0,
+          "max_queue_veh": 45.00240476190481
+        },
+        {
+          "road_id": "9754812055_1255160765_0",
+          "road_name": "বিমানবন্দর সড়ক",
+          "highway_class": "trunk",
+          "length_m": 143.491,
+          "storage_veh": 81.99485714285716,
+          "capacity_vph": 3600.0,
+          "standstill_intervals": 189.0,
+          "max_queue_veh": 107.19802601053075
+        },
+        {
+          "road_id": "123044305_3701902821_0",
+          "road_name": "বীর উত্তম জিয়াউর রহমান সড়ক",
+          "highway_class": "trunk",
+          "length_m": 120.728,
+          "storage_veh": 51.74057142857142,
+          "capacity_vph": 2700.0,
+          "standstill_intervals": 188.0,
+          "max_queue_veh": 68.76140476190484
+        }
+      ],
+      "short_edges_share_of_affected": 0.0
+    }
+  },
+  "v1_first_multiplier_with_vehicle_deletion": 1.1,
+  "v2_first_multiplier_with_over_5pct_unfinished": 0.7,
+  "v2_storage_floor_sensitivity_x0.6": [
+    {
+      "storage_floor_substeps": 1.0,
+      "substep_s": 20,
+      "network_speed_kph_07_19": 16.163490600090395,
+      "unfinished_trips": 259.2109559828722,
+      "max_standstill_edges": 0
+    },
+    {
+      "storage_floor_substeps": 1.0,
+      "substep_s": 10,
+      "network_speed_kph_07_19": 9.138471302903852,
+      "unfinished_trips": 1301.304054691828,
+      "max_standstill_edges": 22
+    },
+    {
+      "storage_floor_substeps": 1.0,
+      "substep_s": 5,
+      "network_speed_kph_07_19": 9.220685757527034,
+      "unfinished_trips": 1311.2462442744602,
+      "max_standstill_edges": 25
+    },
+    {
+      "storage_floor_substeps": 2.0,
+      "substep_s": 20,
+      "network_speed_kph_07_19": 16.665181668821365,
+      "unfinished_trips": 259.2109559832162,
+      "max_standstill_edges": 0
+    },
+    {
+      "storage_floor_substeps": 2.0,
+      "substep_s": 10,
+      "network_speed_kph_07_19": 19.726734437227904,
+      "unfinished_trips": 212.350925493155,
+      "max_standstill_edges": 0
+    },
+    {
+      "storage_floor_substeps": 2.0,
+      "substep_s": 5,
+      "network_speed_kph_07_19": 15.25224048690044,
+      "unfinished_trips": 199.66777319948557,
+      "max_standstill_edges": 7
+    },
+    {
+      "storage_floor_substeps": 4.0,
+      "substep_s": 20,
+      "network_speed_kph_07_19": 16.705543351960326,
+      "unfinished_trips": 259.2106486678302,
+      "max_standstill_edges": 0
+    },
+    {
+      "storage_floor_substeps": 4.0,
+      "substep_s": 10,
+      "network_speed_kph_07_19": 19.842261130082484,
+      "unfinished_trips": 212.35024077326733,
+      "max_standstill_edges": 0
+    },
+    {
+      "storage_floor_substeps": 4.0,
+      "substep_s": 5,
+      "network_speed_kph_07_19": 20.95188386509861,
+      "unfinished_trips": 199.66431117067472,
+      "max_standstill_edges": 0
+    }
+  ]
+}

@@ -93,6 +93,9 @@ class QueueModel:
         self.blocked = np.zeros(self.N, dtype=np.int32)
         self.counters = Counters()
         self.last_tt = net.tff_s.copy()
+        # Diagnostics only (Phase 1.5): never feed back into the dynamics.
+        self.released_by_edge = np.zeros(self.N)
+        self.blocked_transfer_by_edge = np.zeros(self.N)
 
     # ------------------------------------------------------------------
     def edge_sum(self, seg_values: np.ndarray) -> np.ndarray:
@@ -178,6 +181,7 @@ class QueueModel:
             out_n = out[self.has_next]
             req = np.bincount(self.next_edge[keep_mask], weights=out_n[keep_mask], minlength=self.N)
             g = np.divide(space, req, out=np.ones(self.N), where=req > space)
+            self.blocked_transfer_by_edge += np.maximum(0.0, req - space)
             moved = out_n * np.where(keep_mask, g[self.next_edge], 1.0)
             accepted = np.bincount(self.next_edge[keep_mask], weights=moved[keep_mask], minlength=self.N)
             remaining = np.maximum(0.0, space - accepted)
@@ -230,6 +234,7 @@ class QueueModel:
                 amount = np.where(rel_seg, self.Q * frac[self.seg_edge], 0.0)
                 self.Q -= amount
                 released_e = self.edge_sum(amount)
+                self.released_by_edge += released_e
                 c.diverted_gridlock += float(amount.sum())
                 self.blocked[release] = 0
             np.maximum(self.Q, 0.0, out=self.Q)

@@ -1,0 +1,61 @@
+# TransitIQ dataset V2 configuration (Phase 1.5).
+# Inherits every value from data_pipeline.yaml (V1) and overrides only the
+# parameters changed by the Phase 1.5 audit. Every change is justified in
+# docs/audits/gridlock_root_cause.md and docs/calibration_report.md.
+# Classification of each value: observed | research-derived | estimated | experimental assumption.
+
+extends: data_pipeline.yaml
+dataset_version: v2
+
+simulation:
+  engine: v2                     # scripts/generation/queue_model_v2.py
+  substep_seconds: 10            # selected by the timestep sensitivity test (experimental assumption)
+  storage_multiplier: 1.0        # physical storage only (V1 used 2.0 to hide numerical gridlock)
+  # numerical minimum only: an edge can always hold one substep of its discharge. A floor of 2+ substeps
+  # made storage (and results) depend on the timestep and added storage to ~80 short edges at dt = 10 s
+  # (datasets/calibration/experiments/gridlock_diagnostics.json, storage_floor_sensitivity).
+  storage_floor_substeps: 1
+  gridlock_release_minutes: null # V1 deleted vehicles blocked 10 min; V2 never deletes vehicles
+  stuck_forcing_minutes: 3       # experimental assumption (MATSim-type stuck time, aggregated)
+  stuck_forcing_share: 0.3       # share of the blocked edge's discharge forced into a full next edge
+  output_subdir: v2              # datasets/synthetic/v2, datasets/validation/v2
+
+junctions:
+  # Edges shorter than this are junction-internal connectors (zero storage, passed in the same substep).
+  connector_max_length_m: 25            # experimental assumption (OSM dual-carriageway junction geometry)
+  # Signal control. DHUTS Final Report (JICA 2010) ch. 23 reports ~188-190 s (New Market) and
+  # ~283-286 s (Gulshan-2) cycles with counter-clockwise single-phase operation (one approach per phase).
+  # Calibrated (docs/calibration_report.md): 240 s lies inside the observed DHUTS range (~190-285 s); 120 / 180 s tested.
+  cycle_s: 240                          # research-derived range, value selected by calibration
+  lost_time_per_phase_s: 4              # experimental assumption (HCM-type default)
+  max_phases: 4
+  green_split: equal                    # equal | saturation_proportional (tested; collapsed at lower demand, see calibration report)
+  min_green_s: 10                       # experimental assumption (proportional split only)
+  offset_seed: 7                        # random but fixed signal offsets (no coordination data)
+  green_scale: 1.0                      # calibration parameter (slip lanes / free left turns), range 0.8-1.4
+  controlled_min_major_approaches: 3    # >= 3 major approaches without an OSM signal tag -> potentially signalized (inferred)
+  major_approach_classes: [motorway, trunk, primary, secondary, tertiary]
+
+capacity_v2:
+  # Saturation flow in mixed vehicles per hour per lane (all classes, unweighted, as DhaTraX counts).
+  # Estimated: ~1 PCU per average vehicle for the DhaTraX mix with RHD PCU values (see
+  # docs/research/traffic_calibration_sources.md); HCM-type base 1,800-1,900 pc/h/ln.
+  saturation_flow_vphpl: {motorway: 2000, trunk: 1900, primary: 1800, secondary: 1700, tertiary: 1500, default: 1500}
+  midblock_factor: 0.85                 # side friction, bus stops, parking (experimental assumption)
+  unsignalized_approach_factor: 0.75    # priority/merge junction approach (experimental assumption)
+  uncertainty_fraction: 0.25
+
+congestion_levels_v2:
+  # Five physical levels from the space-mean speed ratio (same first three V1 thresholds), plus
+  # closed and unknown. A standstill edge (>= 90 % storage, outflow < 10 % capacity) is severe.
+  free: 0.75
+  light: 0.50
+  moderate: 0.30
+  heavy: 0.15
+
+demand:
+  # Calibrated demand level for the simulation window (0.5 x the V1 level of 130,000 trips/day), selected jointly
+  # with the signal cycle against DhaTraX space-mean speeds and flows (datasets/calibration/selected/).
+  # A calibration parameter, not a measured trip count. At 0.55-0.6 x the configured network reaches its
+  # capacity limit and gridlocks (docs/audits/gridlock_root_cause.md).
+  base_daily_trips: 65000
