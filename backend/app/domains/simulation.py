@@ -26,9 +26,12 @@ INFO = DomainInfo(
 
 
 class SimulationState(StrEnum):
-    IDLE = "idle"
-    RUNNING = "running"
-    PAUSED = "paused"
+    IDLE = "idle"                  # no run initialised
+    INITIALIZING = "initializing"  # building the network / engine (background)
+    RUNNING = "running"            # the worker advances intervals at the requested speed
+    PAUSED = "paused"              # initialised or paused; ``step`` / ``resume`` allowed
+    COMPLETED = "completed"        # reached the end of the scenario horizon
+    FAILED = "failed"              # the engine raised; see ``error``
 
 
 class ScenarioSummary(ProvisionalModel):
@@ -38,6 +41,18 @@ class ScenarioSummary(ProvisionalModel):
     title: str
     purpose: str | None = None
     strategies: list[str] = Field(default_factory=list)
+    description: str | None = None
+    demand_profile: str | None = None
+    start_time: str | None = None
+    duration_minutes: int | None = None
+    recovery_duration_minutes: int | None = None
+    random_seed: int | None = None
+    affected_roads: list[str] = Field(default_factory=list)
+    incident_configuration: dict[str, Any] | None = None
+    evaluation_metrics: list[str] = Field(default_factory=list)
+    implementation_status: str | None = None
+    twin_support: str | None = Field(default=None, description="full | demand_only")
+    twin_notes: str | None = None
 
 
 class SimulationStartRequest(ProvisionalModel):
@@ -45,9 +60,13 @@ class SimulationStartRequest(ProvisionalModel):
 
     scenario_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
     seed: int = Field(default=42, ge=0)
-    strategy: str = Field(min_length=1, max_length=32, pattern=r"^[A-Za-z0-9_.-]+$")
+    strategy: str = Field(default="baseline", min_length=1, max_length=32,
+                          pattern=r"^[A-Za-z0-9_.-]+$")
     adoption: float = Field(default=0.5, ge=0, le=1)
     speed: int = Field(default=10, ge=1, le=600, description="Simulated seconds per wall second")
+    demand_multiplier: float = Field(default=1.0, gt=0, le=3.0)
+    apply_live_incidents: bool = Field(
+        default=True, description="Apply operator incidents (IncidentService) at each interval")
 
 
 class SimulationStepRequest(ProvisionalModel):
@@ -60,8 +79,23 @@ class SimulationStatus(ProvisionalModel):
     """PROVISIONAL."""
 
     run_id: str | None
-    sim_time: DhakaDatetime | None
+    sim_time: DhakaDatetime | None = Field(
+        description="SIMULATED time on the synthetic calendar (not wall-clock time)")
     state: SimulationState
+    simulated: bool = True
+    scenario_id: str | None = None
+    seed: int | None = None
+    strategy: str | None = None
+    demand_multiplier: float | None = None
+    speed: int | None = None
+    interval: int | None = Field(default=None, description="intervals completed since 00:00")
+    total_intervals: int | None = None
+    progress: float | None = Field(default=None, ge=0, le=1)
+    step_time_ms: dict[str, float] | None = None
+    kpis: dict[str, Any] | None = None
+    live_incidents_applied: int | None = None
+    result_path: str | None = None
+    error: str | None = None
 
 
 class ScenarioRepository(Protocol):
@@ -79,6 +113,8 @@ class SimulationService(Protocol):
     def pause(self, actor: str) -> SimulationStatus: ...
     def reset(self, actor: str) -> SimulationStatus: ...
     def step(self, request: SimulationStepRequest, actor: str) -> SimulationStatus: ...
+    # Phase 2B extensions (app/services/simulation.py): initialize(request, actor),
+    # resume(actor), stop(actor), state(), run_result(run_id), list_runs().
 
 
 class UnavailableSimulationService(UnavailableService):

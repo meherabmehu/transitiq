@@ -47,33 +47,80 @@ ALERTS_INFO = DomainInfo(
 
 
 class IncidentType(StrEnum):
+    """Incident types of ``datasets/scenarios/incident_library.parquet`` (plus legacy names)."""
+
     MINOR_ACCIDENT = "minor_accident"
     MAJOR_ACCIDENT = "major_accident"
     VEHICLE_BREAKDOWN = "vehicle_breakdown"
+    SIGNAL_FAILURE = "signal_failure"
+    COMPLETE_ROAD_CLOSURE = "complete_road_closure"
+    WATERLOGGING = "waterlogging"
+    ROAD_CONSTRUCTION = "road_construction"
+    PUBLIC_GATHERING = "public_gathering"
     ROAD_WORKS = "road_works"
     ROAD_CLOSURE = "road_closure"
 
 
-class IncidentCreate(ProvisionalModel):
-    """PROVISIONAL (docs/api_specification.md POST /api/incidents)."""
+class IncidentSeverity(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CLOSURE = "closure"
 
-    road_id: RoadId
-    type: IncidentType
-    capacity_multiplier: float = Field(ge=0, le=1, description="0 means a full closure")
+
+class IncidentCreate(ProvisionalModel):
+    """Create an incident directly or from a library template (``template_id``, e.g. INC001).
+
+    With a template, omitted fields come from the template; the start is still ``start``
+    (templates carry a time of day, not a date). Without one, ``road_id``, ``type``,
+    ``capacity_multiplier`` and ``duration_min`` are required. ``capacity_multiplier`` 0
+    means a full closure.
+    """
+
+    road_id: RoadId | None = None
+    type: IncidentType | None = None
+    capacity_multiplier: float | None = Field(default=None, ge=0, le=1,
+                                              description="0 means a full closure")
+    speed_multiplier: float | None = Field(default=None, gt=0, le=1)
+    severity: IncidentSeverity | None = None
     start: Literal["now"] | DhakaDatetime = "now"
-    duration_min: int = Field(ge=5, le=480)
+    duration_min: int | None = Field(default=None, ge=5, le=720)
+    template_id: str | None = Field(default=None, pattern=r"^INC\d{3}$")
+    description: str | None = Field(default=None, max_length=280)
+
+
+class IncidentUpdate(ProvisionalModel):
+    """Partial update of a scheduled or active incident."""
+
+    capacity_multiplier: float | None = Field(default=None, ge=0, le=1)
+    speed_multiplier: float | None = Field(default=None, gt=0, le=1)
+    severity: IncidentSeverity | None = None
+    duration_min: int | None = Field(default=None, ge=5, le=720)
+    description: str | None = Field(default=None, max_length=280)
 
 
 class Incident(ProvisionalModel):
-    """PROVISIONAL."""
+    """An incident; ``status`` is derived: scheduled (start in the future), active, cleared
+    (cleared by an operator, or ended: ``clear_reason`` tells which)."""
 
     incident_id: str
     road_id: RoadId
+    sim_edge_index: int | None = None
     type: IncidentType
+    severity: IncidentSeverity | None = None
     capacity_multiplier: float
+    speed_multiplier: float = 1.0
+    closed: bool = False
     start: DhakaDatetime
+    end: DhakaDatetime | None = None
     duration_min: int
     status: Literal["scheduled", "active", "cleared"]
+    clear_reason: Literal["operator", "expired"] | None = None
+    template_id: str | None = None
+    description: str | None = None
+    created_by: str | None = None
+    created_at: DhakaDatetime | None = None
+    cleared_at: DhakaDatetime | None = None
 
 
 class EmergencyStrategy(StrEnum):
@@ -117,6 +164,13 @@ class CongestionAlert(ProvisionalModel):
     horizon_min: int
     confidence: float = Field(ge=0, le=1)
     issued_at: DhakaDatetime
+    # Phase 2B (optional, backward compatible): alert kind, validity, freshness and acknowledgement
+    kind: Literal["current", "forecast"] | None = None
+    expires_at: DhakaDatetime | None = None
+    data_age_s: int | None = Field(default=None, ge=0)
+    stale: bool | None = None
+    acknowledged: bool = False
+    source: str | None = None
 
 
 class IncidentRepository(Protocol):
@@ -135,6 +189,10 @@ class IncidentService(Protocol):
     def list_incidents(self, limit: int, offset: int, status: str | None) -> tuple[list[Incident], int]: ...
     def create(self, request: IncidentCreate, actor: str) -> Incident: ...
     def clear(self, incident_id: str, actor: str) -> None: ...
+    # Phase 2B extensions (implemented by app/services/incidents.py):
+    # def get(self, incident_id: str) -> Incident: ...
+    # def update(self, incident_id: str, request: IncidentUpdate, actor: str) -> Incident: ...
+    # def active_effects(self, at_interval: int | None = None) -> dict[str, dict]: ...
 
 
 class EmergencyService(Protocol):

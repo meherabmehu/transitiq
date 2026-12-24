@@ -44,7 +44,8 @@ def test_connect_receives_ack_with_envelope(client: TestClient) -> None:
     assert ack["emitted_at"].endswith("+06:00")
     assert ack["payload"]["subscribed"] == []
     assert set(ack["payload"]["available_channels"]) == {c.value for c in Channel}
-    assert "no live traffic data" in ack["payload"]["notice"]
+    assert "Simulation frames are simulated" in ack["payload"]["notice"]
+    assert ack["payload"]["principal"] == {"role": "public", "authenticated": False}
 
 
 def test_subscribe_and_receive_labelled_test_event(client: TestClient) -> None:
@@ -76,10 +77,10 @@ def test_channel_endpoint_is_presubscribed_and_filters(client: TestClient) -> No
 
 
 def test_unsubscribe_stops_delivery(client: TestClient) -> None:
-    with client.websocket_connect("/api/v1/ws/simulation") as ws:
+    with client.websocket_connect("/api/v1/ws/routes") as ws:
         _ack(ws)
-        assert _subscribe(ws, "simulation", action="unsubscribe")["payload"]["subscribed"] == []
-        assert _publish(client, "simulation")["deliveries"] == 0
+        assert _subscribe(ws, "routes", action="unsubscribe")["payload"]["subscribed"] == []
+        assert _publish(client, "routes")["deliveries"] == 0
         ws.send_json({"action": "ping"})
         assert ws.receive_json()["type"] == "pong"  # nothing else was queued before it
 

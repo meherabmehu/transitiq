@@ -152,6 +152,8 @@ class Settings(BaseSettings):
     )
     replay_speed: float = Field(default=1.0, ge=0, le=3600)
     dataset_cache_days: int = Field(default=4, ge=1, le=30)
+    ws_broadcast_enabled: bool = True  # push traffic/alerts/network_health on each replay interval
+    ws_broadcast_poll_s: float = Field(default=2.0, gt=0, le=60)
     dataset_verify_checksums: bool = Field(
         default=True, description="Verify SHA-256 of committed dataset files at startup."
     )

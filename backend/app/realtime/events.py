@@ -1,7 +1,9 @@
 """Typed event envelope shared by the event bus and WebSocket clients.
 
-Phase 2A emits only control messages and explicitly labelled infrastructure test events
-(``type="infrastructure.test"``, ``test=true``). No event carries traffic intelligence.
+Control messages have ``channel=null``. Infrastructure test events are labelled
+(``type="infrastructure.test"``, ``test=true``). Phase 2B services publish real events on
+their channels (e.g. ``incident.created`` on ``incidents``, ``closure.updated`` on
+``closures``, ``simulation.frame`` on ``simulation``) with ``test=false``.
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ class Channel(StrEnum):
 class EventType(StrEnum):
     # Control messages (channel is null)
     CONNECTION_ACK = "connection.ack"
+    AUTH_ACK = "auth.ack"
     SUBSCRIPTION_ACK = "subscription.ack"
     HEARTBEAT = "heartbeat"
     PONG = "pong"

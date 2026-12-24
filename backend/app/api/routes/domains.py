@@ -16,6 +16,7 @@ from app.core.errors import error_responses
 from app.core.security import (
     AdminPrincipal,
     EmergencyOperatorPrincipal,
+    OperatorPrincipal,
     TrafficOperatorPrincipal,
 )
 from app.domains.analytics import (
@@ -34,13 +35,13 @@ from app.domains.operations import (
     EmergencyResponse,
     Incident,
     IncidentCreate,
+    IncidentUpdate,
 )
 from app.domains.routing import (
     AlternativeRoutesRequest,
     RerouteRequest,
     RouteValidateRequest,
     DiversionImpactRequest,
-    DiversionImpactResult,
     OptimizationPlan,
     OptimizationRequest,
     RouteRequest,
@@ -262,14 +263,38 @@ def post_optimization(
     return service.optimize(body)
 
 
-@routing_router.post("/impact/diversions", response_model=DiversionImpactResult,
-                     responses=PROTECTED, summary="Network impact of a diversion")
+@routing_router.post("/impact/diversions", status_code=status.HTTP_202_ACCEPTED, responses=PROTECTED,
+                     summary="Queue a diversion what-if (paired reference vs intervention simulation)")
 def post_diversion_impact(
     body: DiversionImpactRequest,
+    principal: TrafficOperatorPrincipal,
+    service: Annotated[Any, Depends(get_impact_service)],
+) -> dict[str, Any]:
+    """Runs asynchronously (about a minute cold): poll ``GET /impact/diversions/{job_id}``."""
+    return _op(service, "submit")(body, requested_by=principal.name)
+
+
+@routing_router.get("/impact/diversions", responses=PROTECTED, summary="Diversion what-if jobs")
+def list_diversion_impacts(
     _principal: TrafficOperatorPrincipal,
     service: Annotated[Any, Depends(get_impact_service)],
-) -> DiversionImpactResult:
-    return service.assess(body)
+) -> list[dict[str, Any]]:
+    return _op(service, "list_jobs")()
+
+
+@routing_router.get("/impact/diversions/{job_id}", responses=PROTECTED, summary="A diversion what-if job")
+def get_diversion_impact(
+    job_id: Annotated[str, Path(pattern=r"^imp_[0-9a-f]{12}$")],
+    _principal: TrafficOperatorPrincipal,
+    service: Annotated[Any, Depends(get_impact_service)],
+) -> dict[str, Any]:
+    return _op(service, "get")(job_id)
+
+
+@routing_router.get("/impact/pairs", responses=PUBLIC,
+                    summary="Matched diversion pairs already simulated (70 pairs, synthetic)")
+def get_impact_pairs(service: Annotated[Any, Depends(get_impact_service)]) -> dict[str, Any]:
+    return _op(service, "pairs")()
 
 
 # Demand, analytics, evaluation -------------------------------------------------------------
@@ -409,7 +434,7 @@ def create_incident(
     principal: TrafficOperatorPrincipal,
     service: Annotated[Any, Depends(get_incident_service)],
 ) -> Incident:
-    return service.create(body, principal.name)
+    return service.create(body, principal)
 
 
 @operations_router.delete("/incidents/{incident_id}", status_code=status.HTTP_204_NO_CONTENT,
@@ -419,8 +444,28 @@ def delete_incident(
     principal: TrafficOperatorPrincipal,
     service: Annotated[Any, Depends(get_incident_service)],
 ) -> Response:
-    service.clear(incident_id, principal.name)
+    service.clear(incident_id, principal)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@operations_router.get("/incidents/{incident_id}", response_model=Incident, responses=PUBLIC,
+                       summary="One incident")
+def get_incident(
+    incident_id: IdentifierPath,
+    service: Annotated[Any, Depends(get_incident_service)],
+) -> Incident:
+    return _op(service, "get")(incident_id)
+
+
+@operations_router.patch("/incidents/{incident_id}", response_model=Incident, responses=PROTECTED,
+                         summary="Update an incident (traffic operator)")
+def update_incident(
+    incident_id: IdentifierPath,
+    body: IncidentUpdate,
+    principal: TrafficOperatorPrincipal,
+    service: Annotated[Any, Depends(get_incident_service)],
+) -> Incident:
+    return _op(service, "update")(incident_id, body, principal)
 
 
 @operations_router.post("/emergency/requests", response_model=EmergencyResponse,
@@ -468,6 +513,16 @@ def get_alerts(
     min_level: AlertLevel | None = None,
 ) -> list[CongestionAlert]:
     return service.active_alerts(min_level)
+
+
+@operations_router.post("/alerts/{alert_id}/acknowledge", response_model=CongestionAlert, responses=PROTECTED,
+                        summary="Acknowledge an active alert (operator)")
+def acknowledge_alert(
+    alert_id: Annotated[str, Path(pattern=r"^[A-Za-z0-9_.:-]{1,96}$")],
+    principal: OperatorPrincipal,
+    service: Annotated[Any, Depends(get_alert_service)],
+) -> CongestionAlert:
+    return _op(service, "acknowledge")(alert_id, principal.name)
 
 
 # Scenarios and simulation ------------------------------------------------------------------
@@ -525,6 +580,58 @@ def simulation_step(
     service: Annotated[Any, Depends(get_simulation_service)],
 ) -> SimulationStatus:
     return service.step(body, principal.name)
+
+
+@simulation_router.post("/simulation/init", response_model=SimulationStatus,
+                        responses=error_responses(401, 403, 404, 409, 422, 429, 501),
+                        summary="Initialise a run without starting it (admin)")
+def simulation_init(
+    body: SimulationStartRequest,
+    principal: AdminPrincipal,
+    service: Annotated[Any, Depends(get_simulation_service)],
+) -> SimulationStatus:
+    return _op(service, "initialize")(body, principal.name)
+
+
+@simulation_router.post("/simulation/resume", response_model=SimulationStatus,
+                        responses=PROTECTED, summary="Resume a paused run (admin)")
+def simulation_resume(
+    principal: AdminPrincipal, service: Annotated[Any, Depends(get_simulation_service)]
+) -> SimulationStatus:
+    return _op(service, "resume")(principal.name)
+
+
+@simulation_router.post("/simulation/stop", response_model=SimulationStatus,
+                        responses=PROTECTED, summary="Stop the run and save its result (admin)")
+def simulation_stop(
+    principal: AdminPrincipal, service: Annotated[Any, Depends(get_simulation_service)]
+) -> SimulationStatus:
+    return _op(service, "stop")(principal.name)
+
+
+@simulation_router.get("/simulation/state", responses=PROTECTED,
+                       summary="Current simulated per-road state (operator)")
+def simulation_state(
+    _principal: OperatorPrincipal, service: Annotated[Any, Depends(get_simulation_service)]
+) -> dict[str, Any]:
+    return _op(service, "state")()
+
+
+@simulation_router.get("/simulation/runs", responses=PROTECTED, summary="Saved simulation runs (operator)")
+def simulation_runs(
+    _principal: OperatorPrincipal, service: Annotated[Any, Depends(get_simulation_service)]
+) -> list[dict[str, Any]]:
+    return _op(service, "list_runs")()
+
+
+@simulation_router.get("/simulation/runs/{run_id}", responses=PROTECTED,
+                       summary="One saved simulation run (operator)")
+def simulation_run(
+    run_id: IdentifierPath,
+    _principal: OperatorPrincipal,
+    service: Annotated[Any, Depends(get_simulation_service)],
+) -> dict[str, Any]:
+    return _op(service, "run_result")(run_id)
 
 
 for _sub in (network_router, traffic_router, routing_router, analytics_router,

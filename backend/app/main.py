@@ -97,11 +97,31 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     container.connections.reopen()
     try:
         await run_in_threadpool(_startup, container)
+        if container.runtime is not None and container.settings.ws_broadcast_enabled:
+            from app.realtime.broadcaster import ReplayBroadcaster
+
+            broadcaster = ReplayBroadcaster(container.runtime, container.event_bus,
+                                            container.settings.ws_broadcast_poll_s)
+            container.runtime.services["_broadcaster"] = broadcaster
+            broadcaster.start()
         yield
     finally:
+        runtime = container.runtime
+        broadcaster = runtime.services.pop("_broadcaster", None) if runtime is not None else None
+        if broadcaster is not None:
+            await broadcaster.stop()
         unsubscribe()
         closed = await container.connections.close_all(code=CLOSE_GOING_AWAY)
+        for name, svc in (runtime.services.items() if runtime is not None else ()):
+            close = getattr(svc, "close", None)
+            if callable(close):
+                try:
+                    await run_in_threadpool(close)
+                    logger.info("service stopped", extra={"service": name})
+                except Exception:  # noqa: BLE001 - shutdown must continue
+                    logger.exception("service failed to stop", extra={"service": name})
         container.database.dispose()
+        logger.info("database disposed")
         logger.info("shutdown complete", extra={"websockets_closed": closed})
 
 

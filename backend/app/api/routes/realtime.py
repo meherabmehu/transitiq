@@ -3,8 +3,10 @@
 * ``/api/v1/ws``            multiplexed stream; subscribe to channels with messages
 * ``/api/v1/ws/{channel}``  pre-subscribed to one channel (e.g. ``/api/v1/ws/traffic``)
 
-Phase 2A publishes only ``infrastructure.test`` events; see app/realtime/manager.py for
-the client protocol and close codes.
+Authentication is **never** taken from the URL (query strings are logged by proxies and
+servers): protected channels require ``{"type": "auth", "token": "..."}`` as the first
+message. Channel permissions: ``app/realtime/permissions.py``; protocol, limits and close
+codes: ``app/realtime/manager.py``.
 """
 
 from __future__ import annotations

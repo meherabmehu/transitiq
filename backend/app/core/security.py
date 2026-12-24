@@ -71,6 +71,32 @@ class TokenAuthenticator:
         return match
 
 
+def role_satisfies(principal: Principal, roles: frozenset[Role] | set[Role]) -> bool:
+    """True if ``principal`` holds one of ``roles``; ``admin`` satisfies every requirement.
+
+    An empty ``roles`` set means public (anyone, including anonymous, is allowed).
+    """
+    if not roles:
+        return True
+    return principal.is_authenticated and (principal.role is Role.ADMIN or principal.role in roles)
+
+
+def authenticate_token(authenticator: TokenAuthenticator, token: object) -> tuple[Principal | None, str]:
+    """Non-HTTP authentication (WebSocket first message). Returns ``(principal, code)``.
+
+    ``code`` is ``"OK"``, ``"AUTH_NOT_CONFIGURED"`` or ``"UNAUTHORIZED"``. The token itself is
+    never logged or returned.
+    """
+    if not authenticator.configured:
+        return None, "AUTH_NOT_CONFIGURED"
+    if not isinstance(token, str):
+        return None, "UNAUTHORIZED"
+    principal = authenticator.authenticate(token)
+    if principal is None:
+        return None, "UNAUTHORIZED"
+    return principal, "OK"
+
+
 def _authenticator(request: Request) -> TokenAuthenticator:
     return request.app.state.container.authenticator
 
