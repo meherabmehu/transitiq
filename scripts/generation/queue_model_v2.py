@@ -82,6 +82,40 @@ def _find(parent: dict, a):
     return a
 
 
+# Per-edge timing inputs captured by junction_attributes (cluster, phases, phase index, offset as a fraction of the
+# cycle) and per-cluster split weights. They let the engine rebuild the same plan for another cycle length
+# (time-of-day plans, V2.1) without changing the V2 attribute table.
+TIMING_INPUTS: list[tuple[int, int, int, float]] = []
+SPLIT_WEIGHTS: dict[int, np.ndarray] = {}
+
+
+def signal_timing(cfg: dict, cycle_s: float, split: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Green ratio, green seconds and green start for every edge for a cycle of ``cycle_s`` seconds.
+
+    Same rules as :func:`junction_attributes` (equal split or saturation-proportional split with a minimum green, single
+    approach per phase, lost time per phase, fixed offset fraction). Uses the inputs of the last junction_attributes call.
+    """
+    jc = cfg["junctions"]
+    C, L, min_green = float(cycle_s), float(jc["lost_time_per_phase_s"]), float(jc.get("min_green_s", 10))
+    gs, st, gr = [], [], []
+    for cl, phases, ph, off in TIMING_INPUTS:
+        if not phases:
+            gs.append(0.0), st.append(0.0), gr.append(1.0)
+            continue
+        w = SPLIT_WEIGHTS.get(cl)
+        if split == "saturation_proportional" and w is not None and len(w) == phases:
+            eff = max(C - phases * L, phases * min_green)
+            g = np.maximum(min_green, eff * w / w.sum())
+            g = g * eff / g.sum()
+            starts = np.concatenate([[0.0], np.cumsum(g + L)[:-1]])
+            g_s, st_s = float(g[ph]) * float(jc["green_scale"]), float(starts[ph])
+        else:
+            g_s, st_s = jc["green_scale"] * (C - phases * L) / phases, ph * C / phases
+        gc = float(np.clip(g_s / C, 0.05, 0.9))
+        gr.append(gc), gs.append(gc * C), st.append((off * C + st_s) % C)
+    return np.array(gr), np.array(gs), np.array(st)
+
+
 def junction_attributes(net: SimNetwork, cfg: dict) -> pd.DataFrame:
     """Per simulation edge: connector flag, junction cluster, control type, green ratio, capacity."""
     jc, cc = cfg["junctions"], cfg["capacity_v2"]
@@ -147,6 +181,14 @@ def junction_attributes(net: SimNetwork, cfg: dict) -> pd.DataFrame:
         starts = np.concatenate([[0.0], np.cumsum(gr + L)[:-1]])
         phase_plan[cl] = (gr * float(jc["green_scale"]), starts)
     rows = []
+    TIMING_INPUTS.clear()
+    SPLIT_WEIGHTS.clear()
+    for cl, grp in appr.groupby("cluster"):
+        ph_n = min(max(len(grp), 2), int(jc["max_phases"]))
+        w = np.zeros(ph_n)
+        for r_, sw in zip(grp["rank"], grp["sat_w"]):
+            w[r_ % ph_n] = max(w[r_ % ph_n], sw)
+        SPLIT_WEIGHTS[cl] = np.where(w > 0, w, w[w > 0].min() if (w > 0).any() else 1.0)
     for e in range(net.n_edges):
         u, v = int(net.source[e]), int(net.target[e])
         cu, cv = cluster[u], cluster[v]
@@ -170,6 +212,7 @@ def junction_attributes(net: SimNetwork, cfg: dict) -> pd.DataFrame:
         elif phases:
             g_s, st_s = jc["green_scale"] * (C - phases * L) / phases, ph * C / phases
         gc = float(np.clip(g_s / C, 0.05, 0.9)) if phases else 1.0
+        TIMING_INPUTS.append((cv, phases, ph, offsets[cv] / C if phases else 0.0))
         rows.append({"cluster_id": cv, "is_junction_connector": bool(conn[e]), "control_type": ctrl, "control_source": src,
                      "n_major_approaches": n_a, "phases": phases, "phase_index": ph, "green_ratio": gc,
                      "cycle_s": C if phases else 0.0, "green_s": gc * C if phases else 0.0,
@@ -229,6 +272,21 @@ class QueueModelV2(QueueModel):
         self.green_start = att["green_start_s"].to_numpy(float)
         self.base_cap = att["capacity_v2_vph"].to_numpy(float)
         self.rate = att["discharge_rate_vph"].to_numpy(float)
+        # optional time-of-day signal plans (V2.1). Each plan: {from_hour, to_hour, cycle_s[, split]}; hours not covered
+        # by a plan use the base plan. A plan change takes effect at the first interval of its hour.
+        self.plans = None
+        self.recorder: list | None = None  # diagnostics only: per-substep (accepted inflow, outflow) by edge
+        tod = jc.get("time_of_day_plans")
+        if tod:
+            sat = att["saturation_flow_vph"].to_numpy(float)
+            base = (self.cycle, self.green.copy(), self.green_s.copy(), self.green_start.copy(), self.base_cap.copy())
+            self.plans = [base] * 24
+            for pl in tod:
+                gr, gs, st = signal_timing(cfg, float(pl["cycle_s"]), pl.get("split", jc.get("green_split", "equal")))
+                cap = np.where(self.is_ctrl, sat * gr, self.base_cap)
+                for h in range(int(pl["from_hour"]), int(pl["to_hour"])):
+                    self.plans[h % 24] = (float(pl["cycle_s"]), np.where(self.is_ctrl, gr, self.green), np.where(self.is_ctrl, gs, self.green_s),
+                                          np.where(self.is_ctrl, st, self.green_start), cap)
         self.t_sim = 0.0
         phys = net.length_m * net.lanes / float(cfg["road_attributes"]["jam_spacing_m"]) * float(sim.get("storage_multiplier", 1.0))
         floor = self.rate * self.dt / 3600.0 * float(sim.get("storage_floor_substeps", 2))
@@ -317,6 +375,8 @@ class QueueModelV2(QueueModel):
     def run_interval(self, path_trips: np.ndarray, cap_mult: np.ndarray, speed_mult: np.ndarray,
                      closed: np.ndarray) -> IntervalStatsV2:
         net, dt, n_sub, N = self.net, self.dt, self.n_sub, self.N
+        if self.plans is not None:
+            self.cycle, self.green, self.green_s, self.green_start, self.base_cap = self.plans[int(self.t_sim % 86400 // 3600)]
         cap_eff = np.where(closed, 0.0, self.base_cap * cap_mult)
         rate_cap = np.where(closed, 0.0, self.rate * cap_mult) * dt / 3600.0
         # analytic HCM/Webster uniform delay (reporting only; the dynamics use the explicit cycle)
@@ -445,6 +505,8 @@ class QueueModelV2(QueueModel):
             c.completed += completed
             c.diverted_closure += diverted
             c.entered += float(entry.sum() + done_nored)
+            if self.recorder is not None:
+                self.recorder.append((accepted.copy(), (edge_out + released_e).copy()))
             acc["inflow"] += accepted
             acc["outflow"] += edge_out + released_e
             qe_end = self.edge_sum(self.Q)

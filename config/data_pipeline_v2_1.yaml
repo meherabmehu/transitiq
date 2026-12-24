@@ -1,0 +1,26 @@
+# TransitIQ dataset V2.1 configuration (Phase 1.6).
+# Inherits every value from data_pipeline_v2.yaml (and through it data_pipeline.yaml) and changes only
+# the signal timing by time of day. Selection evidence: datasets/calibration/experiments/phase16_*.csv and
+# docs/final_calibration_report.md. V1 and V2 configurations and outputs are unchanged.
+# Classification of each value: observed | research-derived | estimated | experimental assumption.
+
+extends: data_pipeline_v2.yaml
+dataset_version: v2.1
+
+simulation:
+  output_subdir: v2_1            # datasets/synthetic/v2_1, datasets/validation/v2_1, datasets/samples/v2_1
+
+junctions:
+  # Time-of-day (TOD) fixed-time plans. Daytime keeps the calibrated 240 s cycle (inside the DHUTS-observed
+  # ~190-285 s range). At night the V2 plan held ~186 s of red per 240 s cycle at near-zero demand, which made
+  # night speeds on controlled approaches as low as peak speeds (docs/audits/temporal_variation_audit.md).
+  # Night plans follow the usual practice of shorter cycles at low demand (Webster's optimum cycle
+  # (1.5 L + 5) / (1 - Y) falls to its practical minimum when flow ratios are small); the exact values are an
+  # experimental assumption selected by screening (phase16_screen.csv): 90 s 22-06, 150 s shoulders 06-07 and 21-22.
+  # Plans are applied from the start of each 5-minute interval by local hour; phases, offsets and the
+  # equal split are unchanged. No observed Dhaka night signal timing was found.
+  time_of_day_plans:
+    - {from_hour: 0, to_hour: 6, cycle_s: 90}
+    - {from_hour: 6, to_hour: 7, cycle_s: 150}
+    - {from_hour: 21, to_hour: 22, cycle_s: 150}
+    - {from_hour: 22, to_hour: 24, cycle_s: 90}

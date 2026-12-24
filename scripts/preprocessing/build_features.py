@@ -148,8 +148,8 @@ def same_slot_history(m: np.ndarray, ipd: int, is_weekend_day: np.ndarray) -> np
     return out.reshape(m.shape)
 
 
-def build(cfg: dict, version: str = "v1") -> dict:
-    out_dir = dataset_dirs(version)["synthetic"]
+def build(cfg: dict, version: str = "v1", data_dir: Path | None = None) -> dict:
+    out_dir = data_dir or dataset_dirs(version)["synthetic"]
     is_v2 = version != "v1"
     src = out_dir / "historical_traffic.parquet"
     if not src.exists():
@@ -297,9 +297,12 @@ def build(cfg: dict, version: str = "v1") -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--version", choices=["v1", "v2"], default="v1")
+    p.add_argument("--version", choices=["v1", "v2", "v2.1"], default="v1")
+    p.add_argument("--data-dir", type=Path, default=None,
+                   help="read historical_traffic.parquet from and write the features to this directory instead of the dataset "
+                        "directory (used to check reproducibility in a scratch copy)")
     a = p.parse_args()
-    build(load_config(version=a.version), a.version)
+    build(load_config(version=a.version), a.version, a.data_dir)
 
 
 if __name__ == "__main__":

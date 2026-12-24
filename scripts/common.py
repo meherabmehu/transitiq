@@ -29,7 +29,8 @@ SCENARIO_DIR = REPO_ROOT / "simulation" / "scenarios"
 
 
 CONFIG_V2_PATH: Path = REPO_ROOT / "config" / "data_pipeline_v2.yaml"
-DATASET_VERSIONS = ("v1", "v2")
+CONFIG_V2_1_PATH: Path = REPO_ROOT / "config" / "data_pipeline_v2_1.yaml"
+DATASET_VERSIONS = ("v1", "v2", "v2.1")
 
 
 def _deep_merge(base: dict, override: dict) -> dict:
@@ -48,7 +49,7 @@ def load_config(path: Path | None = None, version: str | None = None) -> dict[st
     """
     if version not in (None, *DATASET_VERSIONS):
         raise ValueError(f"unknown dataset version {version!r}; expected one of {DATASET_VERSIONS}")
-    cfg_path = path or (CONFIG_V2_PATH if version == "v2" else CONFIG_PATH)
+    cfg_path = path or {"v2": CONFIG_V2_PATH, "v2.1": CONFIG_V2_1_PATH}.get(version, CONFIG_PATH)
     if not cfg_path.exists():
         raise FileNotFoundError(f"Configuration file not found: {cfg_path}")
     with cfg_path.open("r", encoding="utf-8") as fh:
@@ -64,7 +65,8 @@ def dataset_dirs(version: str = "v1") -> dict[str, Path]:
     """Output directories of a dataset version (V1 keeps the original Phase 1 paths)."""
     if version == "v1":
         return {"synthetic": SYNTHETIC, "validation": VALIDATION, "samples": SAMPLES}
-    return {"synthetic": SYNTHETIC / version, "validation": VALIDATION / version, "samples": SAMPLES / version}
+    sub = version.replace(".", "_")  # v2.1 -> v2_1
+    return {"synthetic": SYNTHETIC / sub, "validation": VALIDATION / sub, "samples": SAMPLES / sub}
 
 
 def get_logger(name: str) -> logging.Logger:

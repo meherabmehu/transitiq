@@ -1,0 +1,158 @@
+{
+  "dataset_version": "v2.1",
+  "checks": [
+    {
+      "group": "features",
+      "check": "feature/target/traffic row counts match",
+      "passed": true,
+      "detail": [
+        4466880,
+        4466880,
+        4466880
+      ]
+    },
+    {
+      "group": "features",
+      "check": "speed_kph equals observed speed at t",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "speed_lag_5min equals speed at t-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "speed_lag_10min equals speed at t-2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "speed_lag_15min equals speed at t-3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "speed_roll_mean_15min uses t-2..t only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "observation_age_intervals equals traffic table",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "speed_hist_same_slot uses strictly earlier days of the same type",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "features",
+      "check": "no simulator-internal, ground-truth or target columns among features",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "group": "features",
+      "check": "no feature is a near-copy of the 15-min target (|spearman| < 0.995)",
+      "passed": true,
+      "detail": {
+        "max": [
+          "speed_roll_mean_60min",
+          0.9747712534326641
+        ]
+      }
+    }
+  ],
+  "n_features": 32,
+  "feature_columns": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "queue_vehicles",
+    "capacity_utilization",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "downstream_queue_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "observation_age_intervals",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m",
+    "control_type_code",
+    "is_junction_connector"
+  ],
+  "null_rates_sample_days": {
+    "speed_kph": 0.01566865463142059,
+    "speed_ratio": 0.01566865463142059,
+    "flow_vph": 0.01566865463142059,
+    "queue_vehicles": 0.01566865463142059,
+    "capacity_utilization": 0.01566865463142059,
+    "speed_lag_5min": 0.015658580485708146,
+    "speed_lag_10min": 0.015651864388566517,
+    "speed_lag_15min": 0.015658580485708146,
+    "flow_lag_5min": 0.015658580485708146,
+    "speed_roll_mean_15min": 0.0003828175370728562,
+    "speed_roll_mean_60min": 0.0001544702342574683,
+    "speed_hist_same_slot": 0.5081029712013755,
+    "upstream_speed_ratio_mean": 0.02416787556415216,
+    "downstream_speed_ratio_mean": 0.018700972490866108,
+    "downstream_queue_mean": 0.018700972490866108
+  },
+  "spearman_with_target_speed_15min": {
+    "speed_roll_mean_60min": 0.9747712534326641,
+    "speed_roll_mean_15min": 0.9740948874633903,
+    "speed_lag_5min": 0.9715056078414575,
+    "speed_kph": 0.9592244041728848,
+    "speed_lag_15min": 0.9582846465724713,
+    "speed_hist_same_slot": 0.9561284609356347,
+    "speed_lag_10min": 0.9541406379054764,
+    "speed_ratio": 0.6870759358184005,
+    "capacity_vph": 0.5434820729825358,
+    "control_type_code": -0.5086902623045246,
+    "queue_vehicles": -0.39347359065374116,
+    "is_junction_connector": 0.38109923522738826,
+    "free_flow_speed_kph": 0.3683006370804931,
+    "road_type_code": 0.17769652050997867,
+    "flow_lag_5min": 0.16480781680319112,
+    "flow_vph": 0.15839671725565715,
+    "lanes": 0.1510702117113677,
+    "downstream_queue_mean": 0.0519933682330488,
+    "length_m": -0.043428153085036274,
+    "rain_intensity": -0.025926877155354817,
+    "downstream_speed_ratio_mean": -0.02239110658617412,
+    "upstream_speed_ratio_mean": -0.016831075041274707,
+    "capacity_utilization": -0.014084729713822542,
+    "hour_cos": 0.012586612207227742,
+    "is_peak_hour": -0.008125727662753246,
+    "day_of_week": 0.00783571784845829,
+    "incident_active": 0.00416659713814822,
+    "hour_sin": 0.0014521717348346234,
+    "is_observation_missing": -0.0009527121869194329,
+    "observation_age_intervals": -0.0009492174008837857
+  }
+}

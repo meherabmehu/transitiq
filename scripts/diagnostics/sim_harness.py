@@ -90,11 +90,13 @@ class Setup:
 
 def simulate(cfg: dict, engine_cls, setup: Setup | None = None, days: int = 1, demand_mult: float = 1.0,
              seed: int = 42, controlled: bool = True, start_date: str | None = None,
-             forced_closure: tuple[int, int, int] | None = None, collect_edges: np.ndarray | None = None) -> dict:
+             forced_closure: tuple[int, int, int] | None = None, collect_edges: np.ndarray | None = None,
+             forced_capacity: list[tuple[int, int, int, float]] | None = None) -> dict:
     """Run ``days`` days and return {'summary', 'timeseries', 'edges'}.
 
     forced_closure = (edge_index, start_interval, end_interval) closes one edge
-    (used by the closure/reopen experiments).
+    (used by the closure/reopen experiments). forced_capacity = [(edge_index, start, end, multiplier), ...]
+    applies capacity incidents in controlled mode (Phase 1.6 pilots).
     """
     t0 = time.time()
     cfg = copy.deepcopy(cfg)
@@ -135,7 +137,7 @@ def simulate(cfg: dict, engine_cls, setup: Setup | None = None, days: int = 1, d
     edge_occ_sum = np.zeros(N)
     edge_out_sum = np.zeros(N)
     prev_completed = 0.0
-    col_tt, col_out, col_occ, col_ts = [], [], [], []
+    col_tt, col_out, col_occ, col_ts, col_q = [], [], [], [], []
     for d in range(days):
         ts_day = start_ts + pd.Timedelta(days=d)
         is_we = ts_day.day_of_week in weekend_days
@@ -156,6 +158,9 @@ def simulate(cfg: dict, engine_cls, setup: Setup | None = None, days: int = 1, d
                         cap_mult[r.sim_edge_index] *= r.capacity_multiplier
             if forced_closure and forced_closure[1] <= t < forced_closure[2]:
                 closed[forced_closure[0]] = True
+            for fe, fs, fend, fm in forced_capacity or []:
+                if fs <= t < fend:
+                    cap_mult[fe] *= fm
             a, b = dm.hourly_mix(hour, cfg)
             expected = (od.m_off * (1 - min(1.0, a + b)) + od.m_am * a + od.m_pm * b) * (scale * prof[hour])
             for ev in day_events.itertuples(index=False):
@@ -203,6 +208,7 @@ def simulate(cfg: dict, engine_cls, setup: Setup | None = None, days: int = 1, d
                 col_tt.append(st.travel_time_s[collect_edges].astype(np.float32))
                 col_out.append(out[collect_edges].astype(np.float32))
                 col_occ.append(occ[collect_edges].astype(np.float32))
+                col_q.append(st.mean_queue[collect_edges].astype(np.float32))
                 col_ts.append(ts_day + pd.Timedelta(minutes=i * interval_minutes))
     ts = pd.DataFrame(rows)
     pt, pw = np.concatenate(path_times), np.concatenate(path_w)
@@ -254,5 +260,5 @@ def simulate(cfg: dict, engine_cls, setup: Setup | None = None, days: int = 1, d
     result = {"summary": summary, "timeseries": ts, "edges": edges}
     if collect_edges is not None:
         result["collected"] = {"edges": collect_edges, "timestamps": pd.DatetimeIndex(col_ts), "tt": np.vstack(col_tt),
-                               "outflow": np.vstack(col_out), "occupancy": np.vstack(col_occ)}
+                               "outflow": np.vstack(col_out), "occupancy": np.vstack(col_occ), "queue": np.vstack(col_q)}
     return result

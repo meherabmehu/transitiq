@@ -37,7 +37,7 @@ from scripts.generation.queue_model import QueueModel  # noqa: E402
 from scripts.generation.queue_model_v2 import QueueModelV2  # noqa: E402
 
 LOG = get_logger("generate_traffic")
-DATA_SOURCE = {"v1": "synthetic_queue_model_v1", "v2": "synthetic_queue_model_v2"}
+DATA_SOURCE = {"v1": "synthetic_queue_model_v1", "v2": "synthetic_queue_model_v2", "v2.1": "synthetic_queue_model_v2_1"}
 CLASS_NAMES = np.array(["free", "light", "moderate", "heavy", "severe"])
 
 
@@ -380,7 +380,14 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
     zones.to_parquet(output_dir / "demand_zones.parquet", index=False)
     if is_v2:
         model.attributes.assign(storage_v2_veh=model.storage_eff, storage_v1_veh=net.storage_veh,
-                                configuration_version="v2").to_parquet(output_dir / "road_attributes_v2.parquet", index=False)
+                                configuration_version=version).to_parquet(output_dir / "road_attributes_v2.parquet", index=False)
+        if getattr(model, "plans", None) is not None:  # V2.1 time-of-day signal plans, one row per controlled edge and hour
+            ctrl = np.where(model.is_ctrl)[0]
+            pd.DataFrame([{"road_id": net.road_id[e], "sim_edge_index": int(e), "hour": h, "cycle_s": model.plans[h][0],
+                           "green_ratio": float(model.plans[h][1][e]), "green_s": float(model.plans[h][2][e]),
+                           "green_start_s": float(model.plans[h][3][e]), "capacity_vph": float(model.plans[h][4][e]),
+                           "source_type": "simulation assumption (time-of-day plan; not an observed Dhaka timing)"}
+                          for h in range(24) for e in ctrl]).to_parquet(output_dir / "signal_parameters.parquet", index=False)
     events_out = events.copy()
     if len(events_out):
         events_out["zone_id"] = zone_ids[events_out["zone_row"].to_numpy()]
@@ -424,7 +431,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=cfg["project"]["default_seed"])
     parser.add_argument("--days", type=int, default=cfg["simulation"]["days"])
     parser.add_argument("--interval-minutes", type=int, default=cfg["simulation"]["interval_minutes"])
-    parser.add_argument("--version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--version", choices=["v1", "v2", "v2.1"], default="v1")
     parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
     cfg = load_config(version=args.version)

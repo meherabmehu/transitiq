@@ -3,7 +3,7 @@
 Outputs: datasets/samples/v2/*.csv
          datasets/synthetic/v2/data_dictionary.json
          datasets/synthetic/v2/dataset_manifest.json
-Usage: python scripts/validation/build_manifest_v2.py
+Usage: python scripts/validation/build_manifest_v2.py [--version v2|v2.1]
 """
 
 from __future__ import annotations
@@ -24,7 +24,8 @@ from scripts.common import REPO_ROOT, dataset_dirs, get_logger, read_json, rel, 
 from scripts.validation.build_manifest import DHATRAX, GIT_SIZE_LIMIT, OSM_DERIVED, SYN  # noqa: E402
 
 LOG = get_logger("manifest_v2")
-D = dataset_dirs("v2")
+VERSION = "v2"
+D = dataset_dirs(VERSION)
 SYN_DIR, SAMPLES = D["synthetic"], D["samples"]
 GEN = "python scripts/generation/generate_traffic.py --version v2 --seed 42"
 FEAT = "python scripts/preprocessing/build_features.py --version v2"
@@ -99,7 +100,7 @@ def data_dictionary() -> dict:
     if missing:
         raise ValueError(f"undocumented columns: {missing}")
     return {
-        "dataset_version": "v2", "label": "SYNTHETIC - simulated by the TransitIQ V2 queue model; not observed Dhaka traffic",
+        "dataset_version": VERSION, "label": f"SYNTHETIC - simulated by the TransitIQ {VERSION.upper()} queue model; not observed Dhaka traffic",
         "units": {"length": "m", "speed": "km/h", "time": "s", "flow": "veh/h", "counts": "vehicles per 5-min interval", "rain": "mm/h"},
         "historical_traffic": {c: {"type": str(hs.field(c).type), "kind": k, "unit": u, "description": d} for c, (k, u, d) in TRAFFIC_COLUMNS.items() if c in hs.names},
         "traffic_features": {c: str(fs.field(c).type) for c in fs.names},
@@ -112,7 +113,7 @@ def data_dictionary() -> dict:
 
 PIPELINE_SOURCES = ["scripts/common.py", "scripts/generation/generate_traffic.py", "scripts/generation/queue_model_v2.py",
                     "scripts/generation/network_model.py", "scripts/generation/demand.py", "scripts/generation/queue_model.py", "scripts/preprocessing/build_features.py",
-                    "scripts/validation/build_manifest_v2.py", "config/data_pipeline.yaml", "config/data_pipeline_v2.yaml"]
+                    "scripts/validation/build_manifest_v2.py", "config/data_pipeline.yaml", "config/data_pipeline_v2.yaml", "config/data_pipeline_v2_1.yaml"]
 
 
 def code_provenance() -> dict:
@@ -128,8 +129,20 @@ def code_provenance() -> dict:
             "pipeline_source_sha256_lf": {s: hashlib.sha256((REPO_ROOT / s).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for s in srcs}}
 
 
+def set_version(version: str) -> None:
+    global VERSION, D, SYN_DIR, SAMPLES, GEN, FEAT, SYN2
+    VERSION, D = version, dataset_dirs(version)
+    SYN_DIR, SAMPLES = D["synthetic"], D["samples"]
+    GEN = f"python scripts/generation/generate_traffic.py --version {version} --seed 42"
+    FEAT = f"python scripts/preprocessing/build_features.py --version {version}"
+    SYN2 = {**SYN, "source": f"TransitIQ synthetic queue model {version.upper()} (scripts/generation/queue_model_v2.py)"}
+    TRAFFIC_COLUMNS["data_source"] = ("provenance", None, "synthetic_queue_model_" + version.replace(".", "_"))
+
+
 def main() -> None:
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", default="v2", choices=["v2", "v2.1"])
+    set_version(p.parse_args().version)
     write_json(SYN_DIR / "data_dictionary.json", data_dictionary())
     files = {rel(p): {**SYN2, "type": p.suffix.lstrip(".").upper(), "command": FEAT if p.stem.startswith(("traffic_", "split_")) else GEN, "seed": 42}
              for p in sorted(SYN_DIR.iterdir()) if p.is_file() and p.name != "dataset_manifest.json"}
@@ -144,7 +157,7 @@ def main() -> None:
             continue
         md = pq.ParquetFile(p).metadata if p.suffix == ".parquet" else None
         size = p.stat().st_size
-        ignored = r in ("datasets/synthetic/v2/historical_traffic.parquet", "datasets/synthetic/v2/traffic_features.parquet", "datasets/synthetic/v2/traffic_targets.parquet")
+        ignored = r in {f"{SYN_DIR.relative_to(REPO_ROOT).as_posix()}/{n}" for n in ("historical_traffic.parquet", "traffic_features.parquet", "traffic_targets.parquet", "operational_features.parquet")}
         entries.append({"relative_path": r, "data_type": meta["type"], "source": meta["source"], "license": meta["license"], "original_url": meta.get("url"),
                         "data_classification": meta["classification"], "record_count": md.num_rows if md else None, "column_count": md.num_columns if md else None,
                         "file_size_bytes": size, "sha256": sha256_file(p), "generation_command": meta.get("command"), "random_seed": meta.get("seed"),
@@ -152,12 +165,12 @@ def main() -> None:
                         "exclusion_reason": "large; reproducible with the generation command" if (ignored or size > GIT_SIZE_LIMIT) else None})
     gc = read_json(SYN_DIR / "generation_config.json")
     write_json(SYN_DIR / "dataset_manifest.json", {
-        "dataset_version": "v2", "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "config_sha256": gc["config_sha256"], "reproduce": "python scripts/prepare_data.py --version v2 --seed 42",
+        "dataset_version": VERSION, "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "config_sha256": gc["config_sha256"], "reproduce": f"python scripts/prepare_data.py --version {VERSION} --seed 42",
         "data_generated_utc": read_json(SYN_DIR / "generation_metadata.json").get("generated_utc"), **code_provenance(),
         "files": entries, "local_only_files": [e["relative_path"] for e in entries if not e["committed_to_git"]],
     })
-    LOG.info("V2 manifest: %d files", len(entries))
+    LOG.info("%s manifest: %d files", VERSION, len(entries))
 
 
 if __name__ == "__main__":
