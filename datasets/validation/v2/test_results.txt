@@ -1,0 +1,47 @@
+# pytest results (python -m pytest -q -rA), 2026-12-24T05:51Z, Python 3.12.10
+# passed 41, failed 0, skipped 0, blocked 0
+.........................................                                [100%]
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_datasets_integration.py::test_traffic_sample_schema
+PASSED tests/test_datasets_integration.py::test_road_edge_ids_unique_and_well_formed
+PASSED tests/test_datasets_integration.py::test_scenarios_reference_simulation_edges
+PASSED tests/test_datasets_integration.py::test_split_manifest_is_chronological
+PASSED tests/test_datasets_integration.py::test_manifest_has_checksums
+PASSED tests/test_datasets_v2.py::test_v1_files_unchanged_against_baseline_manifest
+PASSED tests/test_datasets_v2.py::test_v2_generation_config_is_versioned_and_hashed
+PASSED tests/test_datasets_v2.py::test_v2_manifest_checksums_match_files
+PASSED tests/test_datasets_v2.py::test_v2_validation_reports_have_no_failed_checks
+PASSED tests/test_datasets_v2.py::test_v2_traffic_structure_and_physics_first_day
+PASSED tests/test_datasets_v2.py::test_v2_no_vehicle_deletion_and_conservation
+PASSED tests/test_datasets_v2.py::test_v2_ground_truth_columns_are_not_features
+PASSED tests/test_features.py::test_shift_past_and_future
+PASSED tests/test_features.py::test_rolling_mean_is_causal_and_nan_aware
+PASSED tests/test_features.py::test_same_slot_history_uses_only_earlier_days_of_same_type
+PASSED tests/test_queue_model.py::test_two_alternative_paths_found
+PASSED tests/test_queue_model.py::test_vehicle_conservation_edge_and_network
+PASSED tests/test_queue_model.py::test_discharge_never_exceeds_capacity
+PASSED tests/test_queue_model.py::test_congestion_shifts_route_choice
+PASSED tests/test_queue_model.py::test_closed_edge_receives_no_inflow
+PASSED tests/test_queue_model.py::test_deterministic_for_same_inputs
+PASSED tests/test_queue_model_v2.py::test_v2_edge_and_network_conservation
+PASSED tests/test_queue_model_v2.py::test_v2_no_demand_gives_free_flow
+PASSED tests/test_queue_model_v2.py::test_v2_discharge_respects_capacity_with_fractional_rates
+PASSED tests/test_queue_model_v2.py::test_v2_junction_connector_has_zero_storage_and_passes_flow
+PASSED tests/test_queue_model_v2.py::test_v2_closed_edge_receives_no_inflow_and_reopens
+PASSED tests/test_queue_model_v2.py::test_v2_merge_shares_downstream_capacity_proportionally
+PASSED tests/test_queue_model_v2.py::test_v2_spillback_fills_upstream_without_exceeding_storage
+PASSED tests/test_queue_model_v2.py::test_v2_signal_discharges_only_during_green
+PASSED tests/test_queue_model_v2.py::test_v2_never_deletes_vehicles_under_overload
+PASSED tests/test_queue_model_v2.py::test_v2_deterministic_for_same_inputs
+PASSED tests/test_queue_model_v2.py::test_v2_timestep_consistency_on_toy
+PASSED tests/test_queue_model_v2.py::test_version_config_and_paths
+PASSED tests/test_queue_model_v2.py::test_v2_below_capacity_has_no_persistent_queue
+PASSED tests/test_queue_model_v2.py::test_v2_queue_grows_at_demand_minus_capacity
+PASSED tests/test_queue_model_v2.py::test_v2_disconnected_destination_is_counted_unserved
+PASSED tests/test_queue_model_v2.py::test_v2_overnight_low_demand_drains_queues
+PASSED tests/test_road_attributes.py::test_parse_number_handles_lists_units_and_missing
+PASSED tests/test_road_attributes.py::test_primary_highway_picks_most_important_class
+PASSED tests/test_road_attributes.py::test_parse_bool
+PASSED tests/test_road_attributes.py::test_estimate_attributes_units_and_provenance
+41 passed in 5.70s

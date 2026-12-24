@@ -1,0 +1,377 @@
+{
+  "dataset_version": "v2",
+  "label": "SYNTHETIC - simulated by the TransitIQ V2 queue model; not observed Dhaka traffic",
+  "units": {
+    "length": "m",
+    "speed": "km/h",
+    "time": "s",
+    "flow": "veh/h",
+    "counts": "vehicles per 5-min interval",
+    "rain": "mm/h"
+  },
+  "historical_traffic": {
+    "timestamp": {
+      "type": "timestamp[us, tz=Asia/Dhaka]",
+      "kind": "key",
+      "unit": "Asia/Dhaka",
+      "description": "interval start (5 min)"
+    },
+    "road_id": {
+      "type": "large_string",
+      "kind": "key",
+      "unit": null,
+      "description": "directed edge id source_target_key"
+    },
+    "source_node": {
+      "type": "int64",
+      "kind": "key",
+      "unit": null,
+      "description": "OSM node id"
+    },
+    "target_node": {
+      "type": "int64",
+      "kind": "key",
+      "unit": null,
+      "description": "OSM node id"
+    },
+    "edge_key": {
+      "type": "int16",
+      "kind": "key",
+      "unit": null,
+      "description": "OSMnx parallel-edge key"
+    },
+    "road_type": {
+      "type": "large_string",
+      "kind": "static",
+      "unit": null,
+      "description": "OSM highway class"
+    },
+    "length_m": {
+      "type": "float",
+      "kind": "static",
+      "unit": "m",
+      "description": "edge length"
+    },
+    "lanes": {
+      "type": "int8",
+      "kind": "static",
+      "unit": "lanes",
+      "description": "directional lanes (OSM or class default)"
+    },
+    "free_flow_speed_kph": {
+      "type": "float",
+      "kind": "static",
+      "unit": "km/h",
+      "description": "estimated free-flow speed"
+    },
+    "capacity_vph": {
+      "type": "float",
+      "kind": "static",
+      "unit": "veh/h",
+      "description": "V2 average capacity: saturation flow x lanes x green ratio (signals) or x factor (unsignalized / midblock)"
+    },
+    "free_flow_time_sec": {
+      "type": "float",
+      "kind": "static",
+      "unit": "s",
+      "description": "length / free-flow speed"
+    },
+    "effective_capacity_vph": {
+      "type": "float",
+      "kind": "context",
+      "unit": "veh/h",
+      "description": "capacity x incident multiplier x rain multiplier; 0 when closed"
+    },
+    "vehicle_count_5min": {
+      "type": "int32",
+      "kind": "observable",
+      "unit": "vehicles",
+      "description": "counted outflow with 5 % noise; null when missing"
+    },
+    "flow_vph": {
+      "type": "float",
+      "kind": "observable",
+      "unit": "veh/h",
+      "description": "vehicle_count_5min x 12"
+    },
+    "avg_speed_kph": {
+      "type": "float",
+      "kind": "observable",
+      "unit": "km/h",
+      "description": "true_speed_kph with 3 % noise, capped at 1.1 x free-flow; null when missing or closed"
+    },
+    "travel_time_sec": {
+      "type": "float",
+      "kind": "observable",
+      "unit": "s",
+      "description": "length / avg_speed_kph x 3.6"
+    },
+    "volume_capacity_ratio": {
+      "type": "float",
+      "kind": "observable",
+      "unit": "-",
+      "description": "flow_vph / effective_capacity_vph"
+    },
+    "queue_length_vehicles": {
+      "type": "float",
+      "kind": "observable",
+      "unit": "vehicles",
+      "description": "queued vehicles at interval end (no noise: privileged, see feature_leakage_audit.md)"
+    },
+    "congestion_level": {
+      "type": "int8",
+      "kind": "observable",
+      "unit": "0-3",
+      "description": "V1 four-level label of the observed speed ratio (kept for comparability)"
+    },
+    "inflow_5min": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "vehicles",
+      "description": "vehicles entering the edge"
+    },
+    "outflow_5min": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "vehicles",
+      "description": "vehicles leaving the edge"
+    },
+    "occupancy_start_vehicles": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "vehicles",
+      "description": "stock at interval start"
+    },
+    "running_vehicles": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "vehicles",
+      "description": "running stock at interval end"
+    },
+    "true_queue_vehicles": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "vehicles",
+      "description": "queued stock at interval end"
+    },
+    "hour": {
+      "type": "int8",
+      "kind": "calendar",
+      "unit": "h",
+      "description": ""
+    },
+    "minute": {
+      "type": "int8",
+      "kind": "calendar",
+      "unit": "min",
+      "description": ""
+    },
+    "day_of_week": {
+      "type": "int8",
+      "kind": "calendar",
+      "unit": "0=Monday",
+      "description": ""
+    },
+    "is_weekend": {
+      "type": "bool",
+      "kind": "calendar",
+      "unit": null,
+      "description": "Friday / Saturday"
+    },
+    "is_peak_hour": {
+      "type": "bool",
+      "kind": "calendar",
+      "unit": null,
+      "description": "08-11 and 16-20"
+    },
+    "rain_intensity": {
+      "type": "float",
+      "kind": "context",
+      "unit": "mm/h",
+      "description": "synthetic network-wide rain"
+    },
+    "incident_active": {
+      "type": "bool",
+      "kind": "context",
+      "unit": null,
+      "description": "synthetic incident on this edge"
+    },
+    "incident_type": {
+      "type": "large_string",
+      "kind": "context",
+      "unit": null,
+      "description": ""
+    },
+    "road_closed": {
+      "type": "bool",
+      "kind": "context",
+      "unit": null,
+      "description": "edge closed by an incident"
+    },
+    "data_quality_flag": {
+      "type": "large_string",
+      "kind": "quality",
+      "unit": null,
+      "description": "ok | missing_random | sensor_outage | road_closed"
+    },
+    "data_source": {
+      "type": "large_string",
+      "kind": "provenance",
+      "unit": null,
+      "description": "synthetic_queue_model_v2"
+    },
+    "simulation_seed": {
+      "type": "int32",
+      "kind": "provenance",
+      "unit": null,
+      "description": ""
+    },
+    "scenario_id": {
+      "type": "large_string",
+      "kind": "provenance",
+      "unit": null,
+      "description": ""
+    },
+    "observation_age_intervals": {
+      "type": "int16",
+      "kind": "observable",
+      "unit": "intervals",
+      "description": "intervals since the last valid observation (0 = observed now); carried across days"
+    },
+    "true_speed_kph": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "km/h",
+      "description": "length / true_travel_time_sec x 3.6 (experienced space-mean speed)"
+    },
+    "true_travel_time_sec": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "s",
+      "description": "Little's-law travel time: (mean occupancy x interval + prior) / (outflow + 1)"
+    },
+    "running_time_sec": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "s",
+      "description": "density-dependent running time component"
+    },
+    "signal_delay_sec": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "s",
+      "description": "uniform signal delay component (Webster d1, capped); reporting decomposition"
+    },
+    "queue_delay_sec": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "s",
+      "description": "remaining queue / spillback delay; running + signal + queue = true travel time"
+    },
+    "true_travel_time_index": {
+      "type": "float",
+      "kind": "ground_truth",
+      "unit": "-",
+      "description": "true_travel_time_sec / free_flow_time_sec"
+    },
+    "true_standstill": {
+      "type": "bool",
+      "kind": "ground_truth",
+      "unit": null,
+      "description": "edge >= 90 % full and discharging < 10 % of capacity during the interval"
+    },
+    "true_congestion_class": {
+      "type": "large_string",
+      "kind": "ground_truth",
+      "unit": null,
+      "description": "five-class label of the true speed ratio, or closed"
+    },
+    "congestion_class": {
+      "type": "large_string",
+      "kind": "observable",
+      "unit": null,
+      "description": "free >= 0.75 > light >= 0.50 > moderate >= 0.30 > heavy >= 0.15 > severe (or standstill); closed; unknown (missing)"
+    },
+    "is_junction_connector": {
+      "type": "bool",
+      "kind": "static",
+      "unit": null,
+      "description": "edge < 25 m: junction-internal, zero storage"
+    },
+    "control_type": {
+      "type": "large_string",
+      "kind": "static",
+      "unit": null,
+      "description": "signalized (OSM tag) | potentially_signalized (inferred) | unsignalized | midblock | junction_connector"
+    }
+  },
+  "traffic_features": {
+    "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+    "road_id": "large_string",
+    "speed_kph": "float",
+    "speed_ratio": "float",
+    "flow_vph": "float",
+    "queue_vehicles": "float",
+    "capacity_utilization": "float",
+    "speed_lag_5min": "float",
+    "speed_lag_10min": "float",
+    "speed_lag_15min": "float",
+    "flow_lag_5min": "float",
+    "speed_roll_mean_15min": "float",
+    "speed_roll_mean_60min": "float",
+    "speed_hist_same_slot": "float",
+    "upstream_speed_ratio_mean": "float",
+    "downstream_speed_ratio_mean": "float",
+    "downstream_queue_mean": "float",
+    "incident_active": "float",
+    "road_closed": "float",
+    "rain_intensity": "float",
+    "is_observation_missing": "float",
+    "observation_age_intervals": "float",
+    "hour_sin": "float",
+    "hour_cos": "float",
+    "day_of_week": "int8",
+    "is_weekend": "bool",
+    "is_peak_hour": "bool",
+    "road_type_code": "int8",
+    "free_flow_speed_kph": "float",
+    "capacity_vph": "float",
+    "lanes": "int8",
+    "length_m": "float",
+    "control_type_code": "int8",
+    "is_junction_connector": "bool"
+  },
+  "traffic_targets": {
+    "timestamp": "timestamp[us, tz=Asia/Dhaka]",
+    "road_id": "large_string",
+    "target_speed_5min": "float",
+    "target_speed_15min": "float",
+    "target_speed_30min": "float",
+    "target_travel_time_15min": "float",
+    "target_congestion_15min": "int8",
+    "target_congestion_class_15min": "int8",
+    "target_true_speed_15min": "float"
+  },
+  "derived_targets": {
+    "target_travel_time_15min": "deterministic: length_m / target_speed_15min x 3.6 (same information as target_speed_15min)",
+    "target_congestion_15min": "V1 four-level threshold function of target_speed_15min / free_flow_speed_kph (kept for V1 comparability)",
+    "target_congestion_class_15min": "five-class label (congestion_levels_v2) of the observed speed ratio 15 min ahead; closed/unknown -> null",
+    "target_true_speed_15min": "noise-free simulator speed 15 min ahead; evaluation only, never observable in reality"
+  },
+  "excluded_from_features": [
+    "inflow_5min",
+    "outflow_5min",
+    "running_vehicles",
+    "occupancy_start_vehicles",
+    "true_queue_vehicles",
+    "true_speed_kph",
+    "true_travel_time_sec",
+    "running_time_sec",
+    "signal_delay_sec",
+    "queue_delay_sec",
+    "true_travel_time_index",
+    "true_standstill",
+    "true_congestion_class"
+  ],
+  "human_readable": "docs/data_dictionary.md (section V2)"
+}

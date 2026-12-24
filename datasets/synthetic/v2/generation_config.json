@@ -1,0 +1,347 @@
+{
+  "dataset_version": "v2",
+  "seed": 42,
+  "config_sha256": "18d2b79ac38f11f533cfc93b76e0f994906483a0f48033ef492c571054ec4023",
+  "engine": "scripts/generation/queue_model_v2.py",
+  "config": {
+    "project": {
+      "name": "TransitIQ",
+      "timezone": "Asia/Dhaka",
+      "default_seed": 42
+    },
+    "network": {
+      "center_lat": 23.7772,
+      "center_lon": 90.38,
+      "dist_m": 3000,
+      "network_type": "drive",
+      "simplify": true,
+      "retain_all": false,
+      "projected_crs": "EPSG:32646",
+      "web_crs": "EPSG:4326",
+      "overpass_max_retries": 4,
+      "overpass_backoff_s": 20,
+      "landmarks": {
+        "Agargaon": [
+          23.7781,
+          90.3796
+        ],
+        "Farmgate": [
+          23.7577,
+          90.3897
+        ],
+        "Bijoy Sarani": [
+          23.7645,
+          90.3889
+        ],
+        "Shyamoli": [
+          23.7745,
+          90.3655
+        ],
+        "Mohakhali": [
+          23.7792,
+          90.4005
+        ]
+      },
+      "landmark_max_snap_m": 400
+    },
+    "road_attributes": {
+      "free_flow_speed_kph": {
+        "motorway": 60,
+        "trunk": 40,
+        "primary": 35,
+        "secondary": 30,
+        "tertiary": 25,
+        "unclassified": 20,
+        "residential": 18,
+        "living_street": 10,
+        "default": 20
+      },
+      "link_speed_factor": 0.8,
+      "maxspeed_cap_factor": 1.0,
+      "default_lanes_per_direction": {
+        "motorway": 3,
+        "trunk": 3,
+        "primary": 3,
+        "secondary": 2,
+        "tertiary": 1,
+        "unclassified": 1,
+        "residential": 1,
+        "living_street": 1,
+        "default": 1
+      },
+      "max_lanes_per_direction": 6,
+      "capacity_per_lane_vph": {
+        "motorway": 1600,
+        "trunk": 900,
+        "primary": 800,
+        "secondary": 700,
+        "tertiary": 600,
+        "unclassified": 500,
+        "residential": 450,
+        "living_street": 300,
+        "default": 450
+      },
+      "link_capacity_factor": 0.8,
+      "jam_spacing_m": 7.0,
+      "min_storage_vehicles": 3,
+      "bpr_alpha": 0.15,
+      "bpr_beta": 4.0
+    },
+    "subnetwork": {
+      "highway_classes": [
+        "trunk",
+        "trunk_link",
+        "primary",
+        "primary_link",
+        "secondary",
+        "secondary_link"
+      ],
+      "bbox": [
+        23.752,
+        23.786,
+        90.36,
+        90.41
+      ],
+      "min_edges": 200,
+      "max_edges": 900,
+      "connectivity": "strong"
+    },
+    "demand": {
+      "n_internal_zones": 18,
+      "n_gateway_zones": 8,
+      "loading_nodes_per_zone": 3,
+      "loading_node_separation_m": 150,
+      "base_daily_trips": 65000,
+      "gateway_share": 0.35,
+      "background_share": 0.15,
+      "weekday_hourly_profile": [
+        0.15,
+        0.1,
+        0.08,
+        0.08,
+        0.12,
+        0.25,
+        0.55,
+        0.9,
+        1.0,
+        1.0,
+        0.95,
+        0.8,
+        0.75,
+        0.75,
+        0.75,
+        0.8,
+        0.9,
+        1.0,
+        1.0,
+        0.95,
+        0.75,
+        0.55,
+        0.35,
+        0.22
+      ],
+      "weekend_hourly_profile": [
+        0.15,
+        0.1,
+        0.08,
+        0.08,
+        0.1,
+        0.15,
+        0.25,
+        0.4,
+        0.55,
+        0.65,
+        0.7,
+        0.72,
+        0.72,
+        0.7,
+        0.7,
+        0.72,
+        0.75,
+        0.78,
+        0.78,
+        0.72,
+        0.6,
+        0.45,
+        0.3,
+        0.2
+      ],
+      "weekend_days": [
+        "Friday",
+        "Saturday"
+      ],
+      "weekend_volume_factor": 0.75,
+      "morning_peak_hours": [
+        8,
+        11
+      ],
+      "evening_peak_hours": [
+        16,
+        20
+      ],
+      "directional_peak_bias": 0.65,
+      "day_to_day_sigma": 0.06,
+      "day_to_day_ar1": 0.5,
+      "special_event_prob_per_day": 0.1,
+      "special_event_multiplier": 2.5,
+      "special_event_duration_h": [
+        2,
+        4
+      ],
+      "surge_prob_per_day": 0.1,
+      "surge_multiplier": 2.0,
+      "surge_duration_h": [
+        1,
+        2
+      ]
+    },
+    "routing": {
+      "k_paths": 4,
+      "max_candidates": 15,
+      "max_overlap": 0.8,
+      "max_detour_ratio": 1.6,
+      "theta_per_min": 0.8,
+      "habitual_share": 0.2,
+      "information_lag_intervals": 1
+    },
+    "simulation": {
+      "start_date": "2026-09-01",
+      "days": 30,
+      "interval_minutes": 5,
+      "substep_seconds": 10,
+      "max_edge_travel_time_s": 3600,
+      "storage_floor_seconds_of_capacity": 60,
+      "min_outflow_rate_for_delay_vps": 0.02,
+      "gridlock_release_minutes": null,
+      "gridlock_outflow_ratio": 0.1,
+      "multilane_relaxation": 1.0,
+      "storage_multiplier": 1.0,
+      "min_running_speed_ratio": 0.5,
+      "density_speed_exponent": 2.0,
+      "engine": "v2",
+      "storage_floor_substeps": 1,
+      "stuck_forcing_minutes": 3,
+      "stuck_forcing_share": 0.3,
+      "output_subdir": "v2"
+    },
+    "incidents": {
+      "rate_per_day": 3.0,
+      "types": {
+        "minor_accident": {
+          "prob": 0.45,
+          "capacity_multiplier": 0.6,
+          "median_duration_min": 25
+        },
+        "major_accident": {
+          "prob": 0.15,
+          "capacity_multiplier": 0.3,
+          "median_duration_min": 50
+        },
+        "vehicle_breakdown": {
+          "prob": 0.25,
+          "capacity_multiplier": 0.7,
+          "median_duration_min": 20
+        },
+        "road_works": {
+          "prob": 0.1,
+          "capacity_multiplier": 0.5,
+          "median_duration_min": 180
+        },
+        "road_closure": {
+          "prob": 0.05,
+          "capacity_multiplier": 0.0,
+          "median_duration_min": 60
+        }
+      },
+      "duration_sigma": 0.5
+    },
+    "weather": {
+      "rain_day_prob": 0.3,
+      "rain_episode_duration_h": [
+        1,
+        4
+      ],
+      "light_rain": {
+        "intensity_mm_h": [
+          0.5,
+          4.0
+        ],
+        "capacity_multiplier": 0.95,
+        "speed_multiplier": 0.95
+      },
+      "heavy_rain": {
+        "intensity_mm_h": [
+          4.0,
+          30.0
+        ],
+        "capacity_multiplier": 0.86,
+        "speed_multiplier": 0.9
+      },
+      "heavy_share": 0.35
+    },
+    "observation": {
+      "random_missing_rate": 0.015,
+      "outage_prob_per_road_day": 0.01,
+      "outage_duration_intervals": [
+        6,
+        24
+      ],
+      "speed_noise_cv": 0.03,
+      "flow_noise_cv": 0.05
+    },
+    "congestion_levels": {
+      "free": 0.75,
+      "light": 0.5,
+      "moderate": 0.3
+    },
+    "ml": {
+      "horizons_intervals": {
+        "speed_5min": 1,
+        "speed_15min": 3,
+        "speed_30min": 6
+      },
+      "train_days": 21,
+      "validation_days": 4,
+      "test_days": 5,
+      "boundary_gap_intervals": 6
+    },
+    "dataset_version": "v2",
+    "junctions": {
+      "connector_max_length_m": 25,
+      "cycle_s": 240,
+      "lost_time_per_phase_s": 4,
+      "max_phases": 4,
+      "green_split": "equal",
+      "min_green_s": 10,
+      "offset_seed": 7,
+      "green_scale": 1.0,
+      "controlled_min_major_approaches": 3,
+      "major_approach_classes": [
+        "motorway",
+        "trunk",
+        "primary",
+        "secondary",
+        "tertiary"
+      ]
+    },
+    "capacity_v2": {
+      "saturation_flow_vphpl": {
+        "motorway": 2000,
+        "trunk": 1900,
+        "primary": 1800,
+        "secondary": 1700,
+        "tertiary": 1500,
+        "default": 1500
+      },
+      "midblock_factor": 0.85,
+      "unsignalized_approach_factor": 0.75,
+      "uncertainty_fraction": 0.25
+    },
+    "congestion_levels_v2": {
+      "free": 0.75,
+      "light": 0.5,
+      "moderate": 0.3,
+      "heavy": 0.15
+    }
+  }
+}

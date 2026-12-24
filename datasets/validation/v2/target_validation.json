@@ -1,0 +1,195 @@
+{
+  "dataset_version": "v2",
+  "checks": [
+    {
+      "group": "targets",
+      "check": "target_speed_5min equals observed speed at t+1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "target_speed_15min equals observed speed at t+3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "target_speed_30min equals observed speed at t+6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "target_true_speed_15min equals true speed at t+3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "target_congestion_class_15min equals class at t+3 (closed/unknown -> null)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "targets null when the road is closed at t+h",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "target_travel_time_15min is length / target_speed_15min (documented redundancy)",
+      "passed": true,
+      "detail": 0.0030259799512011433
+    },
+    {
+      "group": "targets",
+      "check": "no targets beyond dataset end",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "targets",
+      "check": "every congestion class occurs in train, validation and test",
+      "passed": true,
+      "detail": {
+        "train": {
+          "free": 0.6873363098625442,
+          "light": 0.09818904320736739,
+          "moderate": 0.07900603869054394,
+          "heavy": 0.06560157649820986,
+          "severe": 0.06986703174133463
+        },
+        "validation": {
+          "free": 0.6888970821507884,
+          "light": 0.09833914959657712,
+          "moderate": 0.07888053366716112,
+          "heavy": 0.06595556775017791,
+          "severe": 0.06792766683529543
+        },
+        "test": {
+          "free": 0.6879961931745151,
+          "light": 0.09817070002379266,
+          "moderate": 0.07886719593938615,
+          "heavy": 0.06574841587380592,
+          "severe": 0.06921749498850022
+        }
+      }
+    }
+  ],
+  "per_split": {
+    "excluded_gap": {
+      "rows": 6204,
+      "timestamps": 12,
+      "target_speed_15min_null_rate": 0.014345583494519665,
+      "target_speed_15min_mean": 26.90962791442871,
+      "target_speed_ratio_15min_median": 0.9692999720573425,
+      "congestion_class_share": {
+        "free": 0.6919051512673753,
+        "light": 0.09582992641046607,
+        "moderate": 0.08225674570727719,
+        "heavy": 0.06524938675388389,
+        "severe": 0.06475878986099755
+      },
+      "v1_congestion_level_share": {
+        "0": 0.6919051512673753,
+        "1": 0.09582992641046607,
+        "2": 0.08225674570727719,
+        "3": 0.13000817661488143
+      },
+      "observed_minus_true_speed_mae": 0.6542040705680847
+    },
+    "test": {
+      "rows": 744480,
+      "timestamps": 1440,
+      "target_speed_15min_null_rate": 0.017679454115624327,
+      "target_speed_15min_mean": 26.73944091796875,
+      "target_speed_ratio_15min_median": 0.9666249752044678,
+      "congestion_class_share": {
+        "free": 0.6879961931745151,
+        "light": 0.09817070002379266,
+        "moderate": 0.07886719593938615,
+        "heavy": 0.06574841587380592,
+        "severe": 0.06921749498850022
+      },
+      "v1_congestion_level_share": {
+        "0": 0.6879961931745151,
+        "1": 0.09817070002379266,
+        "2": 0.07886993072780925,
+        "3": 0.13496317607388306
+      },
+      "observed_minus_true_speed_mae": 0.6402758955955505
+    },
+    "train": {
+      "rows": 3123714,
+      "timestamps": 6042,
+      "target_speed_15min_null_rate": 0.015540475216361037,
+      "target_speed_15min_mean": 26.682905197143555,
+      "target_speed_ratio_15min_median": 0.9644749760627747,
+      "congestion_class_share": {
+        "free": 0.6873363098625442,
+        "light": 0.09818904320736739,
+        "moderate": 0.07900603869054394,
+        "heavy": 0.06560157649820986,
+        "severe": 0.06986703174133463
+      },
+      "v1_congestion_level_share": {
+        "0": 0.6873363098625442,
+        "1": 0.09818904320736739,
+        "2": 0.07901189202548152,
+        "3": 0.1354627549046069
+      },
+      "observed_minus_true_speed_mae": 0.6387280225753784
+    },
+    "validation": {
+      "rows": 592482,
+      "timestamps": 1146,
+      "target_speed_15min_null_rate": 0.015776006697249875,
+      "target_speed_15min_mean": 26.713863372802734,
+      "target_speed_ratio_15min_median": 0.9640250205993652,
+      "congestion_class_share": {
+        "free": 0.6888970821507884,
+        "light": 0.09833914959657712,
+        "moderate": 0.07888053366716112,
+        "heavy": 0.06595556775017791,
+        "severe": 0.06792766683529543
+      },
+      "v1_congestion_level_share": {
+        "0": 0.6888970821507884,
+        "1": 0.09833914959657712,
+        "2": 0.07888224853593079,
+        "3": 0.13388151971670367
+      },
+      "observed_minus_true_speed_mae": 0.6387311816215515
+    }
+  },
+  "reference_predictors_validation_split": {
+    "persistence_speed_t": {
+      "mae_kph": 1.6361087560653687,
+      "rmse_kph": 2.6074490547180176,
+      "coverage": 0.9847273787373422
+    },
+    "same_slot_history": {
+      "mae_kph": 1.5020365715026855,
+      "rmse_kph": 2.5924034118652344,
+      "coverage": 1.0
+    },
+    "free_flow_speed": {
+      "mae_kph": 7.963572978973389,
+      "rmse_kph": 13.414589881896973,
+      "coverage": 1.0
+    }
+  },
+  "smallest_test_class_share": 0.06574841587380592,
+  "derived_targets": {
+    "target_travel_time_15min": "deterministic: length_m / target_speed_15min x 3.6 (same information as target_speed_15min)",
+    "target_congestion_15min": "V1 four-level threshold function of target_speed_15min / free_flow_speed_kph (kept for V1 comparability)",
+    "target_congestion_class_15min": "five-class label (congestion_levels_v2) of the observed speed ratio 15 min ahead; closed/unknown -> null",
+    "target_true_speed_15min": "noise-free simulator speed 15 min ahead; evaluation only, never observable in reality"
+  },
+  "notes": [
+    "No resampling is applied; the test split keeps its original distribution.",
+    "Reference predictors characterise target difficulty; they are not trained models."
+  ]
+}

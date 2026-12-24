@@ -1,0 +1,88 @@
+{
+  "dataset_version": "v2",
+  "checks": [
+    {
+      "group": "split",
+      "check": "splits chronological and disjoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "split",
+      "check": "train targets do not reach validation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "split",
+      "check": "validation targets do not reach test",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "split",
+      "check": "all roads of a timestamp share one split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "group": "split",
+      "check": "test split complete (timestamps x roads, no resampling)",
+      "passed": true,
+      "detail": [
+        744480,
+        744480
+      ]
+    }
+  ],
+  "train": {
+    "start": "2026-09-01 00:00:00+06:00",
+    "end": "2026-09-21 23:25:00+06:00",
+    "n_timestamps": 6042,
+    "n_rows": 3123714
+  },
+  "validation": {
+    "start": "2026-09-22 00:00:00+06:00",
+    "end": "2026-09-25 23:25:00+06:00",
+    "n_timestamps": 1146,
+    "n_rows": 592482
+  },
+  "test": {
+    "start": "2026-09-26 00:00:00+06:00",
+    "end": "2026-09-30 23:55:00+06:00",
+    "n_timestamps": 1440,
+    "n_rows": 744480
+  },
+  "boundary_gap_intervals": 6,
+  "max_horizon_intervals": 6,
+  "day_names_per_split": {
+    "train": [
+      "Friday",
+      "Monday",
+      "Saturday",
+      "Sunday",
+      "Thursday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "validation": [
+      "Friday",
+      "Thursday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "test": [
+      "Monday",
+      "Saturday",
+      "Sunday",
+      "Tuesday",
+      "Wednesday"
+    ]
+  },
+  "rows_per_split": {
+    "excluded_gap": 6204,
+    "test": 744480,
+    "train": 3123714,
+    "validation": 592482
+  }
+}

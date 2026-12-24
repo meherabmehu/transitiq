@@ -1,0 +1,133 @@
+{
+  "dataset_version": "v2",
+  "sample": "row groups (10, 11) (days 11-12) for association checks; all rows for per-split statistics",
+  "n_feature_columns": 32,
+  "n_target_columns": 7,
+  "key_columns": [
+    "timestamp",
+    "road_id"
+  ],
+  "feature_columns": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "queue_vehicles",
+    "capacity_utilization",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "downstream_queue_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "observation_age_intervals",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m",
+    "control_type_code",
+    "is_junction_connector"
+  ],
+  "target_columns": [
+    "target_speed_5min",
+    "target_speed_15min",
+    "target_speed_30min",
+    "target_travel_time_15min",
+    "target_congestion_15min",
+    "target_congestion_class_15min",
+    "target_true_speed_15min"
+  ],
+  "derived_target_travel_time_max_rel_diff": 0.0029593706130981445,
+  "derived_target_congestion_agreement": 0.9999863579935336,
+  "spearman_with_target_speed_15min": {
+    "speed_lag_5min": 0.9763407079894697,
+    "speed_roll_mean_60min": 0.9732911877802434,
+    "speed_roll_mean_15min": 0.9725658934855397,
+    "speed_hist_same_slot": 0.9524895182899189,
+    "speed_kph": 0.9503500763004805,
+    "speed_lag_10min": 0.950209909962634,
+    "speed_lag_15min": 0.9494624364513677,
+    "speed_ratio": 0.6794515098784447,
+    "capacity_vph": 0.5533311392395888,
+    "control_type_code": -0.5225670122788778,
+    "queue_vehicles": -0.39752648837676324,
+    "is_junction_connector": 0.38633663714634764,
+    "free_flow_speed_kph": 0.3630648165979249,
+    "road_type_code": 0.17905051946569514,
+    "flow_lag_5min": 0.16033948375887444,
+    "flow_vph": 0.15004496829796543,
+    "lanes": 0.14828650092905396,
+    "length_m": -0.05939619701153848,
+    "downstream_queue_mean": 0.049056727016654,
+    "downstream_speed_ratio_mean": -0.029707849028683623,
+    "capacity_utilization": -0.023145562553708685,
+    "upstream_speed_ratio_mean": -0.0203713327693407,
+    "hour_cos": 0.004068577570889574,
+    "is_peak_hour": -0.0037810465601747986,
+    "hour_sin": 0.0033015459184864214,
+    "incident_active": -0.0030837317396386578,
+    "is_observation_missing": 0.0015961833211911363,
+    "observation_age_intervals": 0.0015941156317533119,
+    "day_of_week": -0.0007376615540599964
+  },
+  "observed_queue_minus_true_queue_max_abs": 0.005001068115234375,
+  "per_split": {
+    "train": {
+      "rows_with_target": 3075170,
+      "v1_congestion_level_share": {
+        "0": 0.6873363098625442,
+        "1": 0.09818904320736739,
+        "2": 0.07901189202548152,
+        "3": 0.1354627549046069
+      },
+      "mae_persistence_kph": 1.6411947011947632,
+      "mae_same_slot_history_kph": 1.5401041507720947,
+      "mae_free_flow_speed_kph": 7.994933128356934,
+      "target_speed_std_kph": 11.122339248657227
+    },
+    "validation": {
+      "rows_with_target": 583135,
+      "v1_congestion_level_share": {
+        "0": 0.6888970821507884,
+        "1": 0.09833914959657712,
+        "2": 0.07888224853593079,
+        "3": 0.13388151971670367
+      },
+      "mae_persistence_kph": 1.6361087560653687,
+      "mae_same_slot_history_kph": 1.5020365715026855,
+      "mae_free_flow_speed_kph": 7.963572978973389,
+      "target_speed_std_kph": 11.071621894836426
+    },
+    "test": {
+      "rows_with_target": 731318,
+      "v1_congestion_level_share": {
+        "0": 0.6879961931745151,
+        "1": 0.09817070002379266,
+        "2": 0.07886993072780925,
+        "3": 0.13496317607388306
+      },
+      "mae_persistence_kph": 1.6398075819015503,
+      "mae_same_slot_history_kph": 1.4468837976455688,
+      "mae_free_flow_speed_kph": 7.9492082595825195,
+      "target_speed_std_kph": 11.12720012664795
+    }
+  },
+  "interpretation": [
+    "target_travel_time_15min and target_congestion_15min are deterministic functions of target_speed_15min (and static length / free-flow speed); they are not independent prediction tasks.",
+    "queue_length_vehicles / queue_vehicles is the simulator queue rounded to 0.01 with only missingness applied: a noiseless privileged signal no real sensor provides.",
+    "A static feature (free_flow_speed_kph) whose rank correlation with the target is close to 1 means the target is dominated by between-road differences, not by congestion dynamics."
+  ]
+}
