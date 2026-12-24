@@ -15,7 +15,10 @@ credentials*.json
 .vscode
 .idea
 node_modules
-frontend
+frontend/dist
+frontend/e2e
+frontend/test-results
+frontend/playwright-report
 notebooks
 docs
 plan.md
@@ -26,6 +29,8 @@ experiments/**
 !experiments/phase2b/*.py
 !experiments/phase2b/results/*.csv
 !experiments/phase2b/results/*.json
+!experiments/phase2b/hardening/results/*.csv
+!experiments/phase2b/hardening/results/*.json
 *.log
 tmp
 

@@ -54,7 +54,7 @@ export default function Incidents() {
   const roads = useRoadIndex(network.data);
   const styles = useTrafficStyles(traffic.data?.edges);
 
-  const items = list.data?.items ?? [];
+  const items = useMemo(() => list.data?.items ?? [], [list.data]);
   const selected = items.find((i) => i.incident_id === selectedId) ?? null;
   const focusRoadId = creating ? draftRoad : (selected?.road_id ?? null);
 

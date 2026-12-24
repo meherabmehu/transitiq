@@ -1,4 +1,5 @@
-# TransitIQ backend (FastAPI + uvicorn, single worker). Build from the REPOSITORY ROOT:
+# TransitIQ: FastAPI backend (uvicorn, single worker) serving the built React frontend.
+# Build from the REPOSITORY ROOT:
 #
 #   docker build -t transitiq-backend .
 #   docker run --rm -p 8900:8900 \
@@ -17,6 +18,15 @@
 # One uvicorn worker only: rate limiter, metrics, event bus and WebSocket registry are
 # process-local (backend/docs/security_reliability_report.md, section 6).
 
+# Stage 1: build the frontend (static files only; Node is not in the final image).
+FROM node:24-slim AS frontend
+WORKDIR /build
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build
+
+# Stage 2: runtime.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -51,6 +61,7 @@ COPY ml/ ml/
 COPY models/ models/
 COPY datasets/ datasets/
 COPY backend/ backend/
+COPY --from=frontend /build/dist/ frontend/dist/
 
 RUN mkdir -p /app/backend/var/runs && chown -R transitiq:transitiq /app/backend/var
 
