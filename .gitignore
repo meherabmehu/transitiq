@@ -34,6 +34,9 @@ datasets/raw/external/dhatrax/Traffic_Analysis/
 datasets/synthetic/historical_traffic.parquet
 datasets/synthetic/traffic_features.parquet
 datasets/synthetic/traffic_targets.parquet
+datasets/synthetic/v2/historical_traffic.parquet
+datasets/synthetic/v2/traffic_features.parquet
+datasets/synthetic/v2/traffic_targets.parquet
 datasets/synthetic_*/
 experiments/results/*
 !experiments/results/README.md

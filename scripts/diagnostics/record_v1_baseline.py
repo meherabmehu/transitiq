@@ -28,7 +28,7 @@ from scripts.common import CONFIG_PATH, DATASETS, REPO_ROOT, read_json, rel, sha
 
 PACKAGES = ["osmnx", "geopandas", "shapely", "pyproj", "networkx", "pandas", "numpy", "pyarrow", "scipy",
             "scikit-learn", "PyYAML", "requests", "matplotlib", "pytest", "xgboost"]
-SKIP_DIRS = {"cache", "Traffic_Analysis"}
+SKIP_DIRS = {"cache", "Traffic_Analysis", "v2"}  # V2 samples are not part of the V1 record
 
 
 def file_record(path: Path) -> dict:
@@ -49,7 +49,14 @@ def file_record(path: Path) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--commit", default=None, help="baseline commit (default: current HEAD)")
+    p.add_argument("--check", action="store_true", help="only verify the current V1 files against the recorded manifest")
     a = p.parse_args()
+    if a.check:
+        man = read_json(DATASETS / "manifests" / "v1_baseline_manifest.json")
+        bad = [r["relative_path"] for r in man["files"]
+               if not (REPO_ROOT / r["relative_path"]).exists() or sha256_file(REPO_ROOT / r["relative_path"]) != r["sha256"]]
+        print(f"{len(man['files'])} V1 files checked; {len(bad)} missing or changed: {bad}")
+        raise SystemExit(1 if bad else 0)
     commit = a.commit or subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True,
                                         text=True, check=True).stdout.strip()
     roots = [DATASETS / "raw", DATASETS / "processed", DATASETS / "samples"]

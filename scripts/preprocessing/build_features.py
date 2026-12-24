@@ -1,10 +1,13 @@
 """Build leakage-safe ML features, future targets and the chronological split.
 
-Inputs : datasets/synthetic/historical_traffic.parquet
+Inputs : datasets/synthetic[/v2]/historical_traffic.parquet
          datasets/processed/road_edges.parquet (adjacency for neighbour features)
-Outputs: datasets/synthetic/traffic_features.parquet
-         datasets/synthetic/traffic_targets.parquet
-         datasets/synthetic/split_manifest.json
+         datasets/synthetic/v2/road_attributes_v2.parquet (V2 only: V2 capacity, junction control)
+Outputs: datasets/synthetic[/v2]/traffic_features.parquet
+         datasets/synthetic[/v2]/traffic_targets.parquet
+         datasets/synthetic[/v2]/split_manifest.json
+
+Usage: python scripts/preprocessing/build_features.py [--version v1|v2]   (default v1, unchanged behaviour)
 
 Leakage rules (verified by scripts/validation/validate_datasets.py):
 * every feature at time t uses observations at times <= t only,
@@ -34,23 +37,27 @@ import scipy.sparse as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.common import PROCESSED, SYNTHETIC, get_logger, load_config, write_json  # noqa: E402
+from scripts.common import PROCESSED, dataset_dirs, get_logger, load_config, write_json  # noqa: E402
 
 LOG = get_logger("build_features")
 
 OBS_COLS = ["avg_speed_kph", "flow_vph", "queue_length_vehicles", "volume_capacity_ratio",
             "travel_time_sec", "congestion_level"]
 CTX_COLS = ["incident_active", "road_closed", "rain_intensity", "is_peak_hour", "is_weekend", "day_of_week"]
+# V2 only: sensor-age feature and noise-free simulator truth / five-class label used for targets
+V2_COLS = ["observation_age_intervals", "true_speed_kph", "congestion_class"]
+CLASS_CODES = {"free": 0, "light": 1, "moderate": 2, "heavy": 3, "severe": 4}  # 'closed' and 'unknown' -> null
 
 
-def load_matrices(path: Path) -> tuple[pd.DatetimeIndex, np.ndarray, dict[str, np.ndarray]]:
+def load_matrices(path: Path, extra: list[str] | None = None) -> tuple[pd.DatetimeIndex, np.ndarray, dict[str, np.ndarray]]:
     """Read the long table row group by row group into [T, N] float32 matrices."""
     pf = pq.ParquetFile(path)
     road_ids = None
     ts_parts: list[np.ndarray] = []
-    parts: dict[str, list[np.ndarray]] = {c: [] for c in OBS_COLS + CTX_COLS}
+    cols = OBS_COLS + CTX_COLS + (extra or [])
+    parts: dict[str, list[np.ndarray]] = {c: [] for c in cols}
     for rg in range(pf.num_row_groups):
-        tbl = pf.read_row_group(rg, columns=["timestamp", "road_id"] + OBS_COLS + CTX_COLS)
+        tbl = pf.read_row_group(rg, columns=["timestamp", "road_id"] + cols)
         df = tbl.to_pandas()
         ts = df["timestamp"].drop_duplicates()
         n_t = len(ts)
@@ -63,8 +70,9 @@ def load_matrices(path: Path) -> tuple[pd.DatetimeIndex, np.ndarray, dict[str, n
         if not np.array_equal(df["road_id"].to_numpy().astype(str).reshape(n_t, n_e), np.tile(road_ids, (n_t, 1))):
             raise ValueError("table is not ordered by (timestamp, road)")
         ts_parts.append(ts.to_numpy())
-        for c in OBS_COLS + CTX_COLS:
-            parts[c].append(pd.to_numeric(df[c], errors="coerce").to_numpy(dtype=np.float32, na_value=np.nan).reshape(n_t, n_e))
+        for c in cols:
+            col = df[c].map(CLASS_CODES) if c == "congestion_class" else df[c]
+            parts[c].append(pd.to_numeric(col, errors="coerce").to_numpy(dtype=np.float32, na_value=np.nan).reshape(n_t, n_e))
     timestamps = pd.DatetimeIndex(np.concatenate(ts_parts))
     mats = {c: np.concatenate(v, axis=0) for c, v in parts.items()}
     return timestamps, road_ids, mats
@@ -140,11 +148,13 @@ def same_slot_history(m: np.ndarray, ipd: int, is_weekend_day: np.ndarray) -> np
     return out.reshape(m.shape)
 
 
-def build(cfg: dict) -> dict:
-    src = SYNTHETIC / "historical_traffic.parquet"
+def build(cfg: dict, version: str = "v1") -> dict:
+    out_dir = dataset_dirs(version)["synthetic"]
+    is_v2 = version != "v1"
+    src = out_dir / "historical_traffic.parquet"
     if not src.exists():
-        raise FileNotFoundError(f"{src} missing - run scripts/generation/generate_traffic.py first")
-    ts, road_ids, M = load_matrices(src)
+        raise FileNotFoundError(f"{src} missing - run scripts/generation/generate_traffic.py --version {version} first")
+    ts, road_ids, M = load_matrices(src, V2_COLS if is_v2 else None)
     T, N = M["avg_speed_kph"].shape
     interval_min = int((ts[1] - ts[0]).total_seconds() // 60)
     ipd = 24 * 60 // interval_min
@@ -183,6 +193,8 @@ def build(cfg: dict) -> dict:
         "rain_intensity": M["rain_intensity"],
         "is_observation_missing": np.isnan(speed).astype(np.float32) * (1 - M["road_closed"]),
     }
+    if is_v2:
+        feats["observation_age_intervals"] = M["observation_age_intervals"]
     targets = {
         "target_speed_5min": shift(speed, -cfg["ml"]["horizons_intervals"]["speed_5min"]),
         "target_speed_15min": shift(speed, -cfg["ml"]["horizons_intervals"]["speed_15min"]),
@@ -190,14 +202,25 @@ def build(cfg: dict) -> dict:
         "target_travel_time_15min": shift(M["travel_time_sec"], -3),
         "target_congestion_15min": shift(M["congestion_level"], -3),
     }
+    if is_v2:
+        # five-class physical label (configured congestion_levels_v2) and the noise-free simulator speed;
+        # the latter is an evaluation target only - it is never observable in reality
+        targets["target_congestion_class_15min"] = shift(M["congestion_class"], -3)
+        targets["target_true_speed_15min"] = shift(M["true_speed_kph"], -3)
 
-    out_f = SYNTHETIC / "traffic_features.parquet"
-    out_t = SYNTHETIC / "traffic_targets.parquet"
+    out_f = out_dir / "traffic_features.parquet"
+    out_t = out_dir / "traffic_targets.parquet"
     wf = wt = None
     static = {
         "free_flow_speed_kph": ffs, "capacity_vph": edges["capacity_vph"].to_numpy(np.float32),
         "lanes": edges["lanes"].to_numpy(np.int8), "length_m": edges["length_m"].to_numpy(np.float32),
     }
+    if is_v2:
+        att = pd.read_parquet(out_dir / "road_attributes_v2.parquet").set_index("road_id").loc[road_ids]
+        static["capacity_vph"] = att["capacity_v2_vph"].to_numpy(np.float32)
+        ctl = {c: i for i, c in enumerate(["junction_connector", "midblock", "unsignalized", "potentially_signalized", "signalized"])}
+        static["control_type_code"] = att["control_type"].map(ctl).to_numpy(np.int8)
+        static["is_junction_connector"] = att["is_junction_connector"].to_numpy(bool)
     hw_codes = {h: i for i, h in enumerate(sorted(edges["highway_class"].astype(str).unique()))}
     road_type_code = edges["highway_class"].astype(str).map(hw_codes).to_numpy(np.int8)
     for d in range(days):
@@ -215,7 +238,9 @@ def build(cfg: dict) -> dict:
             **{k: np.tile(v, ipd) for k, v in static.items()},
         })
         tdf = pd.DataFrame({**base, **{k: v[sl].ravel().astype(np.float32) for k, v in targets.items()}})
-        tdf["target_congestion_15min"] = pd.array(tdf["target_congestion_15min"].to_numpy(), dtype="Float32").astype("Int8")
+        for c in ("target_congestion_15min", "target_congestion_class_15min"):
+            if c in tdf:
+                tdf[c] = pd.array(tdf[c].to_numpy(), dtype="Float32").astype("Int8")
         tf, tt = pa.Table.from_pandas(fdf, preserve_index=False), pa.Table.from_pandas(tdf, preserve_index=False)
         if wf is None:
             wf = pq.ParquetWriter(out_f, tf.schema, compression="zstd")
@@ -255,14 +280,26 @@ def build(cfg: dict) -> dict:
         "target_columns": list(targets.keys()),
         "excluded_simulator_internal_columns": ["inflow_5min", "outflow_5min", "running_vehicles", "occupancy_start_vehicles", "true_queue_vehicles"],
     }
-    write_json(SYNTHETIC / "split_manifest.json", manifest)
+    if is_v2:  # V1 manifest content is kept byte-identical to Phase 1
+        manifest["excluded_simulator_internal_columns"] += ["true_speed_kph", "true_travel_time_sec", "running_time_sec", "signal_delay_sec",
+                                                            "queue_delay_sec", "true_travel_time_index", "true_standstill", "true_congestion_class"]
+        manifest["derived_targets"] = {
+            "target_travel_time_15min": "deterministic: length_m / target_speed_15min x 3.6 (same information as target_speed_15min)",
+            "target_congestion_15min": "V1 four-level threshold function of target_speed_15min / free_flow_speed_kph (kept for V1 comparability)",
+            "target_congestion_class_15min": "five-class label (congestion_levels_v2) of the observed speed ratio 15 min ahead; closed/unknown -> null",
+            "target_true_speed_15min": "noise-free simulator speed 15 min ahead; evaluation only, never observable in reality",
+        }
+        manifest["dataset_version"] = version
+    write_json(out_dir / "split_manifest.json", manifest)
     LOG.info("Wrote features (%s) and targets (%s)", out_f.name, out_t.name)
     return manifest
 
 
 def main() -> None:
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    build(load_config())
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--version", choices=["v1", "v2"], default="v1")
+    a = p.parse_args()
+    build(load_config(version=a.version), a.version)
 
 
 if __name__ == "__main__":

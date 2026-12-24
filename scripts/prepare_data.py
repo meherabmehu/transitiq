@@ -10,7 +10,15 @@ Stages (restartable; completed stages are skipped unless --force):
   7. manifest   samples, manifest, checksums
   8. validate   automated validation report
 
+Versions:
+  --version v1 (default)  Phase 1 dataset in datasets/synthetic (unchanged behaviour)
+  --version v2            Phase 1.5 dataset in datasets/synthetic/v2 (config/data_pipeline_v2.yaml):
+                          traffic (V2 engine) -> features -> manifest -> validation; needs the processed network of the V1 pipeline
+                          (--calibrate re-runs scripts/diagnostics/calibration_experiments.py first)
+
 Examples:
+  python scripts/prepare_data.py --version v1 --seed 42
+  python scripts/prepare_data.py --version v2 --seed 42
   python scripts/prepare_data.py --seed 42
   python scripts/prepare_data.py --validate-only
   python scripts/prepare_data.py --offline --days 7 --output-dir datasets/synthetic_7d
@@ -26,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.common import PROCESSED, RAW_EXTERNAL, RAW_OSM, SYNTHETIC, get_logger, load_config  # noqa: E402
+from scripts.common import PROCESSED, RAW_EXTERNAL, RAW_OSM, SYNTHETIC, dataset_dirs, get_logger, load_config  # noqa: E402
 
 LOG = get_logger("prepare_data")
 
@@ -37,9 +45,24 @@ def step(args: list[str]) -> None:
     subprocess.run(cmd, cwd=ROOT, check=True)
 
 
+def run_v2(a: argparse.Namespace) -> None:
+    """V2 pipeline; V1 outputs are never touched."""
+    out = dataset_dirs("v2")["synthetic"]
+    if a.calibrate:
+        step(["scripts/diagnostics/calibration_experiments.py"])
+    if a.force or not (out / "historical_traffic.parquet").exists():
+        step(["scripts/generation/generate_traffic.py", "--version", "v2", "--seed", str(a.seed), "--days", str(a.days),
+              "--interval-minutes", str(a.interval_minutes), "--output-dir", str(out)])
+    if a.force or not (out / "traffic_features.parquet").exists():
+        step(["scripts/preprocessing/build_features.py", "--version", "v2"])
+    step(["scripts/validation/build_manifest_v2.py"])
+    step(["scripts/validation/validate_v2.py"])
+
+
 def main() -> None:
     cfg = load_config()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--version", choices=["v1", "v2"], default="v1", help="dataset version (default v1)")
     p.add_argument("--seed", type=int, default=cfg["project"]["default_seed"])
     p.add_argument("--days", type=int, default=cfg["simulation"]["days"])
     p.add_argument("--interval-minutes", type=int, default=cfg["simulation"]["interval_minutes"])
@@ -54,7 +77,7 @@ def main() -> None:
     a = p.parse_args()
 
     if a.validate_only:
-        step(["scripts/validation/validate_datasets.py"])
+        step(["scripts/validation/validate_v2.py"] if a.version == "v2" else ["scripts/validation/validate_datasets.py"])
         return
     off = ["--offline"] if a.offline else []
     if a.force or not (RAW_OSM / "dhaka_network.graphml").exists():
@@ -68,6 +91,9 @@ def main() -> None:
         n = int(pd.read_parquet(PROCESSED / "road_edges.parquet", columns=["in_sim_subnetwork"])["in_sim_subnetwork"].sum())
         if n < a.road_count:
             raise SystemExit(f"simulation subnetwork has {n} edges < requested {a.road_count}")
+    if a.version == "v2":
+        run_v2(a)
+        return
     if a.calibrate:
         step(["scripts/generation/calibrate_demand.py", "--seed", str(a.seed)])
     out = a.output_dir.resolve()

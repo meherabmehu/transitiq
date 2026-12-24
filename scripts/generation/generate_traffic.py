@@ -30,13 +30,27 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.common import SYNTHETIC, ensure_dirs, get_logger, load_config, rel, write_json  # noqa: E402
+from scripts.common import dataset_dirs, ensure_dirs, get_logger, load_config, rel, write_json  # noqa: E402
 from scripts.generation import demand as dm  # noqa: E402
 from scripts.generation.network_model import k_shortest_paths, load_sim_network  # noqa: E402
 from scripts.generation.queue_model import QueueModel  # noqa: E402
+from scripts.generation.queue_model_v2 import QueueModelV2  # noqa: E402
 
 LOG = get_logger("generate_traffic")
-DATA_SOURCE = "synthetic_queue_model_v1"
+DATA_SOURCE = {"v1": "synthetic_queue_model_v1", "v2": "synthetic_queue_model_v2"}
+CLASS_NAMES = np.array(["free", "light", "moderate", "heavy", "severe"])
+
+
+def congestion_class_v2(speed: np.ndarray, ffs: np.ndarray, standstill: np.ndarray, closed: np.ndarray, cfg: dict) -> np.ndarray:
+    """Five physical levels from the space-mean speed ratio, plus 'closed' and 'unknown' (missing)."""
+    lv = cfg["congestion_levels_v2"]
+    ratio = speed / ffs
+    idx = np.where(ratio >= lv["free"], 0, np.where(ratio >= lv["light"], 1, np.where(ratio >= lv["moderate"], 2,
+                   np.where(ratio >= lv["heavy"], 3, 4))))
+    idx = np.where(standstill, 4, idx)
+    out = CLASS_NAMES[np.clip(idx, 0, 4)].astype(object)
+    out = np.where(np.isnan(speed), "unknown", out)
+    return np.where(closed, "closed", out)
 
 
 def congestion_level(speed: np.ndarray, ffs: np.ndarray, cfg: dict) -> np.ndarray:
@@ -115,6 +129,8 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
     tz = cfg["project"]["timezone"]
     start_ts = pd.Timestamp(sim_cfg["start_date"], tz=tz)
 
+    version = cfg.get("dataset_version", "v1")
+    engine_cls = QueueModelV2 if sim_cfg.get("engine") == "v2" else QueueModel
     net = load_sim_network(cfg)
     zones = dm.build_zones(net, cfg, seed)
     od = dm.build_od_model(zones, cfg)
@@ -149,8 +165,11 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
     am0, am1 = dcfg["morning_peak_hours"]
     pm0, pm1 = dcfg["evening_peak_hours"]
 
-    model = QueueModel(net, paths, cfg)
+    model = engine_cls(net, paths, cfg)
+    is_v2 = isinstance(model, QueueModelV2)
     N = net.n_edges
+    obs_age = np.zeros(N, dtype=np.int32)
+    base_capacity = model.base_cap if is_v2 else net.capacity_vph
     ffs = net.ffs_kph
     edges = net.edges
     lanes = net.lanes.astype(np.int8)
@@ -181,7 +200,8 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
         day_events = events[events["day"] == d]
 
         buf = {k: np.zeros((ipd, N), dtype=np.float64) for k in
-               ["inflow", "outflow", "mean_queue", "end_queue", "end_running", "start_occ", "tt", "eff_cap"]}
+               ["inflow", "outflow", "mean_queue", "end_queue", "end_running", "start_occ", "tt", "eff_cap",
+                "run_t", "sig_d", "q_d", "stand"]}
         closed_buf = np.zeros((ipd, N), bool)
         inc_mult_buf = np.ones((ipd, N), np.float32)
         inc_type_buf = np.full((ipd, N), None, dtype=object)
@@ -223,7 +243,12 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
             buf["end_running"][i] = st.end_running
             buf["start_occ"][i] = st.start_occupancy
             buf["tt"][i] = st.travel_time_s
-            buf["eff_cap"][i] = np.where(closed, 0.0, net.capacity_vph * cap_mult)
+            buf["eff_cap"][i] = np.where(closed, 0.0, base_capacity * cap_mult)
+            if is_v2:
+                buf["run_t"][i] = st.running_time_s
+                buf["sig_d"][i] = st.signal_delay_s
+                buf["q_d"][i] = st.queue_delay_s
+                buf["stand"][i] = st.standstill
             closed_buf[i] = closed
             inc_mult_buf[i] = inc_mult
 
@@ -259,6 +284,10 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
         rain_day = rain[d * ipd:(d + 1) * ipd]
         rep = lambda arr: np.repeat(arr, N)  # noqa: E731
         til = lambda arr: np.tile(arr, ipd)  # noqa: E731
+        age = np.zeros((ipd, N), dtype=np.int32)
+        for k in range(ipd):  # intervals since the last valid observation (0 = observed now)
+            obs_age = np.where(missing[k], obs_age + 1, 0)
+            age[k] = obs_age
         df = pd.DataFrame({
             "timestamp": rep(timestamps),
             "road_id": til(net.road_id),
@@ -269,7 +298,7 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
             "length_m": til(net.length_m.astype(np.float32)),
             "lanes": til(lanes),
             "free_flow_speed_kph": til(ffs.astype(np.float32)),
-            "capacity_vph": til(net.capacity_vph.astype(np.float32)),
+            "capacity_vph": til(base_capacity.astype(np.float32)),
             "effective_capacity_vph": buf["eff_cap"].ravel().astype(np.float32),
             "vehicle_count_5min": pd.array(obs_counts.ravel(), dtype="Int32"),
             "flow_vph": flow_vph.ravel().astype(np.float32),
@@ -294,10 +323,28 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
             "incident_type": pd.array(inc_type_buf.ravel(), dtype="string"),
             "road_closed": closed_buf.ravel(),
             "data_quality_flag": dq.ravel(),
-            "data_source": DATA_SOURCE,
+            "data_source": DATA_SOURCE[version],
             "simulation_seed": np.int32(seed),
             "scenario_id": scenario_id,
         })
+        if is_v2:
+            att = model.attributes
+            stand = buf["stand"] > 0
+            extra = {
+                "observation_age_intervals": age.ravel().astype(np.int16),
+                "true_speed_kph": np.round(true_speed.ravel(), 3).astype(np.float32),
+                "true_travel_time_sec": np.round(buf["tt"].ravel(), 3).astype(np.float32),
+                "running_time_sec": np.round(buf["run_t"].ravel(), 3).astype(np.float32),
+                "signal_delay_sec": np.round(buf["sig_d"].ravel(), 3).astype(np.float32),
+                "queue_delay_sec": np.round(buf["q_d"].ravel(), 3).astype(np.float32),
+                "true_travel_time_index": np.round((buf["tt"] / net.tff_s).ravel(), 4).astype(np.float32),
+                "true_standstill": stand.ravel(),
+                "true_congestion_class": congestion_class_v2(true_speed, ffs, stand, closed_buf, cfg).ravel(),
+                "congestion_class": congestion_class_v2(obs_speed, ffs, stand & ~missing, closed_buf, cfg).ravel(),
+                "is_junction_connector": til(att["is_junction_connector"].to_numpy()),
+                "control_type": til(att["control_type"].to_numpy()),
+            }
+            df = pd.concat([df, pd.DataFrame(extra)], axis=1)
         if write_outputs:
             write("historical_traffic", df)
             if od_frames:
@@ -331,6 +378,9 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
         inc_out["simulation_seed"] = seed
         inc_out.to_parquet(output_dir / "incidents.parquet", index=False)
     zones.to_parquet(output_dir / "demand_zones.parquet", index=False)
+    if is_v2:
+        model.attributes.assign(storage_v2_veh=model.storage_eff, storage_v1_veh=net.storage_veh,
+                                configuration_version="v2").to_parquet(output_dir / "road_attributes_v2.parquet", index=False)
     events_out = events.copy()
     if len(events_out):
         events_out["zone_id"] = zone_ids[events_out["zone_row"].to_numpy()]
@@ -346,12 +396,19 @@ def run(seed: int, days: int, interval_minutes: int, output_dir: Path, cfg: dict
     }).to_parquet(output_dir / "candidate_paths.parquet", index=False)
     pd.DataFrame({"timestamp": pd.date_range(start_ts, periods=n_t, freq=f"{interval_minutes}min"),
                   "rain_intensity_mm_h": rain}).to_parquet(output_dir / "weather.parquet", index=False)
+    if is_v2:
+        import hashlib
+        import json as _json
+        canon = _json.dumps(cfg, sort_keys=True, default=str).encode()
+        write_json(output_dir / "generation_config.json", {
+            "dataset_version": version, "seed": seed, "config_sha256": hashlib.sha256(canon).hexdigest(),
+            "engine": "scripts/generation/queue_model_v2.py", "config": cfg})
     write_json(output_dir / "generation_metadata.json", {
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "command": f"python scripts/generation/generate_traffic.py --seed {seed} --days {days} --interval-minutes {interval_minutes} --output-dir {rel(output_dir)}",
+        "command": f"python scripts/generation/generate_traffic.py --version {version} --seed {seed} --days {days} --interval-minutes {interval_minutes} --output-dir {rel(output_dir)}",
         "seed": seed, "days": days, "interval_minutes": interval_minutes, "timezone": tz,
         "synthetic_date_range": [str(start_ts), str(start_ts + pd.Timedelta(days=days) - pd.Timedelta(minutes=interval_minutes))],
-        "scenario_id": scenario_id, "data_source": DATA_SOURCE,
+        "scenario_id": scenario_id, "data_source": DATA_SOURCE[version], "dataset_version": version,
         "n_sim_edges": N, **{k: v for k, v in summary.items() if k != "final_counters"},
         "final_counters": summary["final_counters"],
         "config_snapshot": cfg,
@@ -367,8 +424,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=cfg["project"]["default_seed"])
     parser.add_argument("--days", type=int, default=cfg["simulation"]["days"])
     parser.add_argument("--interval-minutes", type=int, default=cfg["simulation"]["interval_minutes"])
-    parser.add_argument("--output-dir", type=Path, default=SYNTHETIC)
+    parser.add_argument("--version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
+    cfg = load_config(version=args.version)
+    args.output_dir = args.output_dir or dataset_dirs(args.version)["synthetic"]
     if 1440 % args.interval_minutes or (args.interval_minutes * 60) % cfg["simulation"]["substep_seconds"]:
         raise ValueError("interval-minutes must divide a day and be a multiple of the substep")
     run(args.seed, args.days, args.interval_minutes, args.output_dir.resolve(), cfg)

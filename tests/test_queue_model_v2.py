@@ -182,3 +182,41 @@ def test_version_config_and_paths():
     assert v2["demand"]["weekend_days"] == v1["demand"]["weekend_days"]  # inherited, not copied
     assert dataset_dirs("v1")["synthetic"].name == "synthetic"
     assert dataset_dirs("v2")["synthetic"].name == "v2"
+
+
+def test_v2_below_capacity_has_no_persistent_queue(cfg2):
+    m = build(make_net(LINE), cfg2, [(1, 3)])  # ~1,530 veh/h midblock capacity
+    stats = run(m, 12, 60.0)                   # 720 veh/h
+    q = [s.end_queue[:2].sum() + s.counters["waiting_at_origin"] for s in stats]
+    assert max(q[4:]) < 2.0 and abs(q[-1] - q[6]) < 1.0
+
+
+def test_v2_queue_grows_at_demand_minus_capacity(cfg2):
+    m = build(make_net(LINE), cfg2, [(1, 3)], cap={0: 900.0})
+    stats = run(m, 12, 150.0)  # 1,800 veh/h into 900 veh/h -> +75 vehicles per 5 min
+    backlog = [s.counters["waiting_at_origin"] + s.end_queue[0] + s.end_running[0] for s in stats]
+    growth = np.diff(backlog[4:])
+    assert growth.mean() == pytest.approx(150.0 - 900.0 * m.interval_s / 3600.0, rel=0.05)
+
+
+def test_v2_disconnected_destination_is_counted_unserved(cfg2):
+    m = build(make_net(LINE), cfg2, [(1, 3)])
+    def closed(i):
+        c = np.zeros(m.N, bool)
+        c[1] = True  # the only path to node 3 is cut
+        return c
+    stats = run(m, 6, 40.0, closed)
+    c = stats[-1].counters
+    assert c["unserved"] == pytest.approx(240.0)
+    assert sum(s.inflow[1] for s in stats) == 0.0
+    assert abs(c["generated"] - (c["completed"] + c["diverted_closure"] + c["diverted_gridlock"] + c["unserved"]
+                                 + c["in_network"] + c["waiting_at_origin"])) < 1e-6
+
+
+def test_v2_overnight_low_demand_drains_queues(cfg2):
+    m = build(make_net(LINE), cfg2, [(1, 3)], cap={0: 900.0})
+    run(m, 12, 150.0)                 # one oversaturated hour builds a backlog
+    stats = run(m, 24, 0.0)           # two hours without demand
+    c = stats[-1].counters
+    assert c["in_network"] + c["waiting_at_origin"] < 1e-3
+    assert c["completed"] == pytest.approx(150.0 * 12, abs=1e-3)
