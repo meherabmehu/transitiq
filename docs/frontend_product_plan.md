@@ -1,6 +1,6 @@
 # Frontend Product Plan (planned, not implemented)
 
-Status: **specification only.** No frontend code exists. The pages are built in Phase 6 at the earliest. Every dataset path below is a file that exists after Phase 1.6 (see [final_dataset_inventory.md](final_dataset_inventory.md)). Every backend service is a **future** module (see [phase_2_handoff.md](phase_2_handoff.md)).
+Status: **specification only.** No frontend code exists. The pages are built in Phase 6 at the earliest. Every dataset path below is a file that exists after Phase 1.6 (see [final_dataset_inventory.md](final_dataset_inventory.md)). Every backend service is a **future** module (see phase_2_handoff.md (archived)).
 
 Stack (planned): React, TypeScript, Vite, Tailwind CSS, shadcn/ui, MapLibre GL JS, Recharts, and optionally Deck.gl for dense layers. The map base is the OSM-derived `datasets/processed/road_edges.geojson` for display and `sim_edges.geojson` for the simulated subnetwork. No third-party tile key is needed: either an offline vector style or plain line layers on a blank background.
 

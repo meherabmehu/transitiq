@@ -37,7 +37,7 @@ Cross-check with the 79 signal nodes downloaded from OSM in Phase 1.6 (75 juncti
 * 3 of the 21 inferred clusters have an OSM signal within 30 m; **18 inferred clusters have none**. They may be unsignalized in reality (police-controlled or priority junctions are common in Dhaka) or signalized but unmapped. Their inference comes from topology (major-road crossings), not from evidence of a signal.
 * 6 clusters with an OSM signal within 30 m are **not** controlled in the model. They are candidates for misclassification, or the signal belongs to a nearby node outside the cluster.
 
-Consequence: treat every inferred signal and every timing as an assumption; the signal priority corridor (E3) must report which approaches are inferred. The classification was not changed in V2.1, so that V2 and V2.1 stay comparable; a revision is listed in [../phase_2_readiness.md](../phase_2_readiness.md) as optional data work.
+Consequence: treat every inferred signal and every timing as an assumption; the signal priority corridor (E3) must report which approaches are inferred. The classification was not changed in V2.1, so that V2 and V2.1 stay comparable; a revision is listed in ../phase_2_readiness.md (archived) as optional data work.
 
 ## 3. Restrictions and movements
 

@@ -260,7 +260,7 @@ Visual QA found and fixed: the Emergency page computed the benefit and the cost 
 
 ## Z. Presentation and submission artifacts
 
-All in `delivery/`:
+Kept outside the repository in the separate `documentation` folder (presentation, guide and speaking notes):
 
 | File | Content |
 |---|---|
@@ -317,7 +317,7 @@ Repository hygiene (checked with `git ls-files`): no `.env`, `backend/var/`, vir
 
 The product is complete, integrated, tested at the final commit, runnable offline and in Docker, and the delivery package is ready. The conditions are about how it is presented, not about missing work:
 
-1. Present it as a simulation-based decision-support prototype on synthetic traffic; state the qualifiers in `delivery/presentation_script.md` ("Claims that need qualification").
+1. Present it as a simulation-based decision-support prototype on synthetic traffic; state the qualifiers in the presentation script (`documentation/presentation_notes/presentation_script.md`, kept outside the repository) ("Claims that need qualification").
 2. Pre-run the Digital Twin comparisons and the Impact Lab what-if before the talk, and run the demo on a laptop with no other heavy processes (section W).
 3. Keep the PDF and screenshots as the backup.
 

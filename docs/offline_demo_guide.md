@@ -1,6 +1,6 @@
 # Offline demonstration guide
 
-A runbook for showing TransitIQ to judges on one laptop with no internet. The ten-minute talk and its timing are in [delivery/presentation_script.md](../delivery/presentation_script.md).
+A runbook for showing TransitIQ to judges on one laptop with no internet. The ten-minute talk and its timing are in the presentation script, kept outside the repository in the separate documentation folder.
 
 ## 1. What works offline
 
@@ -45,7 +45,7 @@ Everything except the optional OpenStreetMap background tiles:
 If live computation fails or the server cannot start:
 
 * **Screenshots** of every page, including a computed route, a hospital ranking and a finished comparison, are in `docs/screenshots/` (desktop, tablet, phone).
-* The presentation PDF has the same screenshots and charts (`delivery/`).
+* The presentation PDF has the same screenshots and charts (kept in the separate documentation folder).
 * Stored results stay readable even when simulations fail. The Analytics & Research page needs only the result files.
 
 ## 5. Recovery

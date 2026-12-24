@@ -50,4 +50,4 @@ With a 240 s cycle and a green share of 0.23, an approach vehicle waits on avera
 * Absolute flows are not calibrated and must not be presented as Dhaka flows. The UI and reports show flows relative to capacity.
 * The calibration score is dominated by the flow term, so a higher score difference between versions mostly reflects flow, not speed.
 * The forecasting and routing experiments test relative effects (strategy against strategy on the same synthetic network), which do not require the absolute flow level.
-* What would close the gap: observed signal plans for the major junctions, turning counts or more count sites, and an OD matrix. All are listed as data requirements in [../phase_2_readiness.md](../phase_2_readiness.md).
+* What would close the gap: observed signal plans for the major junctions, turning counts or more count sites, and an OD matrix. All are listed as data requirements in ../phase_2_readiness.md (archived).

@@ -259,4 +259,4 @@ flowchart LR
 | `impact` | diversion request (road, percentage, window) | per-edge deltas, ΔTSTT, secondary congestion, recovery |
 | `emergency` | emergency request, strategy E1/E2/E3 | response metrics in the `result_schemas.json` format |
 
-Details: [phase_2_handoff.md](phase_2_handoff.md).
+Details: phase_2_handoff.md (archived).
