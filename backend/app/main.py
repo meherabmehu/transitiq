@@ -1,0 +1,168 @@
+"""Application factory.
+
+Run (from ``backend/``)::
+
+    ../.venv/Scripts/python.exe -m uvicorn app.main:create_app --factory --no-access-log
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
+
+from app.api.routes import domains, health, realtime, system
+from app.core.config import Settings, get_settings
+from app.core.container import ServiceContainer
+from app.core.errors import install_exception_handlers
+from app.core.logging import configure_logging
+from app.core.metrics import MetricsRegistry
+from app.core.rate_limit import SlidingWindowRateLimiter
+from app.core.security import TokenAuthenticator
+from app.db.database import Database
+from app.domains.registry import ServiceRegistry, build_default_registry
+from app.middleware.limits import BodySizeLimitMiddleware, RateLimitMiddleware, TimeoutMiddleware
+from app.middleware.request_context import (
+    REQUEST_ID_HEADER,
+    TIMING_HEADER,
+    RequestContextMiddleware,
+    build_route_labels,
+)
+from app.realtime.bus import EventBus
+from app.realtime.manager import CLOSE_GOING_AWAY, ConnectionManager
+
+logger = logging.getLogger("transitiq.startup")
+
+API_DESCRIPTION = """
+TransitIQ backend **foundation (Phase 2A)**.
+
+Working: health/readiness, configuration, error envelope, request ids, rate limiting,
+bearer-token roles, metrics, admin audit log, WebSocket infrastructure with labelled test events.
+
+Domain endpoints (network, traffic, predictions, routes, incidents, emergency, simulation,
+alerts, analytics, experiments) use **PROVISIONAL** contracts and return
+`501 NOT_IMPLEMENTED` until the Phase 2B services are registered. No endpoint returns
+fabricated traffic data, predictions or routes.
+"""
+
+
+def _startup(container: ServiceContainer) -> None:
+    settings = container.settings
+    database = container.database
+    logger.info("starting TransitIQ backend", extra={"settings": settings.safe_summary()})
+    if settings.db_auto_migrate:
+        database.upgrade_to_head()
+        logger.info("database migrations applied (auto-migrate)")
+    db_check = database.check_connection()
+    registry_present = settings.resolved_dataset_registry_path.is_file()
+    if settings.require_dataset_registry and not registry_present:
+        raise RuntimeError("dataset registry is required but missing: "
+                           f"{settings.resolved_dataset_registry_path}")
+    logger.info(
+        "startup diagnostics",
+        extra={
+            "database": db_check,
+            "migrations": database.migration_status() if db_check["status"] == "ok" else None,
+            "dataset_registry_present": registry_present,
+            "services": {row["name"]: row["status"] for row in container.services.report()},
+            "auth_configured": container.authenticator.configured,
+        },
+    )
+    if not container.authenticator.configured:
+        logger.warning("no auth token digests configured: protected endpoints fail closed")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    container: ServiceContainer = app.state.container
+    container.database = Database(container.settings)
+    unsubscribe = container.event_bus.subscribe(container.connections.deliver)
+    container.connections.reopen()
+    try:
+        await run_in_threadpool(_startup, container)
+        yield
+    finally:
+        unsubscribe()
+        closed = await container.connections.close_all(code=CLOSE_GOING_AWAY)
+        container.database.dispose()
+        logger.info("shutdown complete", extra={"websockets_closed": closed})
+
+
+def create_app(
+    settings: Settings | None = None, *, registry: ServiceRegistry | None = None
+) -> FastAPI:
+    settings = settings or get_settings()
+    configure_logging(settings.log_level, settings.log_format)
+    prefix = settings.api_prefix
+    docs = settings.docs_active
+
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        description=API_DESCRIPTION,
+        debug=False,  # never render tracebacks in responses, whatever settings.debug says
+        lifespan=lifespan,
+        docs_url=f"{prefix}/docs" if docs else None,
+        redoc_url=f"{prefix}/redoc" if docs else None,
+        openapi_url=f"{prefix}/openapi.json" if docs else None,
+    )
+
+    metrics = MetricsRegistry()
+    limiter = SlidingWindowRateLimiter(
+        settings.rate_limit_requests, settings.rate_limit_window_s, settings.rate_limit_max_clients
+    )
+    app.state.container = ServiceContainer(
+        settings=settings,
+        database=None,  # type: ignore[arg-type]  # created in the lifespan (startup)
+        services=registry or build_default_registry(),
+        event_bus=EventBus(),
+        connections=ConnectionManager(settings, metrics),
+        metrics=metrics,
+        rate_limiter=limiter,
+        authenticator=TokenAuthenticator(settings.auth_tokens),
+    )
+
+    install_exception_handlers(app)
+
+    api = APIRouter(prefix=prefix)
+    api.include_router(health.router)
+    api.include_router(system.router)
+    api.include_router(domains.router)
+    if settings.ws_enabled:
+        api.include_router(realtime.router)
+    app.include_router(api)
+    app.include_router(health.legacy_router)
+
+    # Middleware: the last added is the outermost.
+    if settings.request_timeout_s:
+        app.add_middleware(TimeoutMiddleware, timeout_s=settings.request_timeout_s)
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_body_bytes)
+    if settings.rate_limit_enabled:
+        app.add_middleware(
+            RateLimitMiddleware,
+            limiter=limiter,
+            exempt_paths=("/api/health", f"{prefix}/health/live"),
+            trust_forwarded_for=settings.trust_forwarded_for,
+        )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=settings.cors_allow_credentials,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER],
+        expose_headers=[REQUEST_ID_HEADER, TIMING_HEADER, "Retry-After",
+                        "X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"],
+        max_age=600,
+    )
+    app.state.route_labels = build_route_labels(app.routes)
+    app.add_middleware(
+        RequestContextMiddleware,
+        metrics=metrics,
+        hsts=settings.hsts_enabled,
+        route_labels=app.state.route_labels,
+    )
+    return app
