@@ -1,0 +1,66 @@
+{
+  "method": "Calibrate the synthetic demand level against real DhaTraX speed observations.",
+  "reference_source": "DhaTraX (Zenodo 10.5281/zenodo.22157752), sites BM/BS/INT, April 2026, CC BY 4.0",
+  "reference_daytime_speed": {
+    "n_intervals": 386,
+    "median_kph": 11.401933346330097,
+    "p25_kph": 8.607448194904062,
+    "p75_kph": 16.495991895918042
+  },
+  "candidates": [
+    {
+      "base_daily_trips": 100000.0,
+      "median_kph": 35.8489990234375,
+      "p25_kph": 34.35900115966797,
+      "p75_kph": 39.6150016784668,
+      "night_median_kph": 34.57899856567383,
+      "queued_vehicle_time_share": 0.008109716422258292,
+      "diverted_share": 0.0,
+      "unserved_share": 0.0,
+      "waiting_end_of_day_share": 0.0,
+      "score": 25.76333726821498,
+      "feasible": true
+    },
+    {
+      "base_daily_trips": 115000.0,
+      "median_kph": 35.839478508017564,
+      "p25_kph": 34.25199890136719,
+      "p75_kph": 39.63808189912031,
+      "night_median_kph": 34.57600021362305,
+      "queued_vehicle_time_share": 0.15667207947178574,
+      "diverted_share": 0.0,
+      "unserved_share": 0.0,
+      "waiting_end_of_day_share": 0.0,
+      "score": 25.688775513317896,
+      "feasible": true
+    },
+    {
+      "base_daily_trips": 130000.0,
+      "median_kph": 35.857444025307124,
+      "p25_kph": 34.06800079345703,
+      "p75_kph": 39.67399978637695,
+      "night_median_kph": 34.57600021362305,
+      "queued_vehicle_time_share": 0.32599556409872216,
+      "diverted_share": 0.0,
+      "unserved_share": 0.0,
+      "waiting_end_of_day_share": 0.0,
+      "score": 25.596783033024057,
+      "feasible": true
+    },
+    {
+      "base_daily_trips": 145000.0,
+      "median_kph": 35.797911080537396,
+      "p25_kph": 33.85082275220164,
+      "p75_kph": 39.6619987487793,
+      "night_median_kph": 34.573001861572266,
+      "queued_vehicle_time_share": 0.40780651854427474,
+      "diverted_share": 0.006057620052463487,
+      "unserved_share": 0.0,
+      "waiting_end_of_day_share": 0.02892341101449185,
+      "score": 25.43466158642546,
+      "feasible": false
+    }
+  ],
+  "selected_base_daily_trips": 130000.0,
+  "note": "Plausibility calibration of the aggregate demand level only. Simulated speeds are flow-weighted over all simulation edges, the reference covers three camera approaches; distributions are not directly comparable link by link."
+}

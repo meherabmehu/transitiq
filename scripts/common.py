@@ -90,7 +90,7 @@ def _json_safe(value: Any) -> Any:
 def write_json(path: Path, payload: Any) -> None:
     """Write JSON with NaN/inf converted to null (never stores infinity)."""
     ensure_dirs(path.parent)
-    with path.open("w", encoding="utf-8") as fh:
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
         json.dump(_json_safe(payload), fh, indent=2, ensure_ascii=False, allow_nan=False)
         fh.write("\n")
 
