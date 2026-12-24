@@ -1,0 +1,45 @@
+scenario_id: S11_partial_adoption
+name: Partial adoption
+description: Share of drivers following TransitIQ recommendations; the rest use the
+  baseline logit route choice.
+scenario_level: strategy_evaluation
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated
+demand:
+  demand_multiplier: 1.0
+  zone_events: []
+incident:
+  type: null
+  start: null
+  end: null
+  road_ids: []
+  capacity_multiplier: 1.0
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+expected_behavior:
+- Benefits change non-linearly with compliance
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- system_travel_time_by_adoption
+strategy_parameters:
+  compliance_levels:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)

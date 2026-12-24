@@ -1,0 +1,48 @@
+scenario_id: S07_demand_surge
+name: Sudden demand surge
+description: Trips produced by zone Z10 triple (x3.0) during 17:00-18:30.
+scenario_level: generator
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated; generator_smoke_run_completed
+demand:
+  demand_multiplier: 1.0
+  zone_events:
+  - type: demand_surge
+    zone_id: Z10
+    start: '17:00'
+    end: '18:30'
+    multiplier: 3.0
+incident:
+  type: null
+  start: null
+  end: null
+  road_ids: []
+  capacity_multiplier: 1.0
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+  zone_events:
+  - type: demand_surge
+    zone_id: Z10
+    start: '17:00'
+    end: '18:30'
+    multiplier: 3.0
+expected_behavior:
+- Local queues on edges leaving the surge zone
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- queue_near_surge_zone_vehicles
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)

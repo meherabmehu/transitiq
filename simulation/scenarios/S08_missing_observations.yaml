@@ -1,0 +1,56 @@
+scenario_id: S08_missing_observations
+name: Missing traffic observations
+description: 20 % random missing sensor readings plus systematic loss of the 10 busiest
+  edges' sensors during 08:00-10:00.
+scenario_level: generator
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated; generator_smoke_run_completed
+demand:
+  demand_multiplier: 1.0
+  zone_events: []
+incident:
+  type: null
+  start: null
+  end: null
+  road_ids: []
+  capacity_multiplier: 1.0
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+  config_overrides:
+    observation:
+      random_missing_rate: 0.2
+  systematic_outage:
+    road_ids:
+    - '4926544729_9993222692_0'
+    - '10027077018_4926544729_0'
+    - '388337117_6225720537_0'
+    - '1554731343_10027077018_0'
+    - '1552436542_154346215_0'
+    - '10026676374_6235001291_0'
+    - '6905372553_5746653539_0'
+    - '5746653539_1574357016_0'
+    - '1574357016_10013710133_0'
+    - '154346215_6905372553_0'
+    start: 08:00
+    end: '10:00'
+expected_behavior:
+- Feature pipeline and predictors must fall back to history / neighbours
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- prediction_mae_with_missing
+- share_imputed
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)

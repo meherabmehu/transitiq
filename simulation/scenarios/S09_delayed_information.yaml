@@ -1,0 +1,44 @@
+scenario_id: S09_delayed_information
+name: Delayed information
+description: Routing strategies receive traffic observations that are 15 minutes (3
+  intervals) old.
+scenario_level: strategy_evaluation
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated
+demand:
+  demand_multiplier: 1.0
+  zone_events: []
+incident:
+  type: null
+  start: null
+  end: null
+  road_ids: []
+  capacity_multiplier: 1.0
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+expected_behavior:
+- Recommendations based on stale data; risk of overreaction
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- recommendation_regret_min
+strategy_parameters:
+  information_delay_intervals:
+  - 0
+  - 1
+  - 3
+  - 6
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)

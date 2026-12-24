@@ -1,0 +1,51 @@
+scenario_id: S05_road_closure
+name: Complete road closure
+description: মানিক মিয়া এভিনিউ is closed for three hours (08:00-11:00).
+scenario_level: generator
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated; generator_smoke_run_completed
+demand:
+  demand_multiplier: 1.0
+  zone_events: []
+incident:
+  type: road_closure
+  start: 08:00
+  end: '11:00'
+  road_ids:
+  - '4963776931_4963776933_0'
+  road_names:
+  - মানিক মিয়া এভিনিউ
+  capacity_multiplier: 0.0
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+  forced_incidents:
+  - type: road_closure
+    start: 08:00
+    end: '11:00'
+    road_ids:
+    - '4963776931_4963776933_0'
+    road_names:
+    - মানিক মিয়া এভিনিউ
+    capacity_multiplier: 0.0
+expected_behavior:
+- No new vehicles enter the closed edge
+- Vehicles reroute or divert; closure-related diversions are counted
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- inflow_to_closed_edge_vehicles
+- diverted_trips
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)

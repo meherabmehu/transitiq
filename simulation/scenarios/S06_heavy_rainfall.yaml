@@ -1,0 +1,43 @@
+scenario_id: S06_heavy_rainfall
+name: Heavy rainfall
+description: 'Heavy rain (15 mm/h) 07:30-10:30: capacity x0.86 and free-flow speed
+  x0.90 (HCM-based assumption).'
+scenario_level: generator
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated; generator_smoke_run_completed
+demand:
+  demand_multiplier: 1.0
+  zone_events: []
+incident:
+  type: weather
+  start: 07:30
+  end: '10:30'
+  road_ids: []
+  capacity_multiplier: 0.86
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+  forced_rain:
+  - start: 07:30
+    end: '10:30'
+    intensity_mm_h: 15.0
+expected_behavior:
+- Lower speeds network-wide during rain
+- Longer queue dissipation after the peak
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- rain_period_mean_speed_kph
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)

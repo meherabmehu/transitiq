@@ -1,0 +1,52 @@
+scenario_id: S04_road_accident
+name: Road accident
+description: Major accident on বিজয় সরণী reduces capacity to 30 % for one hour in
+  the morning peak.
+scenario_level: generator
+seed: 42
+start_date: '2026-08-31'
+days: 1
+interval_minutes: 5
+initial_conditions: Empty network at 00:00 local time; demand follows the configured
+  weekday profile (natural warm-up during low night demand).
+status: configuration_validated; generator_smoke_run_completed
+demand:
+  demand_multiplier: 1.0
+  zone_events: []
+incident:
+  type: major_accident
+  start: 08:30
+  end: 09:30
+  road_ids:
+  - '4926544729_9993222692_0'
+  road_names:
+  - বিজয় সরণী
+  capacity_multiplier: 0.3
+generator_overrides:
+  disable_random_incidents: true
+  disable_random_rain: true
+  disable_random_demand_events: true
+  forced_incidents:
+  - type: major_accident
+    start: 08:30
+    end: 09:30
+    road_ids:
+    - '4926544729_9993222692_0'
+    road_names:
+    - বিজয় সরণী
+    capacity_multiplier: 0.3
+expected_behavior:
+- Queue grows upstream of the accident edge
+- Some traffic shifts to alternative paths after the information lag
+evaluation_metrics:
+- total_system_travel_time_veh_h
+- average_travel_time_min
+- p95_travel_time_min
+- max_queue_vehicles
+- completed_trips
+- unfinished_trips
+- throughput_veh_per_h
+- queue_on_affected_edge_vehicles
+- delay_on_affected_corridor_min
+selection_basis:
+  edge_usage_source: historical_traffic weekday 08-11 mean flow (veh/h)
