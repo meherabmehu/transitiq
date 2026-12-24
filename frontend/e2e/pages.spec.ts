@@ -38,7 +38,7 @@ for (const [path, title] of PAGES) {
 test("public visitors see operator actions as sign-in prompts, not broken buttons", async ({ page }) => {
   await page.goto("/impact");
   await page.getByRole("radio", { name: "Run a what-if" }).click();
-  await expect(page.getByText(/sign in|operator/i).first()).toBeVisible();
+  await expect(page.getByRole("main").getByText(/sign in|operator/i).first()).toBeVisible();
 });
 
 test("keyboard users can skip to the main content", async ({ page, isMobile }) => {
