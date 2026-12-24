@@ -1,0 +1,196 @@
+{
+  "model_version": "pred-v2.1-2026.12.24",
+  "created_by": "ml/training/train.py",
+  "seed": 42,
+  "dataset_version": "v2.1",
+  "synthetic": true,
+  "dataset_files_sha256": {
+    "traffic_features": "d9fa265ba738738581341276f2545e401b6d347d6bfac2dffa2f6b4389f7139b",
+    "traffic_targets": "e3c780b8839eb7ab4ffd5e1b09694dec4cad752bab258cf178d231dc1d5c8c91"
+  },
+  "dataset_manifest_sha256": "5fd9bd0055a763ceb4ad2e86c133fee2ae6b4083307d5ad012035a4d60619aef",
+  "operational_manifest_sha256": "018670539ef1dbd54707b011b3709d773b15cbb5eed268fc9a5c7276aaae5219",
+  "feature_order": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "observation_age_intervals",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m",
+    "control_type_code",
+    "speed_hist_target_slot",
+    "speed_hist_target_minus_current"
+  ],
+  "derived_features": {
+    "speed_hist_target_slot": "speed_hist_same_slot read from the feature row of the target interval t+h (strictly earlier days only; known at t)",
+    "speed_hist_target_minus_current": "speed_hist_target_slot - speed_hist_same_slot"
+  },
+  "simulator_only_columns_excluded": [
+    "capacity_utilization",
+    "downstream_queue_mean",
+    "inflow_5min",
+    "occupancy_start_vehicles",
+    "outflow_5min",
+    "queue_delay_sec",
+    "queue_length_vehicles",
+    "queue_vehicles",
+    "running_time_sec",
+    "running_vehicles",
+    "signal_delay_sec",
+    "target_true_speed_15min",
+    "true_congestion_class",
+    "true_queue_vehicles",
+    "true_speed_kph",
+    "true_standstill",
+    "true_travel_time_index",
+    "true_travel_time_sec",
+    "volume_capacity_ratio"
+  ],
+  "row_filter": "is_junction_connector == False",
+  "output_range_kph": "clipped to [0.5, 1.1 x free_flow_speed_kph]",
+  "interval_groups": [
+    "ratio_ge_0.75",
+    "ratio_0.50_0.75",
+    "ratio_0.30_0.50",
+    "ratio_lt_0.30",
+    "speed_missing_at_t"
+  ],
+  "training_config": {
+    "split": "train days 1-21, validation 22-25, test 26-30 (split_manifest.json, 30-min gaps)",
+    "tree_subsample_rows": 600000,
+    "ridge": "all training rows, alpha 1, median imputation + standardisation",
+    "hist_gradient_boosting": "loss=absolute_error, 300 iter, lr 0.1, 63 leaves, min leaf 100",
+    "xgboost": "reg:absoluteerror, 400 trees, depth 8, lr 0.08, subsample 0.8, colsample 0.8"
+  },
+  "horizons": {
+    "5": {
+      "selected": "xgboost",
+      "intervals": {
+        "80pct": {
+          "0": 1.495,
+          "1": 1.2708,
+          "2": 0.9511,
+          "3": 0.5627,
+          "4": 1.3166
+        },
+        "90pct": {
+          "0": 1.9892,
+          "1": 1.8518,
+          "2": 1.4777,
+          "3": 0.8674,
+          "4": 1.895
+        }
+      },
+      "validation_mae_common_rows": 0.8054,
+      "test_metrics_common_rows": {
+        "mae": 0.7926,
+        "rmse": 1.1747,
+        "median_ae": 0.5481,
+        "bias": 0.0112,
+        "n": 477217
+      },
+      "model_type": "xgboost_ubj",
+      "file": "xgboost_5min.ubj",
+      "file_sha256": "11c75bccd8f576d78fc6897a6658d7e82703905d01c1b4c48fb39c6fa8fa295a"
+    },
+    "15": {
+      "selected": "xgboost",
+      "intervals": {
+        "80pct": {
+          "0": 1.5181,
+          "1": 1.3059,
+          "2": 0.9595,
+          "3": 0.5598,
+          "4": 1.3785
+        },
+        "90pct": {
+          "0": 2.0315,
+          "1": 1.9019,
+          "2": 1.4658,
+          "3": 0.873,
+          "4": 1.9355
+        }
+      },
+      "validation_mae_common_rows": 0.8249,
+      "test_metrics_common_rows": {
+        "mae": 0.8108,
+        "rmse": 1.2485,
+        "median_ae": 0.5544,
+        "bias": 0.0123,
+        "n": 476497
+      },
+      "model_type": "xgboost_ubj",
+      "file": "xgboost_15min.ubj",
+      "file_sha256": "18ed1f6235e0fbfa121e19fca358d01fa93f97519653c0a7c9eaaf451eb65627"
+    },
+    "30": {
+      "selected": "xgboost",
+      "intervals": {
+        "80pct": {
+          "0": 1.5435,
+          "1": 1.3156,
+          "2": 0.9542,
+          "3": 0.5814,
+          "4": 1.3268
+        },
+        "90pct": {
+          "0": 2.0827,
+          "1": 1.9139,
+          "2": 1.4699,
+          "3": 0.9156,
+          "4": 1.8773
+        }
+      },
+      "validation_mae_common_rows": 0.8441,
+      "test_metrics_common_rows": {
+        "mae": 0.8207,
+        "rmse": 1.2998,
+        "median_ae": 0.5554,
+        "bias": 0.0158,
+        "n": 475437
+      },
+      "model_type": "xgboost_ubj",
+      "file": "xgboost_30min.ubj",
+      "file_sha256": "013d7f805e60f9ad07ea2e73b021a227f345676d56fc50c5ffc152a5cf47b569"
+    }
+  },
+  "classifier_15min": {
+    "file": "classifier_congestion_within_15min.joblib",
+    "file_sha256": "54be6f85b59d7fcfec8a835e76c07b479c7151ab449c25e7c530240f6d0eea31",
+    "label": "congestion_within_15min",
+    "score_note": "uncalibrated score, not a probability",
+    "threshold": 0.4681
+  },
+  "library_versions": {
+    "numpy": "2.5.5",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0"
+  },
+  "artifact_bytes": {
+    "classifier_congestion_within_15min.joblib": 991139,
+    "xgboost_15min.ubj": 3988115,
+    "xgboost_30min.ubj": 3938137,
+    "xgboost_5min.ubj": 4313022
+  }
+}

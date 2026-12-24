@@ -1,0 +1,231 @@
+{
+  "synthetic": true,
+  "note": "experimental, never served; train = jitter days 1-21 (600k-row subsample)",
+  "jitter_test": {
+    "5min": {
+      "persistence": {
+        "mae": 1.825,
+        "rmse": 2.8552,
+        "median_ae": 1.12,
+        "bias": 0.0001,
+        "n": 477217
+      },
+      "road_average_train": {
+        "mae": 2.0417,
+        "rmse": 3.7813,
+        "median_ae": 1.0574,
+        "bias": 0.0685,
+        "n": 477217
+      },
+      "same_slot_history_target_time": {
+        "mae": 1.8188,
+        "rmse": 3.4198,
+        "median_ae": 0.9673,
+        "bias": 0.0699,
+        "n": 477217
+      },
+      "time_of_day_train_hourly": {
+        "mae": 1.7994,
+        "rmse": 3.4035,
+        "median_ae": 0.938,
+        "bias": 0.0299,
+        "n": 477217
+      },
+      "xgboost_trained_on_jitter_train_EXPERIMENTAL": {
+        "mae": 1.1694,
+        "rmse": 1.866,
+        "median_ae": 0.7317,
+        "bias": 0.0817,
+        "n": 477217
+      }
+    },
+    "15min": {
+      "persistence": {
+        "mae": 1.7468,
+        "rmse": 2.7106,
+        "median_ae": 1.113,
+        "bias": 0.0006,
+        "n": 476497
+      },
+      "road_average_train": {
+        "mae": 2.0422,
+        "rmse": 3.7826,
+        "median_ae": 1.0575,
+        "bias": 0.0701,
+        "n": 476497
+      },
+      "same_slot_history_target_time": {
+        "mae": 1.8195,
+        "rmse": 3.4214,
+        "median_ae": 0.9674,
+        "bias": 0.0701,
+        "n": 476497
+      },
+      "time_of_day_train_hourly": {
+        "mae": 1.8002,
+        "rmse": 3.4052,
+        "median_ae": 0.9382,
+        "bias": 0.03,
+        "n": 476497
+      },
+      "xgboost_trained_on_jitter_train_EXPERIMENTAL": {
+        "mae": 1.2333,
+        "rmse": 2.0174,
+        "median_ae": 0.757,
+        "bias": 0.0518,
+        "n": 476497
+      }
+    },
+    "30min": {
+      "persistence": {
+        "mae": 1.7242,
+        "rmse": 2.781,
+        "median_ae": 1.068,
+        "bias": -0.0001,
+        "n": 475437
+      },
+      "road_average_train": {
+        "mae": 2.043,
+        "rmse": 3.7847,
+        "median_ae": 1.0577,
+        "bias": 0.0723,
+        "n": 475437
+      },
+      "same_slot_history_target_time": {
+        "mae": 1.8205,
+        "rmse": 3.4239,
+        "median_ae": 0.9674,
+        "bias": 0.0701,
+        "n": 475437
+      },
+      "time_of_day_train_hourly": {
+        "mae": 1.8013,
+        "rmse": 3.4077,
+        "median_ae": 0.9384,
+        "bias": 0.03,
+        "n": 475437
+      },
+      "xgboost_trained_on_jitter_train_EXPERIMENTAL": {
+        "mae": 1.2872,
+        "rmse": 2.1568,
+        "median_ae": 0.7768,
+        "bias": 0.0627,
+        "n": 475437
+      }
+    }
+  },
+  "canonical_test": {
+    "5min": {
+      "persistence": {
+        "mae": 1.8175,
+        "rmse": 2.8298,
+        "median_ae": 1.12,
+        "bias": 0.0002,
+        "n": 477217
+      },
+      "road_average_train": {
+        "mae": 1.7156,
+        "rmse": 2.923,
+        "median_ae": 0.9502,
+        "bias": -0.0583,
+        "n": 477217
+      },
+      "same_slot_history_target_time": {
+        "mae": 0.8577,
+        "rmse": 1.468,
+        "median_ae": 0.5656,
+        "bias": -0.0618,
+        "n": 477217
+      },
+      "time_of_day_train_hourly": {
+        "mae": 1.2511,
+        "rmse": 2.0697,
+        "median_ae": 0.775,
+        "bias": -0.079,
+        "n": 477217
+      },
+      "xgboost_trained_on_jitter_train_EXPERIMENTAL": {
+        "mae": 1.0748,
+        "rmse": 1.6981,
+        "median_ae": 0.687,
+        "bias": 0.0798,
+        "n": 477217
+      }
+    },
+    "15min": {
+      "persistence": {
+        "mae": 1.6658,
+        "rmse": 2.6845,
+        "median_ae": 1.014,
+        "bias": 0.0003,
+        "n": 476497
+      },
+      "road_average_train": {
+        "mae": 1.7155,
+        "rmse": 2.9232,
+        "median_ae": 0.9502,
+        "bias": -0.057,
+        "n": 476497
+      },
+      "same_slot_history_target_time": {
+        "mae": 0.8577,
+        "rmse": 1.4684,
+        "median_ae": 0.5656,
+        "bias": -0.0619,
+        "n": 476497
+      },
+      "time_of_day_train_hourly": {
+        "mae": 1.2514,
+        "rmse": 2.0705,
+        "median_ae": 0.7751,
+        "bias": -0.0791,
+        "n": 476497
+      },
+      "xgboost_trained_on_jitter_train_EXPERIMENTAL": {
+        "mae": 1.1398,
+        "rmse": 1.8557,
+        "median_ae": 0.7109,
+        "bias": 0.0286,
+        "n": 476497
+      }
+    },
+    "30min": {
+      "persistence": {
+        "mae": 1.7755,
+        "rmse": 2.8581,
+        "median_ae": 1.082,
+        "bias": 0.0003,
+        "n": 475437
+      },
+      "road_average_train": {
+        "mae": 1.7153,
+        "rmse": 2.9231,
+        "median_ae": 0.9501,
+        "bias": -0.0552,
+        "n": 475437
+      },
+      "same_slot_history_target_time": {
+        "mae": 0.8576,
+        "rmse": 1.4688,
+        "median_ae": 0.5653,
+        "bias": -0.0622,
+        "n": 475437
+      },
+      "time_of_day_train_hourly": {
+        "mae": 1.2517,
+        "rmse": 2.0714,
+        "median_ae": 0.7751,
+        "bias": -0.0794,
+        "n": 475437
+      },
+      "xgboost_trained_on_jitter_train_EXPERIMENTAL": {
+        "mae": 1.1548,
+        "rmse": 1.9155,
+        "median_ae": 0.7183,
+        "bias": 0.0431,
+        "n": 475437
+      }
+    }
+  },
+  "runtime_s": 549.4
+}

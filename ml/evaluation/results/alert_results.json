@@ -1,0 +1,73 @@
+{
+  "synthetic": true,
+  "test_intervals": [
+    7200,
+    8640
+  ],
+  "roads_evaluated": 337,
+  "reference": "true-state congestion events (datasets/derived/congestion_event_targets.parquet); alert positive = any active alert on the road; label = event active at t or within the next 15 min",
+  "prediction_model_version": "pred-v2.1-2026.12.24",
+  "variants": {
+    "current_state_only_observed_hysteresis": {
+      "interval_level": {
+        "tp": 97241,
+        "fp": 3504,
+        "fn": 2132,
+        "precision": 0.9652,
+        "recall": 0.9785
+      },
+      "onsets": 486,
+      "onsets_alerted_by_onset": 247,
+      "onset_recall": 0.5082,
+      "lead_minutes_median": 30.0,
+      "lead_minutes_mean": 27.15,
+      "share_onsets_with_lead_ge_5min": 0.9717,
+      "alert_episodes": 561,
+      "false_alert_episodes": 50,
+      "false_alerts_per_road_day": 0.0297,
+      "alert_switches_per_road_day": 0.6042,
+      "road_days": 1685.0
+    },
+    "current_plus_forecast_5_15_30": {
+      "interval_level": {
+        "tp": 98769,
+        "fp": 6783,
+        "fn": 604,
+        "precision": 0.9357,
+        "recall": 0.9939
+      },
+      "onsets": 486,
+      "onsets_alerted_by_onset": 472,
+      "onset_recall": 0.9712,
+      "lead_minutes_median": 30.0,
+      "lead_minutes_mean": 28.0,
+      "share_onsets_with_lead_ge_5min": 0.9661,
+      "alert_episodes": 470,
+      "false_alert_episodes": 182,
+      "false_alerts_per_road_day": 0.108,
+      "alert_switches_per_road_day": 0.495,
+      "road_days": 1685.0
+    },
+    "current_plus_forecast_15_only": {
+      "interval_level": {
+        "tp": 98323,
+        "fp": 5659,
+        "fn": 1050,
+        "precision": 0.9456,
+        "recall": 0.9894
+      },
+      "onsets": 486,
+      "onsets_alerted_by_onset": 459,
+      "onset_recall": 0.9444,
+      "lead_minutes_median": 30.0,
+      "lead_minutes_mean": 24.41,
+      "share_onsets_with_lead_ge_5min": 0.9651,
+      "alert_episodes": 692,
+      "false_alert_episodes": 169,
+      "false_alerts_per_road_day": 0.1003,
+      "alert_switches_per_road_day": 0.7591,
+      "road_days": 1685.0
+    }
+  },
+  "runtime_s": 253.7
+}

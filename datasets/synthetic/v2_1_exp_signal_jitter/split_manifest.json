@@ -1,0 +1,106 @@
+{
+  "unit": "timestamp (all roads of a timestamp belong to the same split)",
+  "interval_minutes": 5,
+  "max_horizon_intervals": 6,
+  "boundary_gap_intervals": 6,
+  "train": {
+    "start": "2026-09-01 00:00:00+06:00",
+    "end": "2026-09-21 23:25:00+06:00",
+    "n_timestamps": 6042,
+    "n_rows": 3123714
+  },
+  "train_gap_excluded": {
+    "start": "2026-09-21 23:30:00+06:00",
+    "end": "2026-09-21 23:55:00+06:00",
+    "n_timestamps": 6,
+    "n_rows": 3102
+  },
+  "validation": {
+    "start": "2026-09-22 00:00:00+06:00",
+    "end": "2026-09-25 23:25:00+06:00",
+    "n_timestamps": 1146,
+    "n_rows": 592482
+  },
+  "validation_gap_excluded": {
+    "start": "2026-09-25 23:30:00+06:00",
+    "end": "2026-09-25 23:55:00+06:00",
+    "n_timestamps": 6,
+    "n_rows": 3102
+  },
+  "test": {
+    "start": "2026-09-26 00:00:00+06:00",
+    "end": "2026-09-30 23:55:00+06:00",
+    "n_timestamps": 1440,
+    "n_rows": 744480
+  },
+  "notes": [
+    "Rows whose target is null (missing future observation, closure, or beyond dataset end) are dropped per target at training time.",
+    "Features of the first rows of validation/test use past observations from the previous split; this is legitimate (information available at prediction time).",
+    "speed_hist_same_slot uses strictly earlier days only; it is null on the first day of each day type."
+  ],
+  "feature_columns": [
+    "speed_kph",
+    "speed_ratio",
+    "flow_vph",
+    "queue_vehicles",
+    "capacity_utilization",
+    "speed_lag_5min",
+    "speed_lag_10min",
+    "speed_lag_15min",
+    "flow_lag_5min",
+    "speed_roll_mean_15min",
+    "speed_roll_mean_60min",
+    "speed_hist_same_slot",
+    "upstream_speed_ratio_mean",
+    "downstream_speed_ratio_mean",
+    "downstream_queue_mean",
+    "incident_active",
+    "road_closed",
+    "rain_intensity",
+    "is_observation_missing",
+    "observation_age_intervals",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "road_type_code",
+    "free_flow_speed_kph",
+    "capacity_vph",
+    "lanes",
+    "length_m",
+    "control_type_code",
+    "is_junction_connector"
+  ],
+  "target_columns": [
+    "target_speed_5min",
+    "target_speed_15min",
+    "target_speed_30min",
+    "target_travel_time_15min",
+    "target_congestion_15min",
+    "target_congestion_class_15min",
+    "target_true_speed_15min"
+  ],
+  "excluded_simulator_internal_columns": [
+    "inflow_5min",
+    "outflow_5min",
+    "running_vehicles",
+    "occupancy_start_vehicles",
+    "true_queue_vehicles",
+    "true_speed_kph",
+    "true_travel_time_sec",
+    "running_time_sec",
+    "signal_delay_sec",
+    "queue_delay_sec",
+    "true_travel_time_index",
+    "true_standstill",
+    "true_congestion_class"
+  ],
+  "derived_targets": {
+    "target_travel_time_15min": "deterministic: length_m / target_speed_15min x 3.6 (same information as target_speed_15min)",
+    "target_congestion_15min": "V1 four-level threshold function of target_speed_15min / free_flow_speed_kph (kept for V1 comparability)",
+    "target_congestion_class_15min": "five-class label (congestion_levels_v2) of the observed speed ratio 15 min ahead; closed/unknown -> null",
+    "target_true_speed_15min": "noise-free simulator speed 15 min ahead; evaluation only, never observable in reality"
+  },
+  "dataset_version": "v2.1"
+}

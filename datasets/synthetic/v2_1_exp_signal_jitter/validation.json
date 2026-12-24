@@ -1,0 +1,211 @@
+{
+  "dataset_version": "v2.1-exp-signal-jitter",
+  "checks": [
+    {
+      "group": "traffic",
+      "check": "no duplicate (timestamp, road_id)",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "all road ids are simulation edges",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "regular 5-minute timestamps",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "complete road coverage per timestamp",
+      "passed": true,
+      "detail": [
+        517
+      ]
+    },
+    {
+      "group": "traffic",
+      "check": "no infinite values",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "no negative flows, queues, times or ages",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "observed speeds within [0, 1.1 x free-flow]",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "observed travel time consistent with speed and length",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "congestion_class values valid",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "true_congestion_class values valid",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "'closed' label iff road closed",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "'unknown' label iff observation missing",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "observation_age_intervals counts intervals since last observation",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "true travel time >= free-flow time",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "running + signal + queue delay = true travel time",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "group": "traffic",
+      "check": "closed roads receive no inflow",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "group": "traffic",
+      "check": "per-edge vehicle conservation",
+      "passed": true,
+      "detail": 0.00201
+    },
+    {
+      "group": "traffic",
+      "check": "occupancy carried over between intervals",
+      "passed": true,
+      "detail": 0.001019
+    },
+    {
+      "group": "traffic",
+      "check": "network-wide vehicle conservation",
+      "passed": true,
+      "detail": 2.8405338525772095e-08
+    },
+    {
+      "group": "traffic",
+      "check": "no vehicles deleted by a gridlock rule",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "group": "traffic",
+      "check": "network recovers overnight (04:00 load < 1 % of daily trips every day)",
+      "passed": true,
+      "detail": {
+        "max_04h_load": 77.95619919464889
+      }
+    }
+  ],
+  "all_passed": true,
+  "traffic_summary": {
+    "rows": 4466880,
+    "columns": 49,
+    "congestion_class_counts": {
+      "free": 3043762,
+      "light": 442658,
+      "moderate": 371824,
+      "severe": 261109,
+      "heavy": 277914,
+      "unknown": 69561,
+      "closed": 52
+    },
+    "true_congestion_class_counts": {
+      "free": 3095245,
+      "light": 445291,
+      "moderate": 380722,
+      "severe": 265156,
+      "heavy": 280414,
+      "closed": 52
+    },
+    "observed_vs_true_class_agreement": 0.9816742883561552,
+    "standstill_rows": 57699,
+    "unfinished_at_end": 112.72152622177748,
+    "final_counters": {
+      "cum_generated": 1816967.0,
+      "cum_entered": 1816228.999999832,
+      "cum_completed": 1815964.0644057984,
+      "cum_diverted_closure": 152.21406799237715,
+      "cum_diverted_gridlock": 0.0,
+      "cum_unserved": 738.0,
+      "cum_waiting_at_origin": 0.0,
+      "cum_in_network": 112.72152622177748
+    },
+    "daily_completed": [
+      65914.0,
+      67651.0,
+      67090.0,
+      46334.0,
+      51557.0,
+      67577.0,
+      61520.0,
+      63198.0,
+      65228.0,
+      65559.0,
+      44353.0,
+      50209.0,
+      68976.0,
+      67860.0,
+      64337.0,
+      65290.0,
+      70610.0,
+      52152.0,
+      48639.0,
+      66280.0,
+      62284.0,
+      57659.0,
+      64102.0,
+      60670.0,
+      46195.0,
+      46359.0,
+      66109.0,
+      66968.0,
+      62162.0,
+      63122.0
+    ]
+  },
+  "relationship_to_v2_1": {
+    "incidents.parquet_identical": true,
+    "demand_events.parquet_identical": true,
+    "weather.parquet_identical": true,
+    "demand_zones.parquet_identical": true,
+    "data_quality_flag_identical_share": 1.0,
+    "true_speed_mean_difference_kph_jitter_minus_canonical": -0.0964,
+    "true_speed_mean_abs_difference_kph": 1.1313
+  }
+}

@@ -1,0 +1,1149 @@
+{
+  "model_version": "pred-v2.1-2026.12.24",
+  "synthetic": true,
+  "seed": 7,
+  "conditions": {
+    "canonical_test": {
+      "5min": {
+        "persistence": {
+          "mae": 1.8175,
+          "rmse": 2.8298,
+          "median_ae": 1.12,
+          "bias": 0.0002,
+          "n": 477217
+        },
+        "road_average_train": {
+          "mae": 1.7156,
+          "rmse": 2.923,
+          "median_ae": 0.9502,
+          "bias": -0.0583,
+          "n": 477217
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8577,
+          "rmse": 1.468,
+          "median_ae": 0.5656,
+          "bias": -0.0618,
+          "n": 477217
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2511,
+          "rmse": 2.0697,
+          "median_ae": 0.775,
+          "bias": -0.079,
+          "n": 477217
+        },
+        "served:xgboost": {
+          "mae": 0.7926,
+          "rmse": 1.1747,
+          "median_ae": 0.5481,
+          "bias": 0.0112,
+          "n": 477217
+        },
+        "served_90pct_interval_coverage": 0.9041
+      },
+      "15min": {
+        "persistence": {
+          "mae": 1.6658,
+          "rmse": 2.6845,
+          "median_ae": 1.014,
+          "bias": 0.0003,
+          "n": 476497
+        },
+        "road_average_train": {
+          "mae": 1.7155,
+          "rmse": 2.9232,
+          "median_ae": 0.9502,
+          "bias": -0.057,
+          "n": 476497
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8577,
+          "rmse": 1.4684,
+          "median_ae": 0.5656,
+          "bias": -0.0619,
+          "n": 476497
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2514,
+          "rmse": 2.0705,
+          "median_ae": 0.7751,
+          "bias": -0.0791,
+          "n": 476497
+        },
+        "served:xgboost": {
+          "mae": 0.8108,
+          "rmse": 1.2485,
+          "median_ae": 0.5544,
+          "bias": 0.0123,
+          "n": 476497
+        },
+        "served_90pct_interval_coverage": 0.9044
+      },
+      "30min": {
+        "persistence": {
+          "mae": 1.7755,
+          "rmse": 2.8581,
+          "median_ae": 1.082,
+          "bias": 0.0003,
+          "n": 475437
+        },
+        "road_average_train": {
+          "mae": 1.7153,
+          "rmse": 2.9231,
+          "median_ae": 0.9501,
+          "bias": -0.0552,
+          "n": 475437
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8576,
+          "rmse": 1.4688,
+          "median_ae": 0.5653,
+          "bias": -0.0622,
+          "n": 475437
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2517,
+          "rmse": 2.0714,
+          "median_ae": 0.7751,
+          "bias": -0.0794,
+          "n": 475437
+        },
+        "served:xgboost": {
+          "mae": 0.8207,
+          "rmse": 1.2998,
+          "median_ae": 0.5554,
+          "bias": 0.0158,
+          "n": 475437
+        },
+        "served_90pct_interval_coverage": 0.9073
+      }
+    },
+    "canonical_incident_rows": {
+      "5min": {
+        "persistence": {
+          "mae": 3.7138,
+          "rmse": 5.1377,
+          "median_ae": 2.441,
+          "bias": 0.0291,
+          "n": 146
+        },
+        "road_average_train": {
+          "mae": 3.3242,
+          "rmse": 4.5866,
+          "median_ae": 2.216,
+          "bias": 1.201,
+          "n": 146
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.9975,
+          "rmse": 3.0861,
+          "median_ae": 1.2977,
+          "bias": 1.3142,
+          "n": 146
+        },
+        "time_of_day_train_hourly": {
+          "mae": 2.7967,
+          "rmse": 4.1102,
+          "median_ae": 1.7451,
+          "bias": 1.3591,
+          "n": 146
+        },
+        "served:xgboost": {
+          "mae": 1.6995,
+          "rmse": 2.4813,
+          "median_ae": 1.2213,
+          "bias": 0.8228,
+          "n": 146
+        },
+        "served_90pct_interval_coverage": 0.6849
+      },
+      "15min": {
+        "persistence": {
+          "mae": 3.2026,
+          "rmse": 4.6228,
+          "median_ae": 2.121,
+          "bias": -0.2065,
+          "n": 146
+        },
+        "road_average_train": {
+          "mae": 3.1706,
+          "rmse": 4.3053,
+          "median_ae": 2.216,
+          "bias": 0.8429,
+          "n": 146
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.7803,
+          "rmse": 2.7312,
+          "median_ae": 1.2171,
+          "bias": 1.0384,
+          "n": 146
+        },
+        "time_of_day_train_hourly": {
+          "mae": 2.6067,
+          "rmse": 3.7707,
+          "median_ae": 1.6704,
+          "bias": 0.9628,
+          "n": 146
+        },
+        "served:xgboost": {
+          "mae": 1.587,
+          "rmse": 2.3089,
+          "median_ae": 1.1884,
+          "bias": 0.7433,
+          "n": 146
+        },
+        "served_90pct_interval_coverage": 0.7466
+      },
+      "30min": {
+        "persistence": {
+          "mae": 4.234,
+          "rmse": 5.8856,
+          "median_ae": 2.937,
+          "bias": -0.5647,
+          "n": 145
+        },
+        "road_average_train": {
+          "mae": 3.0909,
+          "rmse": 4.2097,
+          "median_ae": 2.235,
+          "bias": 0.593,
+          "n": 145
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.4938,
+          "rmse": 2.1968,
+          "median_ae": 1.1277,
+          "bias": 0.6259,
+          "n": 145
+        },
+        "time_of_day_train_hourly": {
+          "mae": 2.5831,
+          "rmse": 3.7366,
+          "median_ae": 1.6571,
+          "bias": 0.6563,
+          "n": 145
+        },
+        "served:xgboost": {
+          "mae": 1.5663,
+          "rmse": 2.276,
+          "median_ae": 1.167,
+          "bias": 0.5209,
+          "n": 145
+        },
+        "served_90pct_interval_coverage": 0.7241
+      }
+    },
+    "canonical_rain_rows": {
+      "5min": {
+        "persistence": {
+          "mae": 1.9467,
+          "rmse": 3.0698,
+          "median_ae": 1.172,
+          "bias": -0.0113,
+          "n": 9259
+        },
+        "road_average_train": {
+          "mae": 1.8048,
+          "rmse": 2.7757,
+          "median_ae": 1.1143,
+          "bias": 1.0318,
+          "n": 9259
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.1422,
+          "rmse": 1.7548,
+          "median_ae": 0.7496,
+          "bias": 0.5629,
+          "n": 9259
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.5261,
+          "rmse": 2.4171,
+          "median_ae": 0.9688,
+          "bias": 0.5373,
+          "n": 9259
+        },
+        "served:xgboost": {
+          "mae": 0.8204,
+          "rmse": 1.2798,
+          "median_ae": 0.5484,
+          "bias": -0.0189,
+          "n": 9259
+        },
+        "served_90pct_interval_coverage": 0.8937
+      },
+      "15min": {
+        "persistence": {
+          "mae": 1.9666,
+          "rmse": 3.1221,
+          "median_ae": 1.181,
+          "bias": -0.0563,
+          "n": 9257
+        },
+        "road_average_train": {
+          "mae": 1.7922,
+          "rmse": 2.7398,
+          "median_ae": 1.103,
+          "bias": 0.9854,
+          "n": 9257
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.1319,
+          "rmse": 1.7582,
+          "median_ae": 0.7355,
+          "bias": 0.5275,
+          "n": 9257
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.5206,
+          "rmse": 2.417,
+          "median_ae": 0.9627,
+          "bias": 0.4996,
+          "n": 9257
+        },
+        "served:xgboost": {
+          "mae": 0.8597,
+          "rmse": 1.404,
+          "median_ae": 0.565,
+          "bias": -0.047,
+          "n": 9257
+        },
+        "served_90pct_interval_coverage": 0.8878
+      },
+      "30min": {
+        "persistence": {
+          "mae": 2.1428,
+          "rmse": 3.3791,
+          "median_ae": 1.332,
+          "bias": -0.158,
+          "n": 9256
+        },
+        "road_average_train": {
+          "mae": 1.7687,
+          "rmse": 2.693,
+          "median_ae": 1.0932,
+          "bias": 0.885,
+          "n": 9256
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.0993,
+          "rmse": 1.7252,
+          "median_ae": 0.708,
+          "bias": 0.4416,
+          "n": 9256
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.5083,
+          "rmse": 2.4038,
+          "median_ae": 0.955,
+          "bias": 0.413,
+          "n": 9256
+        },
+        "served:xgboost": {
+          "mae": 0.891,
+          "rmse": 1.5,
+          "median_ae": 0.5856,
+          "bias": -0.0338,
+          "n": 9256
+        },
+        "served_90pct_interval_coverage": 0.8907
+      }
+    },
+    "canonical_highest_demand_test_day": {
+      "5min": {
+        "persistence": {
+          "mae": 1.8156,
+          "rmse": 2.823,
+          "median_ae": 1.124,
+          "bias": 0.0006,
+          "n": 95439
+        },
+        "road_average_train": {
+          "mae": 1.7769,
+          "rmse": 3.2129,
+          "median_ae": 0.9506,
+          "bias": 0.042,
+          "n": 95439
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8661,
+          "rmse": 1.6667,
+          "median_ae": 0.5536,
+          "bias": -0.0053,
+          "n": 95439
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2685,
+          "rmse": 2.179,
+          "median_ae": 0.7762,
+          "bias": -0.0249,
+          "n": 95439
+        },
+        "served:xgboost": {
+          "mae": 0.7837,
+          "rmse": 1.174,
+          "median_ae": 0.5406,
+          "bias": 0.0204,
+          "n": 95439
+        },
+        "served_90pct_interval_coverage": 0.9073
+      },
+      "15min": {
+        "persistence": {
+          "mae": 1.6665,
+          "rmse": 2.704,
+          "median_ae": 1.014,
+          "bias": 0.0012,
+          "n": 95430
+        },
+        "road_average_train": {
+          "mae": 1.777,
+          "rmse": 3.2127,
+          "median_ae": 0.9507,
+          "bias": 0.0424,
+          "n": 95430
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8665,
+          "rmse": 1.6671,
+          "median_ae": 0.5538,
+          "bias": -0.0047,
+          "n": 95430
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2688,
+          "rmse": 2.1793,
+          "median_ae": 0.7766,
+          "bias": -0.0244,
+          "n": 95430
+        },
+        "served:xgboost": {
+          "mae": 0.8054,
+          "rmse": 1.273,
+          "median_ae": 0.5448,
+          "bias": 0.0225,
+          "n": 95430
+        },
+        "served_90pct_interval_coverage": 0.9071
+      },
+      "30min": {
+        "persistence": {
+          "mae": 1.7823,
+          "rmse": 2.91,
+          "median_ae": 1.075,
+          "bias": 0.0019,
+          "n": 95404
+        },
+        "road_average_train": {
+          "mae": 1.7766,
+          "rmse": 3.2125,
+          "median_ae": 0.9502,
+          "bias": 0.0425,
+          "n": 95404
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8663,
+          "rmse": 1.6673,
+          "median_ae": 0.5534,
+          "bias": -0.0042,
+          "n": 95404
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2685,
+          "rmse": 2.1795,
+          "median_ae": 0.7761,
+          "bias": -0.0241,
+          "n": 95404
+        },
+        "served:xgboost": {
+          "mae": 0.816,
+          "rmse": 1.3464,
+          "median_ae": 0.5471,
+          "bias": 0.0304,
+          "n": 95404
+        },
+        "served_90pct_interval_coverage": 0.91
+      }
+    },
+    "missing_sensor_20pct": {
+      "5min": {
+        "persistence": {
+          "mae": 1.7877,
+          "rmse": 2.8012,
+          "median_ae": 1.099,
+          "bias": -0.0001,
+          "n": 477183
+        },
+        "road_average_train": {
+          "mae": 1.7156,
+          "rmse": 2.9231,
+          "median_ae": 0.9503,
+          "bias": -0.0583,
+          "n": 477183
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8577,
+          "rmse": 1.468,
+          "median_ae": 0.5656,
+          "bias": -0.0618,
+          "n": 477183
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2511,
+          "rmse": 2.0697,
+          "median_ae": 0.775,
+          "bias": -0.079,
+          "n": 477183
+        },
+        "served:xgboost": {
+          "mae": 0.8053,
+          "rmse": 1.2035,
+          "median_ae": 0.5551,
+          "bias": 0.0212,
+          "n": 477183
+        },
+        "served_90pct_interval_coverage": 0.9034
+      },
+      "15min": {
+        "persistence": {
+          "mae": 1.7038,
+          "rmse": 2.7379,
+          "median_ae": 1.036,
+          "bias": -0.0002,
+          "n": 476465
+        },
+        "road_average_train": {
+          "mae": 1.7156,
+          "rmse": 2.9232,
+          "median_ae": 0.9502,
+          "bias": -0.057,
+          "n": 476465
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8577,
+          "rmse": 1.4685,
+          "median_ae": 0.5656,
+          "bias": -0.062,
+          "n": 476465
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2514,
+          "rmse": 2.0705,
+          "median_ae": 0.7751,
+          "bias": -0.0791,
+          "n": 476465
+        },
+        "served:xgboost": {
+          "mae": 0.842,
+          "rmse": 1.2928,
+          "median_ae": 0.5839,
+          "bias": 0.0276,
+          "n": 476465
+        },
+        "served_90pct_interval_coverage": 0.9022
+      },
+      "30min": {
+        "persistence": {
+          "mae": 1.6973,
+          "rmse": 2.755,
+          "median_ae": 1.036,
+          "bias": -0.0002,
+          "n": 475404
+        },
+        "road_average_train": {
+          "mae": 1.7153,
+          "rmse": 2.9231,
+          "median_ae": 0.9501,
+          "bias": -0.0552,
+          "n": 475404
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8576,
+          "rmse": 1.4689,
+          "median_ae": 0.5653,
+          "bias": -0.0622,
+          "n": 475404
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2517,
+          "rmse": 2.0714,
+          "median_ae": 0.7751,
+          "bias": -0.0794,
+          "n": 475404
+        },
+        "served:xgboost": {
+          "mae": 0.8326,
+          "rmse": 1.3154,
+          "median_ae": 0.5662,
+          "bias": 0.0446,
+          "n": 475404
+        },
+        "served_90pct_interval_coverage": 0.9054
+      }
+    },
+    "delayed_sensor_10min_30pct_roads": {
+      "5min": {
+        "persistence": {
+          "mae": 1.77,
+          "rmse": 2.7835,
+          "median_ae": 1.086,
+          "bias": 0.0002,
+          "n": 477199
+        },
+        "road_average_train": {
+          "mae": 1.7156,
+          "rmse": 2.923,
+          "median_ae": 0.9502,
+          "bias": -0.0583,
+          "n": 477199
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8577,
+          "rmse": 1.468,
+          "median_ae": 0.5656,
+          "bias": -0.0618,
+          "n": 477199
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2511,
+          "rmse": 2.0697,
+          "median_ae": 0.775,
+          "bias": -0.079,
+          "n": 477199
+        },
+        "served:xgboost": {
+          "mae": 0.8338,
+          "rmse": 1.2583,
+          "median_ae": 0.5722,
+          "bias": 0.0148,
+          "n": 477199
+        },
+        "served_90pct_interval_coverage": 0.891
+      },
+      "15min": {
+        "persistence": {
+          "mae": 1.7197,
+          "rmse": 2.7585,
+          "median_ae": 1.046,
+          "bias": 0.0002,
+          "n": 476479
+        },
+        "road_average_train": {
+          "mae": 1.7155,
+          "rmse": 2.9232,
+          "median_ae": 0.9502,
+          "bias": -0.057,
+          "n": 476479
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8577,
+          "rmse": 1.4684,
+          "median_ae": 0.5656,
+          "bias": -0.062,
+          "n": 476479
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2514,
+          "rmse": 2.0704,
+          "median_ae": 0.7751,
+          "bias": -0.0791,
+          "n": 476479
+        },
+        "served:xgboost": {
+          "mae": 0.8482,
+          "rmse": 1.3118,
+          "median_ae": 0.5825,
+          "bias": -0.0191,
+          "n": 476479
+        },
+        "served_90pct_interval_coverage": 0.8909
+      },
+      "30min": {
+        "persistence": {
+          "mae": 1.6584,
+          "rmse": 2.6939,
+          "median_ae": 1.013,
+          "bias": 0.0001,
+          "n": 475421
+        },
+        "road_average_train": {
+          "mae": 1.7153,
+          "rmse": 2.9232,
+          "median_ae": 0.95,
+          "bias": -0.0552,
+          "n": 475421
+        },
+        "same_slot_history_target_time": {
+          "mae": 0.8576,
+          "rmse": 1.4688,
+          "median_ae": 0.5653,
+          "bias": -0.0622,
+          "n": 475421
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.2517,
+          "rmse": 2.0714,
+          "median_ae": 0.7751,
+          "bias": -0.0794,
+          "n": 475421
+        },
+        "served:xgboost": {
+          "mae": 0.8398,
+          "rmse": 1.3341,
+          "median_ae": 0.5674,
+          "bias": 0.0146,
+          "n": 475421
+        },
+        "served_90pct_interval_coverage": 0.9019
+      }
+    },
+    "jitter_test": {
+      "5min": {
+        "persistence": {
+          "mae": 1.825,
+          "rmse": 2.8552,
+          "median_ae": 1.12,
+          "bias": 0.0001,
+          "n": 477217
+        },
+        "road_average_train": {
+          "mae": 2.0417,
+          "rmse": 3.7813,
+          "median_ae": 1.0574,
+          "bias": 0.0685,
+          "n": 477217
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.8188,
+          "rmse": 3.4198,
+          "median_ae": 0.9673,
+          "bias": 0.0699,
+          "n": 477217
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.7994,
+          "rmse": 3.4035,
+          "median_ae": 0.938,
+          "bias": 0.0299,
+          "n": 477217
+        },
+        "served:xgboost": {
+          "mae": 1.3523,
+          "rmse": 2.1423,
+          "median_ae": 0.8275,
+          "bias": 0.1049,
+          "n": 477217
+        },
+        "served_90pct_interval_coverage": 0.746
+      },
+      "15min": {
+        "persistence": {
+          "mae": 1.7468,
+          "rmse": 2.7106,
+          "median_ae": 1.113,
+          "bias": 0.0006,
+          "n": 476497
+        },
+        "road_average_train": {
+          "mae": 2.0422,
+          "rmse": 3.7826,
+          "median_ae": 1.0575,
+          "bias": 0.0701,
+          "n": 476497
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.8195,
+          "rmse": 3.4214,
+          "median_ae": 0.9674,
+          "bias": 0.0701,
+          "n": 476497
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.8002,
+          "rmse": 3.4052,
+          "median_ae": 0.9382,
+          "bias": 0.03,
+          "n": 476497
+        },
+        "served:xgboost": {
+          "mae": 1.386,
+          "rmse": 2.2123,
+          "median_ae": 0.8426,
+          "bias": 0.1154,
+          "n": 476497
+        },
+        "served_90pct_interval_coverage": 0.7429
+      },
+      "30min": {
+        "persistence": {
+          "mae": 1.7242,
+          "rmse": 2.781,
+          "median_ae": 1.068,
+          "bias": -0.0001,
+          "n": 475437
+        },
+        "road_average_train": {
+          "mae": 2.043,
+          "rmse": 3.7847,
+          "median_ae": 1.0577,
+          "bias": 0.0723,
+          "n": 475437
+        },
+        "same_slot_history_target_time": {
+          "mae": 1.8205,
+          "rmse": 3.4239,
+          "median_ae": 0.9674,
+          "bias": 0.0701,
+          "n": 475437
+        },
+        "time_of_day_train_hourly": {
+          "mae": 1.8013,
+          "rmse": 3.4077,
+          "median_ae": 0.9384,
+          "bias": 0.03,
+          "n": 475437
+        },
+        "served:xgboost": {
+          "mae": 1.4493,
+          "rmse": 2.371,
+          "median_ae": 0.8638,
+          "bias": 0.1306,
+          "n": 475437
+        },
+        "served_90pct_interval_coverage": 0.7405
+      }
+    },
+    "jitter_incident_rows": {
+      "5min": {
+        "persistence": {
+          "mae": 3.9256,
+          "rmse": 5.3711,
+          "median_ae": 2.679,
+          "bias": -0.0528,
+          "n": 146
+        },
+        "road_average_train": {
+          "mae": 4.3586,
+          "rmse": 5.86,
+          "median_ae": 2.9968,
+          "bias": 2.0381,
+          "n": 146
+        },
+        "same_slot_history_target_time": {
+          "mae": 4.2947,
+          "rmse": 5.8582,
+          "median_ae": 3.025,
+          "bias": 1.7177,
+          "n": 146
+        },
+        "time_of_day_train_hourly": {
+          "mae": 4.3297,
+          "rmse": 5.9176,
+          "median_ae": 3.1036,
+          "bias": 1.6442,
+          "n": 146
+        },
+        "served:xgboost": {
+          "mae": 3.2496,
+          "rmse": 4.2498,
+          "median_ae": 2.6671,
+          "bias": 1.281,
+          "n": 146
+        },
+        "served_90pct_interval_coverage": 0.3904
+      },
+      "15min": {
+        "persistence": {
+          "mae": 3.1769,
+          "rmse": 4.4053,
+          "median_ae": 2.2895,
+          "bias": -0.3947,
+          "n": 146
+        },
+        "road_average_train": {
+          "mae": 4.0681,
+          "rmse": 5.5532,
+          "median_ae": 2.9593,
+          "bias": 1.6584,
+          "n": 146
+        },
+        "same_slot_history_target_time": {
+          "mae": 4.0554,
+          "rmse": 5.5775,
+          "median_ae": 2.8691,
+          "bias": 1.3712,
+          "n": 146
+        },
+        "time_of_day_train_hourly": {
+          "mae": 4.0757,
+          "rmse": 5.5997,
+          "median_ae": 2.7844,
+          "bias": 1.3727,
+          "n": 146
+        },
+        "served:xgboost": {
+          "mae": 3.1758,
+          "rmse": 4.1475,
+          "median_ae": 2.5147,
+          "bias": 1.2282,
+          "n": 146
+        },
+        "served_90pct_interval_coverage": 0.4247
+      },
+      "30min": {
+        "persistence": {
+          "mae": 3.3848,
+          "rmse": 4.8622,
+          "median_ae": 2.1,
+          "bias": -0.9586,
+          "n": 145
+        },
+        "road_average_train": {
+          "mae": 3.6726,
+          "rmse": 5.2057,
+          "median_ae": 2.5324,
+          "bias": 1.0906,
+          "n": 145
+        },
+        "same_slot_history_target_time": {
+          "mae": 3.6637,
+          "rmse": 5.2392,
+          "median_ae": 2.5293,
+          "bias": 0.9576,
+          "n": 145
+        },
+        "time_of_day_train_hourly": {
+          "mae": 3.7225,
+          "rmse": 5.3268,
+          "median_ae": 2.5566,
+          "bias": 0.9812,
+          "n": 145
+        },
+        "served:xgboost": {
+          "mae": 3.0658,
+          "rmse": 4.1415,
+          "median_ae": 2.1867,
+          "bias": 1.0681,
+          "n": 145
+        },
+        "served_90pct_interval_coverage": 0.469
+      }
+    }
+  },
+  "highest_demand_test_day": {
+    "date": "2026-09-28",
+    "trips": 67047.0,
+    "test_day_trips": {
+      "2026-09-26": 46373.0,
+      "2026-09-27": 66148.0,
+      "2026-09-28": 67047.0,
+      "2026-09-29": 62065.0,
+      "2026-09-30": 63095.0
+    }
+  },
+  "aliasing_canonical_test_daytime": {
+    "lag_1": 1.977,
+    "lag_2": 2.0839,
+    "lag_3": 1.989,
+    "lag_4": 1.0611,
+    "lag_5": 2.0028,
+    "lag_6": 2.1097
+  },
+  "aliasing_jitter_test_daytime": {
+    "lag_1": 1.9723,
+    "lag_2": 2.0427,
+    "lag_3": 1.8148,
+    "lag_4": 1.8942,
+    "lag_5": 1.7712,
+    "lag_6": 1.83
+  },
+  "mae_ratio_vs_canonical_test": {
+    "canonical_test": {
+      "5min": {
+        "persistence": 1.0,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.0
+      },
+      "15min": {
+        "persistence": 1.0,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.0
+      },
+      "30min": {
+        "persistence": 1.0,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.0
+      }
+    },
+    "canonical_incident_rows": {
+      "5min": {
+        "persistence": 2.043,
+        "road_average_train": 1.938,
+        "same_slot_history_target_time": 2.329,
+        "time_of_day_train_hourly": 2.235,
+        "served:xgboost": 2.144
+      },
+      "15min": {
+        "persistence": 1.923,
+        "road_average_train": 1.848,
+        "same_slot_history_target_time": 2.076,
+        "time_of_day_train_hourly": 2.083,
+        "served:xgboost": 1.957
+      },
+      "30min": {
+        "persistence": 2.385,
+        "road_average_train": 1.802,
+        "same_slot_history_target_time": 1.742,
+        "time_of_day_train_hourly": 2.064,
+        "served:xgboost": 1.908
+      }
+    },
+    "canonical_rain_rows": {
+      "5min": {
+        "persistence": 1.071,
+        "road_average_train": 1.052,
+        "same_slot_history_target_time": 1.332,
+        "time_of_day_train_hourly": 1.22,
+        "served:xgboost": 1.035
+      },
+      "15min": {
+        "persistence": 1.181,
+        "road_average_train": 1.045,
+        "same_slot_history_target_time": 1.32,
+        "time_of_day_train_hourly": 1.215,
+        "served:xgboost": 1.06
+      },
+      "30min": {
+        "persistence": 1.207,
+        "road_average_train": 1.031,
+        "same_slot_history_target_time": 1.282,
+        "time_of_day_train_hourly": 1.205,
+        "served:xgboost": 1.086
+      }
+    },
+    "canonical_highest_demand_test_day": {
+      "5min": {
+        "persistence": 0.999,
+        "road_average_train": 1.036,
+        "same_slot_history_target_time": 1.01,
+        "time_of_day_train_hourly": 1.014,
+        "served:xgboost": 0.989
+      },
+      "15min": {
+        "persistence": 1.0,
+        "road_average_train": 1.036,
+        "same_slot_history_target_time": 1.01,
+        "time_of_day_train_hourly": 1.014,
+        "served:xgboost": 0.993
+      },
+      "30min": {
+        "persistence": 1.004,
+        "road_average_train": 1.036,
+        "same_slot_history_target_time": 1.01,
+        "time_of_day_train_hourly": 1.013,
+        "served:xgboost": 0.994
+      }
+    },
+    "missing_sensor_20pct": {
+      "5min": {
+        "persistence": 0.984,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.016
+      },
+      "15min": {
+        "persistence": 1.023,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.038
+      },
+      "30min": {
+        "persistence": 0.956,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.014
+      }
+    },
+    "delayed_sensor_10min_30pct_roads": {
+      "5min": {
+        "persistence": 0.974,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.052
+      },
+      "15min": {
+        "persistence": 1.032,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.046
+      },
+      "30min": {
+        "persistence": 0.934,
+        "road_average_train": 1.0,
+        "same_slot_history_target_time": 1.0,
+        "time_of_day_train_hourly": 1.0,
+        "served:xgboost": 1.023
+      }
+    },
+    "jitter_test": {
+      "5min": {
+        "persistence": 1.004,
+        "road_average_train": 1.19,
+        "same_slot_history_target_time": 2.121,
+        "time_of_day_train_hourly": 1.438,
+        "served:xgboost": 1.706
+      },
+      "15min": {
+        "persistence": 1.049,
+        "road_average_train": 1.19,
+        "same_slot_history_target_time": 2.121,
+        "time_of_day_train_hourly": 1.439,
+        "served:xgboost": 1.709
+      },
+      "30min": {
+        "persistence": 0.971,
+        "road_average_train": 1.191,
+        "same_slot_history_target_time": 2.123,
+        "time_of_day_train_hourly": 1.439,
+        "served:xgboost": 1.766
+      }
+    },
+    "jitter_incident_rows": {
+      "5min": {
+        "persistence": 2.16,
+        "road_average_train": 2.541,
+        "same_slot_history_target_time": 5.007,
+        "time_of_day_train_hourly": 3.461,
+        "served:xgboost": 4.1
+      },
+      "15min": {
+        "persistence": 1.907,
+        "road_average_train": 2.371,
+        "same_slot_history_target_time": 4.728,
+        "time_of_day_train_hourly": 3.257,
+        "served:xgboost": 3.917
+      },
+      "30min": {
+        "persistence": 1.906,
+        "road_average_train": 2.141,
+        "same_slot_history_target_time": 4.272,
+        "time_of_day_train_hourly": 2.974,
+        "served:xgboost": 3.736
+      }
+    }
+  },
+  "runtime_s": 384.1
+}
