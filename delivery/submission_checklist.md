@@ -28,6 +28,7 @@ Nothing has been submitted externally. Submission itself is done by the team.
 | 19 | Judge Q&A | `delivery/judge_qa.md` | Done |
 | 20 | Submission checklist | this file | Done |
 | 21 | Final project completion report | `docs/final_project_completion_report.md` | Done |
+| 22 | Complete project guide (PDF, 29 pages) | `delivery/TransitIQ_Project_Guide.pdf` | Done |
 
 ## 2. Before the freeze (team)
 
