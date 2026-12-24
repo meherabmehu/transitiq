@@ -34,6 +34,12 @@ from app.routing.graph import RoutingGraph
 
 RESULTS_DIR = Path("experiments/phase2b/results")
 ML_RESULTS_DIR = Path("ml/evaluation/results")
+HARDENING_RESULTS_DIR = Path("experiments/phase2b/hardening/results")
+ENGINEERING_RESULTS_DIR = Path("backend/docs/results")
+# API folder name -> repository folder (read-only, stored results only)
+ARTIFACT_FOLDERS = {"experiments": RESULTS_DIR, "ml": ML_RESULTS_DIR,
+                    "hardening": HARDENING_RESULTS_DIR, "engineering": ENGINEERING_RESULTS_DIR}
+CSV_MAX_ROWS = 5000
 
 
 def _num(v: Any) -> Any:
@@ -414,20 +420,22 @@ class EvaluationServiceImpl:
 
     def artifacts(self) -> dict[str, Any]:
         out: dict[str, Any] = {}
-        for d in (RESULTS_DIR, ML_RESULTS_DIR):
+        for d in ARTIFACT_FOLDERS.values():
             p = self.ctx.repo_root / d
             out[d.as_posix()] = sorted(x.name for x in p.iterdir() if x.is_file()) if p.is_dir() else []
         return out
 
     def artifact(self, folder: str, name: str) -> Any:
-        base = {"experiments": RESULTS_DIR, "ml": ML_RESULTS_DIR}.get(folder)
-        if base is None or "/" in name or "\\" in name or ".." in name or not name.endswith(".json"):
+        base = ARTIFACT_FOLDERS.get(folder)
+        if base is None or "/" in name or "\\" in name or ".." in name or not name.endswith((".json", ".csv")):
             raise AppError(422, "VALIDATION_ERROR", "invalid artifact", {"folder": folder, "name": name})
         p = self.ctx.repo_root / base / name
         if not p.is_file():
             raise AppError(404, "NOT_FOUND", "unknown artifact", {"name": name})
         if p.stat().st_size > 5_000_000:
             raise AppError(422, "VALIDATION_ERROR", "artifact too large for the API", {"name": name})
+        if name.endswith(".csv"):
+            return _csv_artifact(p, f"{base.as_posix()}/{name}")
         return json.loads(p.read_text(encoding="utf-8"))
 
     def submit(self, request: ExperimentCreate, actor: str) -> ExperimentStatus:
@@ -440,6 +448,16 @@ class EvaluationServiceImpl:
         from app.core.errors import ServiceNotImplementedError
 
         raise ServiceNotImplementedError(self.info.name, "experiments run from the CLI", "get")
+
+
+def _csv_artifact(path: Path, source: str) -> dict[str, Any]:
+    """A stored CSV result as JSON rows (numbers typed, NaN as null), capped at CSV_MAX_ROWS."""
+    frame = pd.read_csv(path)
+    truncated = len(frame) > CSV_MAX_ROWS
+    frame = frame.head(CSV_MAX_ROWS)
+    rows = json.loads(frame.to_json(orient="records", double_precision=6))
+    return {"source": source, "columns": list(frame.columns), "n_rows": len(rows), "truncated": truncated,
+            "rows": rows, "result_type": "stored_result"}
 
 
 def build_analytics_services(ctx: DatasetContext, graph: RoutingGraph, runtime: Any) -> list[Any]:

@@ -437,10 +437,10 @@ def get_artifacts(service: Annotated[Any, Depends(get_evaluation_service)]) -> d
 
 
 @analytics_router.get("/evaluation/artifacts/{folder}/{name}", responses=PUBLIC,
-                      summary="One stored result file (JSON)")
+                      summary="One stored result file (JSON; CSV results are returned as JSON rows)")
 def get_artifact(
-    folder: Annotated[str, Path(pattern="^(experiments|ml)$")],
-    name: Annotated[str, Path(pattern=r"^[A-Za-z0-9_.-]{1,100}\.json$")],
+    folder: Annotated[str, Path(pattern="^(experiments|hardening|engineering|ml)$")],
+    name: Annotated[str, Path(pattern=r"^[A-Za-z0-9_.-]{1,100}\.(json|csv)$")],
     service: Annotated[Any, Depends(get_evaluation_service)],
 ) -> Any:
     return _op(service, "artifact")(folder, name)

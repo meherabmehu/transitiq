@@ -88,3 +88,21 @@ def test_csv_exports(client, name):
 
 def test_unknown_export_is_rejected(client):
     assert client.get("/api/v1/analytics/export/secrets.csv").status_code == 422
+
+
+def test_artifacts_cover_hardening_and_engineering_results(client):
+    listing = client.get("/api/v1/evaluation/artifacts").json()
+    assert "experiments/phase2b/hardening/results" in listing
+    assert "backend/docs/results" in listing
+    summary = client.get("/api/v1/evaluation/artifacts/hardening/diversion_study_summary.csv")
+    assert summary.status_code == 200
+    body = summary.json()
+    assert body["n_rows"] == len(body["rows"]) > 0 and body["columns"]
+    assert client.get("/api/v1/evaluation/artifacts/engineering/load_test.json").status_code == 200
+
+
+def test_artifact_paths_are_confined(client):
+    assert client.get("/api/v1/evaluation/artifacts/secrets/x.json").status_code == 422
+    assert client.get("/api/v1/evaluation/artifacts/ml/..%2F..%2Fconfig.json").status_code in (404, 422)
+    assert client.get("/api/v1/evaluation/artifacts/ml/run.log").status_code == 422
+    assert client.get("/api/v1/evaluation/artifacts/ml/absent.json").status_code == 404

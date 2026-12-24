@@ -8,7 +8,7 @@ import { cx } from "./ui";
  * Shows children only to the roles that the backend accepts for the action. Others see why the
  * control is missing. This is presentation only: the server authorises every request.
  */
-export function RequireRole({ role, children, action, className }: { role: Role | Role[]; children: ReactNode; action: string; className?: string }) {
+export function RequireRole({ role, children, action, className }: { role: Role | Role[]; children?: ReactNode; action: string; className?: string }) {
   const auth = useAuth();
   if (auth.can(role)) return <>{children}</>;
   const roles = (Array.isArray(role) ? role : [role]).filter((r) => r !== "admin");
