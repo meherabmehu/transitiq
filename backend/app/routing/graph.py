@@ -14,6 +14,9 @@ Hard constraints (never relaxed by a cost):
 * closed edges (excluded from the search, not penalised),
 * valid endpoints and continuous connectivity (checked by :meth:`RoutingGraph.validate`).
 
+Routes are **edge-simple** (no road is used twice). A junction may be passed twice only when
+that is the cheapest legal way, e.g. around a block instead of a penalised U-turn.
+
 Conservative policy for what OSM does not cover: OSM has no U-turn data for the simulated
 network, so U-turn movements are allowed but carry a choice penalty
 (:data:`U_TURN_PENALTY_S`, not part of the ETA) and are flagged in every route that uses
@@ -160,7 +163,7 @@ class RoutingGraph:
                  banned_moves: set[tuple[int, int]] | frozenset = frozenset(),
                  banned_nodes: set[int] | frozenset[int] = frozenset(),
                  start_edges: list[int] | None = None) -> Route | None:
-        """Edge-based Dijkstra from node ``o_node`` to node ``d_node`` (node-simple path)."""
+        """Edge-based Dijkstra from node ``o_node`` to node ``d_node`` (edge-simple path)."""
         if o_node == d_node:
             return None
         starts = start_edges if start_edges is not None else self.out_edges.get(o_node, [])
@@ -192,9 +195,6 @@ class RoutingGraph:
                 while prev[path[-1]] != -1:
                     path.append(prev[path[-1]])
                 path.reverse()
-                nodes = [int(self.source[path[0]])] + [tgt[x] for x in path]
-                if len(nodes) != len(set(nodes)):  # loop: rare with positive weights, reject
-                    return None
                 return Route(tuple(path), c)
             for b, uturn in succ[a]:
                 wb = wl[b]
@@ -214,7 +214,7 @@ class RoutingGraph:
 
     def k_shortest(self, o_node: int, d_node: int, weight: np.ndarray, k: int, *,
                    banned_edges: frozenset[int] = frozenset(), max_candidates: int = 12) -> list[Route]:
-        """Yen's algorithm on the edge graph: loop-free, turn-legal, in increasing cost."""
+        """Yen's algorithm on the edge graph: edge-simple, turn-legal, in increasing cost."""
         first = self.shortest(o_node, d_node, weight, banned_edges=banned_edges)
         if first is None:
             return []
@@ -249,10 +249,7 @@ class RoutingGraph:
                 if spur is None:
                     continue
                 edges = root + spur.edges
-                if edges in seen:
-                    continue
-                nodes = [int(self.source[edges[0]])] + [int(self.target[x]) for x in edges]
-                if len(nodes) != len(set(nodes)):
+                if edges in seen or len(edges) != len(set(edges)):
                     continue
                 seen.add(edges)
                 heapq.heappush(cands, (self.cost(edges, weight), edges))
@@ -296,9 +293,8 @@ class RoutingGraph:
         for e in edges[1:-1]:
             if e in self.access_restricted:
                 problems.append(f"access-restricted road used as a through road: {self.road_id[e]}")
-        nodes = [int(self.source[edges[0]])] + [int(self.target[x]) for x in edges]
-        if len(nodes) != len(set(nodes)):
-            problems.append("route contains a loop")
+        if len(edges) != len(set(edges)):
+            problems.append("route repeats a road (loop)")
         return problems
 
     def u_turns(self, edges: tuple[int, ...] | list[int]) -> list[int]:

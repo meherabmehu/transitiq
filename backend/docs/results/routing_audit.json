@@ -1,0 +1,126 @@
+{
+ "od_pairs": 650,
+ "graph_build_s": 1.656,
+ "coverage": {
+  "edges": 517,
+  "nodes": 367,
+  "movements_allowed": 771,
+  "movements_prohibited_osm": 1,
+  "u_turn_movements": 101,
+  "access_restricted_edges": 0,
+  "turn_relations_mapped_to_sim": 1,
+  "turn_relations_unresolved": 16,
+  "u_turn_policy": "allowed with a 120 s choice penalty and flagged (no OSM U-turn data)",
+  "legal_coverage_note": "only OSM-mapped restrictions are enforced; not a complete record of Dhaka rules"
+ },
+ "free_flow": {
+  "routable_od_pairs": 650,
+  "unroutable_od_pairs": 0,
+  "routes_with_violations": 0,
+  "routes_using_u_turn": 0,
+  "alternatives_per_od": {
+   "1": 192,
+   "2": 285,
+   "3": 138,
+   "4": 35
+  },
+  "single_route_od_pairs": 192,
+  "mean_routes_per_od": 2.025,
+  "overlap_vs_first": {
+   "median": 0.645,
+   "p90": 0.78,
+   "max": 0.8
+  },
+  "cost_ratio_vs_first": {
+   "median": 1.215,
+   "p90": 1.463,
+   "max": 1.596
+  },
+  "latency_ms": {
+   "dijkstra_p50": 0.825,
+   "dijkstra_p95": 1.623,
+   "yen7_p50": 46.032,
+   "yen7_p95": 107.408
+  }
+ },
+ "replay_state": {
+  "routable_od_pairs": 650,
+  "unroutable_od_pairs": 0,
+  "routes_with_violations": 0,
+  "routes_using_u_turn": 0,
+  "alternatives_per_od": {
+   "1": 158,
+   "2": 257,
+   "3": 145,
+   "4": 90
+  },
+  "single_route_od_pairs": 158,
+  "mean_routes_per_od": 2.257,
+  "overlap_vs_first": {
+   "median": 0.634,
+   "p90": 0.78,
+   "max": 0.8
+  },
+  "cost_ratio_vs_first": {
+   "median": 1.17,
+   "p90": 1.429,
+   "max": 1.598
+  },
+  "latency_ms": {
+   "dijkstra_p50": 0.835,
+   "dijkstra_p95": 1.547,
+   "yen7_p50": 45.346,
+   "yen7_p95": 105.971
+  }
+ },
+ "generator_candidate_paths": {
+  "total": 1680,
+  "with_violations": 6,
+  "details": [
+   {
+    "path_id": 809,
+    "problems": [
+     "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0"
+    ]
+   },
+   {
+    "path_id": 819,
+    "problems": [
+     "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0"
+    ]
+   },
+   {
+    "path_id": 854,
+    "problems": [
+     "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0"
+    ]
+   },
+   {
+    "path_id": 948,
+    "problems": [
+     "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0"
+    ]
+   },
+   {
+    "path_id": 1643,
+    "problems": [
+     "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0"
+    ]
+   },
+   {
+    "path_id": 1652,
+    "problems": [
+     "prohibited turn 10013710126_10013710140_0 -> 10013710140_1574357018_0"
+    ]
+   }
+  ]
+ },
+ "engine_plan_strategy_F_ms": {
+  "n": 200,
+  "p50": 55.316,
+  "p95": 120.684,
+  "max": 167.847,
+  "note": "cold candidate cache; one process; no prediction service attached"
+ },
+ "replay_interval": "2026-09-28T08:00:00+06:00"
+}
