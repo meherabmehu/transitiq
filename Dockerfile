@@ -11,7 +11,8 @@
 #
 # Why the repository root is the build context: the backend imports the canonical engine
 # (scripts/generation, scripts/diagnostics/sim_harness.py) and reads config/ and the
-# committed datasets/ relative to the project root. The large local-only Parquet files
+# committed datasets/ relative to the project root. Phase 2B impact jobs also use
+# experiments/phase2b. The large local-only Parquet files
 # (gitignored, ~360 MB) are NOT baked into the image; mount them read-only as above.
 # One uvicorn worker only: rate limiter, metrics, event bus and WebSocket registry are
 # process-local (backend/docs/security_reliability_report.md, section 6).
@@ -35,8 +36,9 @@ WORKDIR /app
 # (development-only tools removed: osmnx downloads, matplotlib, requests, pytest).
 COPY backend/requirements.txt backend/requirements.txt
 COPY requirements.txt requirements-root.txt
-RUN grep -vE '^(osmnx|matplotlib|requests|pytest)==' requirements-root.txt > requirements-runtime.txt \
-    && pip install -r backend/requirements.txt -r requirements-runtime.txt \
+RUN grep -vE '^(osmnx|matplotlib|requests|pytest|xgboost)==' requirements-root.txt > requirements-runtime.txt \
+    && pip --isolated install -r backend/requirements.txt -r requirements-runtime.txt \
+    && pip --isolated install xgboost-cpu==3.5.0 \
     && rm requirements-root.txt
 
 RUN groupadd --system --gid 10001 transitiq \
@@ -44,6 +46,7 @@ RUN groupadd --system --gid 10001 transitiq \
 
 COPY config/ config/
 COPY scripts/ scripts/
+COPY experiments/phase2b/ experiments/phase2b/
 COPY ml/ ml/
 COPY models/ models/
 COPY datasets/ datasets/
