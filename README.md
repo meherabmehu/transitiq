@@ -2,7 +2,35 @@
 
 **Predictive Urban Mobility Intelligence and Dynamic Traffic Optimization System.** Our entry to YSSE Innovation 1.0 (Inter-Wing Hackathon 2026), Problem 05 Smart Mobility, with Dhaka, Bangladesh as the study area.
 
-> **Current status: the data foundation (Phases 1–1.6) and the backend (Phases 2A and 2B) are implemented.** The backend includes the FastAPI service, turn-aware routing, strategies A–F, emergency routing E1–E3, congestion prediction, alerts, incidents, the digital twin, network-impact analysis, analytics and paired experiments. The **frontend is not started** and is on hold. Phase 2B status and limits: [docs/phase_2b_completion_report.md](docs/phase_2b_completion_report.md) and [docs/phase_2b_hardening_completion_report.md](docs/phase_2b_hardening_completion_report.md). All traffic data in this repository is **synthetic**. Road network, facilities, restrictions and signal tags are real OpenStreetMap data; DhaTraX is the only real traffic measurement, used for calibration.
+> **Status (25 December 2026): complete prototype.** The data foundation (Phases 1–1.6), the backend (Phases 2A and 2B) and the eight-page web application (Phases 3–4) are implemented, tested and integrated. It runs from one command or as a Docker image. **There is no public deployment.** All traffic data in this repository is **synthetic**. The road network, facilities, restrictions and signal tags are real OpenStreetMap data; DhaTraX is the only real traffic measurement, used for calibration. Final status and evidence: [docs/final_project_completion_report.md](docs/final_project_completion_report.md).
+
+![Command Center](docs/screenshots/desktop/01-command-center.png)
+
+## Quick start
+
+```bash
+python -m venv .venv && .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt -r backend/requirements.txt
+python scripts/prepare_data.py --version v2.1 --seed 42  # once: rebuilds the local-only traffic tables (~50 min)
+python scripts/start_demo.py --build                     # builds the web app (needs Node.js), then serves http://127.0.0.1:8900
+```
+
+Read-only pages need no sign-in. Operator tokens for the demonstration are created in `backend/var/demo_tokens.txt` (git-ignored). Guides: [user and operator guide](docs/user_guide.md) · [deployment guide](docs/deployment_guide.md) (includes Docker) · [offline demonstration guide](docs/offline_demo_guide.md).
+
+## The eight pages
+
+| Page | What it answers |
+|---|---|
+| Command Center | What is the network like now, and what needs attention? |
+| Traffic Forecast | Where will congestion be in 5, 15 or 30 minutes, and how sure is that? |
+| Incidents | Record accidents, works and closures; routing and alerts react immediately |
+| Route Planner | Compare routes for a trip: fastest, balanced or cooperative (with a 15 % fairness cap) |
+| Emergency Response | Which hospitals are reachable fastest by road, and what does signal priority gain and cost? |
+| Network Impact Lab | Does diverting traffic around an incident help the whole network? |
+| Digital Twin | Today's routing against TransitIQ under identical simulated conditions |
+| Analytics & Research | The evidence, research answers, negative results and limits |
+
+Screenshots of every page at desktop, tablet and phone sizes: [docs/screenshots/](docs/screenshots/).
 
 ## Problem
 
@@ -19,7 +47,7 @@ Navigation apps optimise each trip on its own. When many drivers get the same "b
 
 Details: [plan.md](plan.md) (master plan), [docs/algorithms.md](docs/algorithms.md), [docs/architecture.md](docs/architecture.md).
 
-## What exists now (Phases 1, 1.5 and 1.6)
+## What exists
 
 | Component | State |
 |---|---|
@@ -36,7 +64,7 @@ Details: [plan.md](plan.md) (master plan), [docs/algorithms.md](docs/algorithms.
 | Backend API (`backend/`): network, traffic replay, prediction, alerts, routing A–F, emergency E1–E3, incidents, digital twin and paired comparisons, network impact, analytics, WebSocket | Implemented (Phases 2A/2B); see [backend/README.md](backend/README.md) |
 | Congestion prediction models (`ml/`, `models/`): XGBoost 5/15/30 min, onset classifier, conformal intervals, leakage and integrity guards | Implemented; synthetic evaluation only |
 | Paired experiments (`experiments/phase2b/`): strategies A–F, adoption, prediction error, fairness, 70 diversion pairs, emergency E1–E3 | Implemented; results in `experiments/phase2b/results/` |
-| Frontend (8 pages) | Not started (on hold); integration guide in [docs/frontend_integration/](docs/frontend_integration/README.md) |
+| Web application (`frontend/`): 8 pages, MapLibre map with an offline street layer, operator sign-in, live updates | Implemented (Phases 3–4); see [frontend/README.md](frontend/README.md) |
 
 ## Architecture overview
 
@@ -44,7 +72,7 @@ A modular monolith: a FastAPI backend (network, traffic state, prediction, routi
 
 ## Technology stack
 
-Python 3.12, OSMnx, NetworkX, GeoPandas, Shapely, pyproj, pandas, NumPy, SciPy, PyArrow, scikit-learn, XGBoost, pytest (pinned in [requirements.txt](requirements.txt)). Planned: FastAPI, Pydantic, React, TypeScript, Vite, Tailwind CSS, MapLibre GL JS, Recharts, SQLite, Locust.
+**Data and models:** Python 3.12, OSMnx, NetworkX, GeoPandas, Shapely, pyproj, pandas, NumPy, SciPy, PyArrow, scikit-learn, XGBoost (pinned in [requirements.txt](requirements.txt)). **Backend:** FastAPI, Pydantic, SQLAlchemy + Alembic (SQLite), uvicorn ([backend/requirements.txt](backend/requirements.txt)). **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, MapLibre GL JS, Recharts ([frontend/package.json](frontend/package.json)). **Testing:** pytest, Vitest, Testing Library, Playwright.
 
 ## Repository structure
 
@@ -54,8 +82,11 @@ scripts/       download, preprocessing, generation, validation, diagnostics; ent
                prepare_supplementary_data.py, prepare_scenarios.py, validate_datasets.py, prepare_phase_1_6.py
 datasets/      raw, processed, synthetic (V1; V2 in synthetic/v2; V2.1 in synthetic/v2_1), supplementary, derived, scenarios,
                samples, validation, calibration, manifests, dataset_registry.json (see datasets/README.md)
-simulation/    Phase 1 scenario definitions (engine in Phase 3)
-backend/ ml/ frontend/ experiments/ notebooks/   placeholders for later phases
+simulation/    Phase 1 scenario definitions
+backend/       FastAPI service (API, routing, prediction, twin, impact, incidents, WebSocket) and its tests
+ml/ models/    congestion prediction training, evaluation and frozen model artifacts
+frontend/      React web application (8 pages), unit and end-to-end tests
+experiments/   Phase 2B paired experiments and hardening studies with stored results
 docs/          research, architecture, algorithms, evaluation, API, audits, ML readiness, handoff
 tests/         pytest suite
 ```
@@ -102,6 +133,8 @@ cd backend && ../.venv/Scripts/python.exe -m pytest -q   # backend suite (API, r
 python scripts/validate_datasets.py --version v2.1    # V2.1: 47 checks -> datasets/validation/v2_1/quality_report.md
 python scripts/validate_datasets.py --version v2      # V2: 47 checks
 python scripts/validate_datasets.py --version v1      # V1: 49 checks
+cd frontend && npm run lint && npm test && npm run build   # frontend lint, unit tests, production build
+E2E_BROWSER_CHANNEL=msedge npm run e2e                # end-to-end (needs the running app; see frontend/README.md)
 ```
 
 ## Dataset sources
@@ -130,10 +163,14 @@ See [docs/dataset_sources.md](docs/dataset_sources.md) and [docs/data_dictionary
 * **Estimated attributes.** Lanes (22 % of simulation edges), free-flow speeds, capacities, 51 of 73 controlled approaches and all signal timings are estimated.
 * **Mixed traffic.** It is represented by an average vehicle. OSM turn restrictions are sparse.
 * **Scope of results.** Forecasting, routing, optimisation and emergency results are valid for the simulated environment only. See the Phase 2B reports for model-specific limits (signal-jitter robustness, ETA bias, scenario coverage).
+* **Scalability.** One server process. On the development laptop, throughput peaks at 16.3 requests/s with 50 clients and falls to 8.4 with 100 ([performance investigation](backend/docs/performance_investigation.md)). Capacity at scale is not demonstrated.
+* **Simulated control.** Emergency signal priority is simulated; TransitIQ does not control real signals.
 
 Full list: [docs/dataset_limitations.md](docs/dataset_limitations.md), [docs/dataset_v1_v2_v2_1_comparison.md](docs/dataset_v1_v2_v2_1_comparison.md) and [plan.md §22](plan.md).
 
 ## Documentation
+
+Final: [completion report](docs/final_project_completion_report.md) · [requirements traceability](docs/requirements_traceability.md) · [user guide](docs/user_guide.md) · [deployment](docs/deployment_guide.md) · [offline demo](docs/offline_demo_guide.md) · [performance investigation](backend/docs/performance_investigation.md) · [presentation and judge materials](delivery/)
 
 [plan.md](plan.md) · [research](docs/research.md) · [architecture](docs/architecture.md) · [algorithms](docs/algorithms.md) · [evaluation design](docs/evaluation.md) · [API specification](docs/api_specification.md) · [requirements traceability](docs/requirements_traceability.md) · [dataset sources](docs/dataset_sources.md) · [data dictionary](docs/data_dictionary.md) · [assumptions](docs/assumptions.md) · [competition compliance](docs/competition_compliance.md) · [development roadmap](docs/development_roadmap.md) · [quality report V1](datasets/validation/quality_report.md) · [quality report V2](datasets/validation/v2/quality_report.md)
 

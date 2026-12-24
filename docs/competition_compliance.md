@@ -1,6 +1,6 @@
 # Competition Compliance and Disclosure
 
-Competition: YSSE Innovation 1.0, Problem 05 Smart Mobility (TransitIQ). Status as of 2026-12-24 (end of Phase 1.6).
+Competition: YSSE Innovation 1.0, Problem 05 Smart Mobility (TransitIQ). Status as of 2026-12-25 (end of Phase 4: complete prototype).
 
 ## 1. Libraries (pinned in `requirements.txt`)
 
@@ -22,7 +22,33 @@ Competition: YSSE Innovation 1.0, Problem 05 Smart Mobility (TransitIQ). Status 
 | requests | 2.34.2 | Apache-2.0 | Downloads |
 | pytest | 9.2.0 | MIT | Tests |
 
-Planned for later phases (not yet installed): FastAPI (MIT), Uvicorn (BSD-3), React (MIT), MapLibre GL JS (BSD-3), Recharts (MIT), Locust (MIT). All are free; no paid services or API keys are used.
+### Backend (pinned in `backend/requirements.txt`)
+
+| Library | Version | License | Use |
+|---|---|---|---|
+| FastAPI | 0.168.4 | MIT | HTTP API |
+| Starlette | 1.11.2 | BSD-3-Clause | ASGI toolkit, static files |
+| Pydantic / pydantic-settings | 2.14.4 / 2.16.4 | MIT | Validation, settings |
+| Uvicorn | 0.58.0 | BSD-3-Clause | ASGI server |
+| websockets | 17.4 | BSD-3-Clause | WebSocket transport |
+| SQLAlchemy / Alembic | 2.1.10 / 1.20.1 | MIT | Incident store, migrations |
+
+### Frontend (locked in `frontend/package-lock.json`)
+
+| Library | Version | License | Use |
+|---|---|---|---|
+| React / React DOM | 19.3.1 | MIT | User interface |
+| React Router | 7.18.8 | MIT | Pages |
+| TanStack Query | 5.108.9 | MIT | Data fetching and caching |
+| MapLibre GL JS | 5.24.2 | BSD-3-Clause | Map rendering |
+| Recharts | 3.11.3 | MIT | Charts |
+| lucide-react | 1.96.0 | ISC | Icons |
+| clsx | 2.1.1 | MIT | Class names |
+| Tailwind CSS | 4.3.5 | MIT | Styling |
+| Vite / TypeScript | 7.3.8 / 5.9.3 | MIT / Apache-2.0 | Build and type checking |
+| Vitest / Testing Library / Playwright / ESLint | 3.2.7 / — / 1.66.1 / 9.39.5 | MIT / MIT / Apache-2.0 / MIT | Tests and lint (development only) |
+
+All libraries are free and open source. No paid services, API keys or commercial map or traffic APIs are used. The optional map background loads tiles from `tile.openstreetmap.org` under the OSM tile usage policy, with attribution shown on the map. The application works without them, using a bundled street layer derived from OSM data (ODbL).
 
 ## 2. Datasets
 
@@ -43,21 +69,26 @@ All traffic flows, speeds, queues, incidents, OD demand and weather in `datasets
 
 ## 4. AI assistance disclosure
 
-The team used an AI coding assistant during Phase 1 to help with literature search, script drafting and documentation. Team members reviewed, ran and validated all code and data. We verified every citation in [research.md](research.md) against Crossref/DataCite or the publisher page; none were taken unverified from model output. Design decisions are recorded in section 6.
+The team used an AI coding assistant throughout the project (Phases 1–4): for literature search, data-pipeline and backend code, experiments, the web application, tests, documentation and the presentation materials. The team directed the work and set the requirements, and is responsible for reviewing it.
 
-## 5. Implemented vs simulated vs planned (after Phase 1.6)
+The assistant is not credited as an author or co-author in the Git history; this section is the disclosure of its use. Every reported number comes from code run in this repository: test counts, experiment results and load-test figures are in committed result files and reports, and none were written in by hand. Every citation in [research.md](research.md) was checked against Crossref/DataCite or the publisher page; none was taken unverified from model output. Design decisions are recorded in section 7.
+
+## 5. Implemented vs simulated vs deferred (final)
 
 | Item | State |
 |---|---|
-| OSM collection, processing, attribute estimation, stable ids | Implemented |
-| Synthetic demand, queue model (V1, V2, V2.1), incidents, weather, observation noise | Implemented (simulation) |
-| Supplementary OSM data (hospitals, facilities, restrictions, signals) and Open-Meteo weather | Implemented (collected and mapped) |
-| Derived network data (adjacency, dependencies, criticality, alternatives, OD connectivity, bottlenecks) | Implemented |
-| Scenario library S01-S20, incident library, emergency requests, congestion events and alert targets | Implemented (data only) |
-| Leakage-safe features, operational / simulator feature manifests, chronological split, frozen baselines | Implemented |
-| Validation, manifests with SHA-256, dataset registry, regression tests | Implemented |
-| Network-impact pilot and passive emergency probe pilot | Implemented as **data pilots**, not strategy evaluations |
-| Forecasting models, routing coordinator, alerts service, API, frontend, experiments | **Planned** (Phase 2 onwards) |
+| OSM collection, processing, attribute estimation, stable ids; supplementary OSM data and Open-Meteo weather | Implemented (real geographic data) |
+| Synthetic demand, queue model (V1, V2, V2.1), incidents, weather, observation noise | Implemented (**simulation**) |
+| Derived network data, scenario library S01–S20, incident library, emergency requests, congestion events | Implemented (derived / synthetic) |
+| Congestion forecasting (XGBoost 5/15/30 min) with conformal ranges, alerts | Implemented; evaluated on synthetic data only |
+| Turn-aware routing, strategies A–F, fairness cap, emergency routing E1–E3 | Implemented; evaluated in simulation |
+| Emergency signal priority (E3) | **Simulated only**: no connection to real signals |
+| Digital twin, paired comparisons, diversion what-ifs, adaptive diversion | Implemented (**simulation**) |
+| FastAPI backend, WebSocket, authentication and roles, Docker image | Implemented and verified locally |
+| Eight-page web application | Implemented and verified locally (unit and end-to-end tests) |
+| Public deployment | **Not done** |
+| Mixed-vehicle simulation (F22), environmental impact (F23), public transport (F24) | **Deferred** |
+| Mixed-data ML retraining, volume-delay sensitivity runs | **Not run** (defined in the experiment matrix) |
 
 ## 6. Known limitations
 
