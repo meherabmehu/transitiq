@@ -3,9 +3,9 @@
 **Predictive Urban Mobility Intelligence and Dynamic Traffic Optimization System**
 *Predict Congestion. Optimize Mobility. Transform Cities.*
 
-YSSE Innovation 1.0, Inter-Wing Hackathon 2026, Problem 05 (Smart Mobility). Study area: Dhaka, Bangladesh. Plan version: end of Phase 1, 24 December 2026 (Asia/Dhaka).
+YSSE Innovation 1.0, Inter-Wing Hackathon 2026, Problem 05 (Smart Mobility). Study area: Dhaka, Bangladesh. Plan version: end of Phase 1.5 (dataset audit and V2 dataset), 24 December 2026 (Asia/Dhaka).
 
-> **Status in one line.** Phase 1 (research, data foundation, validation, documentation) is complete and verified. The application itself (API, routing coordinator, ML model, frontend, experiments) is **not implemented yet**. Every traffic value in this repository is **synthetic**. Road geometry is real OpenStreetMap data.
+> **Status in one line.** Phase 1 (research, data foundation, validation, documentation) and Phase 1.5 (dataset audit, gridlock diagnosis, calibrated V2 dataset) are complete. See §63 for the Phase 1.5 findings, which revise parts of §20, §24 and §55. The application itself (API, routing coordinator, ML model, frontend, experiments) is **not implemented yet**. Every traffic value in this repository is **synthetic**. Road geometry is real OpenStreetMap data.
 
 Supporting documents: [research](docs/research.md) · [architecture](docs/architecture.md) · [algorithms](docs/algorithms.md) · [evaluation](docs/evaluation.md) · [API](docs/api_specification.md) · [traceability](docs/requirements_traceability.md) · [dataset sources](docs/dataset_sources.md) · [data dictionary](docs/data_dictionary.md) · [assumptions](docs/assumptions.md) · [compliance](docs/competition_compliance.md) · [roadmap](docs/development_roadmap.md) · [quality report](datasets/validation/quality_report.md)
 
@@ -238,6 +238,8 @@ Real where possible, synthetic where necessary, labelled everywhere:
 | `synthetic/candidate_paths.parquet` | 1,680 x 7 | 0.2 MB | Derived | Yes |
 | `synthetic/traffic_features.parquet` | 4,466,880 x 31 | 145.2 MB | Derived | No (rebuilt) |
 | `synthetic/traffic_targets.parquet` | 4,466,880 x 7 | 45.2 MB | Derived | No (rebuilt) |
+
+*Phase 1.5 note:* these are the V1 figures. The V2 dataset and the audit that revised them are in §63.
 
 Measured generator outcomes (seed 42, 1-30 Sep 2026 synthetic calendar): 3,633,673 trips generated; 0.083 % diverted by gridlock release; 1,510 unserved at the end; 88 incidents; 6 demand events; 9 rain days; observation missing rate 1.56 %. Congestion level shares: level 0 97.8 %, level 3 1.85 %. Weekday 08-11 median speed 33.7 km/h. Checksums: [dataset_manifest.json](datasets/validation/dataset_manifest.json).
 
@@ -522,6 +524,8 @@ The final submission is acceptable when: (1) the demo flow in §58 runs end to e
 
 ## 55. Known limitations
 
+*Phase 1.5 note:* the list below describes V1. The current limitations of the recommended V2 dataset are in §63.7 and [docs/dataset_limitations.md](docs/dataset_limitations.md).
+
 * Synthetic traffic is milder than real Dhaka: long-link speeds stay near free flow (weekday 08-11 median 33.7 km/h; DhaTraX daytime median 11.4 km/h). Calibration selected the highest *feasible* demand (145,000 trips caused > 3 % gridlock diversion).
 * Attributes are class-based estimates (all capacities, all free-flow speeds, 22 % of sim-network lanes).
 * No turn restrictions, signals, mixed-vehicle PCUs, buses, rickshaws or pedestrians.
@@ -644,3 +648,115 @@ Phase 2 order:
 5. Tests: TestClient contract tests; closed-edge exclusion test; coordinate and road-id validation tests.
 6. In parallel: Phase 3 (wrap `QueueModel.run_interval` as a step-able engine with deterministic reset) and Phase 4 (train baselines and XGBoost on `split_manifest.json`).
 7. Do not change Phase 1 data or validation thresholds to suit later results; regenerate with `python scripts/prepare_data.py --seed 42` if the local parquet files are missing.
+
+## 63. Phase 1.5: dataset audit, calibration and V2 dataset
+
+Plan and status: [docs/phase_1_5_plan.md](docs/phase_1_5_plan.md). Completion report with the readiness assessment and the acceptance checklist: [docs/phase_1_5_completion_report.md](docs/phase_1_5_completion_report.md).
+
+### 63.1 Actual Phase 1 findings (independent audit of V1)
+
+* Structure: 4,466,880 rows x 37 columns, 0 duplicate (timestamp, road) pairs, complete 517 x 8,640 grid. All 39 V1 files still match their Phase 1 checksums ([audit](docs/audits/phase1_dataset_audit.md)).
+* Sensor speeds: median 34.2 km/h, median speed ratio 0.995, congestion level 97.8 % free. The hourly median varies by only 0.6 km/h, and incidents have no visible effect.
+* Network: 517 edges, 54.0 km, strongly connected. 180 edges are shorter than 25 m, there are 16 OSM signal nodes, and lanes are imputed on 22 % of edges. 65 edges disconnect zone pairs when closed. 119 of 650 OD pairs have a single candidate path ([network audit](docs/audits/road_network_audit.md)).
+* DhaTraX: 3 signalized approaches on 3 single days. The comparable measure is the space-mean speed q/k, with a median of 5.95 km/h. The 11.4 km/h value used in Phase 1 is a spot speed and is not comparable ([verification](docs/audits/dhatrax_verification.md)).
+* Features: no temporal leakage. Two targets are derived from the speed target. The queue feature is privileged, being the exact simulator queue. In V1, a road's constant free-flow speed predicts the 15-min target almost as well as persistence ([leakage audit](docs/audits/feature_leakage_audit.md)).
+
+### 63.2 Confirmed issues
+
+1. **V1 congestion was a numerical artefact** ([root cause](docs/audits/gridlock_root_cause.md)).
+   * The V1 engine ignored the time vehicles were held between 30 s updates.
+   * As a result, the network space-mean speed was 8.6 km/h while the sensor layer reported 34 km/h.
+   * Results also depended on the timestep: 2.7 km/h at 60 s, 15.3 km/h at 5 s.
+   * The engine deleted 2,217 vehicles in 30 days and left 8 of 30 days unrecovered at midnight.
+   * With the same capacities and demand, the V2 engine runs at 32.4 km/h.
+2. No intersection delay was modelled.
+3. Sub-25 m edges had storage and update latency.
+4. The congestion label was almost constant.
+5. The DhaTraX comparison used non-comparable quantities.
+
+### 63.3 Corrected issues
+
+* **V2 engine** (`scripts/generation/queue_model_v2.py`):
+  * 10 s substeps and ring-buffer running time
+  * junction connectors with zero storage
+  * fixed-time signals on 22 OSM-signalized and 51 inferred approaches
+  * Little's-law travel time, split into running time, signal delay and queue delay
+  * stuck-vehicle forcing instead of deletion
+* **Separate ground truth:** `true_*` columns, which are never used as features.
+* **Labels and features:** five-class congestion label for observed and true speed, plus an observation-age feature.
+* **Tests:** 16 engine regression tests and 7 dataset tests. The V1 generator path is unchanged.
+
+### 63.4 Calibration methodology
+
+* **Target:** DhaTraX space-mean speed and flow on comparable simulated approaches (signalized trunk/primary, ≥ 40 m, weekday 07-19).
+* **Score:** |Δ median| ÷ IQR for speed and for flow, plus the speed Wasserstein distance ÷ IQR.
+* **Feasibility rule**, fixed before the runs: ≤ 1 % of trips unfinished at midnight.
+* **Search:** 27 staged runs over demand, signal cycle, green scale and saturation flow; 3 seeds; leave-one-site-out checks.
+* **Selected:** demand 0.5x (65,000 base trips/day), cycle 240 s, green 1.0, saturation 1.0. Score 3.15 (sd 0.03).
+* **Unresolved flow gap:** simulated approach flow is about 270 veh/h against 1,776 observed.
+
+Report: [docs/calibration_report.md](docs/calibration_report.md).
+
+### 63.5 Selected dataset version and road network
+
+* **V2 is recommended** for Phase 2, with the documented limitations.
+* **V1 stays reproducible** and is still the default of `prepare_data.py`.
+* **Commands:**
+  * `python scripts/prepare_data.py --version v2 --seed 42`
+  * `python scripts/prepare_data.py --version v1 --seed 42`
+* **Road network:** unchanged. It is the 517-edge, 54.0 km simulation subnetwork of the OSM graph.
+
+Comparison: [docs/dataset_v1_vs_v2.md](docs/dataset_v1_vs_v2.md).
+
+### 63.6 Final V2 dataset statistics (seed 42, 30 days)
+
+| item | value |
+|---|---|
+| historical traffic | 4,466,880 rows x 49 columns |
+| features / targets | 32 features + 2 keys / 7 targets + 2 keys |
+| trips | 1,816,967 generated, 1,815,938 completed, 152 unfinished at the end, 0 deleted |
+| comparable approach speed | median 7.5 km/h (DhaTraX 5.95; V1 35.5) |
+| comparable approach flow | median 264 veh/h (DhaTraX 1,776; V1 612) |
+| network space-mean speed 07-19 | 17.4 km/h (weekday 08-10: 16.8) |
+| congestion classes | free 67.7 %, light 9.7 %, moderate 7.8 %, heavy 6.5 %, severe 6.8 %, unknown 1.6 % |
+| recovery | every day; median 127.5 min after 19:00 |
+| validation | 47 checks, 0 failed |
+| tests | 41 passed |
+| generation time | 905 s |
+
+### 63.7 Remaining limitations
+
+* One observed source: 3 approaches on 3 days, with unvalidated camera measurements and no independent holdout.
+* Approach flows are 15 % of the observed level.
+* Signalized approaches are equally slow at night and at the peaks, because fixed-time signal delay dominates. The temporal signal for forecasting is therefore weak: hour features have |ρ| ≤ 0.004 with the 15-min target.
+* Demand is half of V1's. At V1's demand the signalized network gridlocks.
+* Capacities, free-flow speeds, 51 of 73 signal locations and all signal timings are estimated.
+* Mixed traffic is represented by an average vehicle.
+* The study area is a 54 km window.
+
+Full list: [docs/dataset_limitations.md](docs/dataset_limitations.md).
+
+### 63.8 Data requirements for later phases
+
+* **Backend (Phase 2):**
+  * Load `datasets/synthetic/v2/*` with `road_attributes_v2.parquet`, which gives control type and connector flag.
+  * Serve `congestion_class` and keep `true_*` columns internal.
+  * Rebuild the three local-only parquet files with the V2 command.
+* **ML (Phase 4):**
+  * Use `target_speed_15min` and `target_congestion_class_15min` as the primary targets.
+  * Report results with and without `queue_vehicles` and `capacity_utilization`.
+  * Exclude junction connectors from evaluation.
+  * Compare against the persistence baseline (test MAE 1.64 km/h) and the same-slot baseline (1.45 km/h).
+* **Routing and simulation (Phases 2-3):**
+  * Step the V2 engine, using `junctions` and `demand` from `config/data_pipeline_v2.yaml`.
+  * Keep demand at or below about 0.55x of V1's, because the network is bistable above it.
+  * Smoke-run the 12 scenario files on the V2 engine before use.
+
+### 63.9 Revised priorities
+
+1. Phase 2 may start only when explicitly authorised. It then follows §62, using V2 data.
+2. Before any claim about prediction quality, run the scenario smoke tests on V2 and agree on the evaluation subset that excludes connectors.
+3. If new observed data becomes available, it goes to calibration first:
+   * Counts or speeds at more sites, at night or on midblock roads.
+   * Signal timing plans, which would address the static signal delay and the flow gap.
+4. Mixed-traffic and turn-level modelling stay optional (P2) until observed class-specific data exists.

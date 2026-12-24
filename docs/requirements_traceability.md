@@ -26,7 +26,7 @@ Priority: P0 essential demo, P1 competitive, P2 advanced, P3 future. Status as o
 | F4 Working implementation | Prototype | Phases 2-7 | all | all | Tests | - | Live demo | P0 | Pending |
 | F5 Intelligent component | Coordinated marginal-cost routing + ML forecasts | Algorithmic | - | routing, ml | Experiments | TSTT, MAE | Side-by-side | P0 | Pending |
 | F6 Data validation | Sources, assumptions, limits | Manifest, quality report | all | datasets/validation | 49 checks | Pass rate | Slide | P0 | **Done** |
-| F7 Testing | Normal, edge, failure cases | pytest + validation + scenarios | - | tests | 18 tests passing | - | Slide | P0 | Phase 1 done; app tests pending |
+| F7 Testing | Normal, edge, failure cases | pytest + validation + scenarios | - | tests | 41 tests passing (Phase 1.5) | - | Slide | P0 | Phase 1 done; app tests pending |
 | F8 Evaluation | Measured evidence | Paired experiments | - | experiments | - | evaluation.md | Results | P0 | Designed (no results yet) |
 | F9 Security and reliability | Auth, validation, failure handling | Token auth, rate limits, fallbacks | - | backend | Failure-mode tests | - | Slide | P1 | Designed (plan.md §41-42) |
 | F10 Future scalability | Production path | PostGIS, Redis, streaming | - | docs | - | - | Slide | P1 | Documented |

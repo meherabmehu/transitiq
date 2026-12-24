@@ -164,7 +164,7 @@ flowchart LR
 | Backend | Python 3.12, FastAPI, Pydantic v2, Uvicorn, WebSocket | Planned; check versions in Phase 2 |
 | Frontend | React + TypeScript + Vite, Tailwind CSS, MapLibre GL JS, Recharts | Planned; check versions in Phase 6 |
 | Storage | Parquet (history), GeoJSON (map), GraphML (network), SQLite (runs, incidents, experiments) | Parquet/GeoJSON/GraphML in use |
-| Testing | pytest (18 tests passing), Locust (API load), Vitest / Playwright (frontend) | pytest in use |
+| Testing | pytest (41 tests passing after Phase 1.5), Locust (API load), Vitest / Playwright (frontend) | pytest in use |
 | Deployment | Local `uvicorn` + `vite preview`; Docker Compose optional | Planned |
 
 ## 11. Storage architecture
