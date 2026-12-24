@@ -133,7 +133,7 @@ function ReplayClockPill() {
   const { data, isError } = useReplayClock();
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-line bg-surface-2 px-2 py-1 text-[12px] text-ink-2"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] border border-line bg-surface-2 px-2 py-1 text-[12px] whitespace-nowrap text-ink-2"
       title="The replay clock of the synthetic V2.1 traffic history. It is not the real time in Dhaka."
     >
       <Clock3 className="size-3.5 text-ink-3" aria-hidden />
@@ -156,7 +156,12 @@ function AlertsButton() {
     >
       <Bell className="size-4" aria-hidden />
       <span className="num">{total}</span>
-      {urgent > 0 && <span className="num rounded-[3px] bg-bad px-1 text-[11px] font-semibold text-white">{urgent} critical</span>}
+      {urgent > 0 && (
+        <span className="num rounded-[3px] bg-bad px-1 text-[11px] font-semibold whitespace-nowrap text-white">
+          {urgent}
+          <span className="hidden sm:inline"> critical</span>
+        </span>
+      )}
     </Link>
   );
 }
@@ -199,8 +204,9 @@ function SignIn() {
   return (
     <>
       <span className="hidden text-[12px] text-ink-3 lg:inline">Viewing as public</span>
-      <Button size="sm" variant="secondary" icon={<LogIn className="size-3.5" aria-hidden />} onClick={() => setOpen(true)}>
-        Operator sign-in
+      <Button size="sm" variant="secondary" icon={<LogIn className="size-3.5" aria-hidden />} onClick={() => setOpen(true)} aria-label="Operator sign-in">
+        <span className="hidden sm:inline">Operator sign-in</span>
+        <span className="sm:hidden">Sign in</span>
       </Button>
       <Dialog
         open={open}
