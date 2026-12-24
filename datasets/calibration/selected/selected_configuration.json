@@ -1,0 +1,186 @@
+{
+  "selected_parameters": {
+    "demand": 0.5,
+    "green_scale": 1.0,
+    "sat_scale": 1.0,
+    "cycle_s": 240.0
+  },
+  "base_daily_trips": 65000.0,
+  "selection_rule": "lowest mean score over seeds 42-44 among feasible shortlisted configurations",
+  "shortlist": [
+    {
+      "demand": 0.5,
+      "green_scale": 1.0,
+      "sat_scale": 1.0,
+      "cycle_s": 240,
+      "score": 3.15260130105012,
+      "score_sd": 0.03130242785056875,
+      "feasible": true,
+      "n": 3
+    },
+    {
+      "demand": 0.5,
+      "green_scale": 0.9,
+      "sat_scale": 1.0,
+      "cycle_s": 180,
+      "score": 3.3866879840378297,
+      "score_sd": 0.030494090527788134,
+      "feasible": true,
+      "n": 3
+    }
+  ],
+  "three_day_check": {
+    "unfinished_share": 0.0008406415349266043,
+    "max_standstill_edges": 2,
+    "network_speed_kph_07_19": 16.937558978515412,
+    "score": 3.136666726198171,
+    "sim_speed_median": 7.46443521239854,
+    "sim_flow_median": 276.83837890625,
+    "overnight_recovery_no_standstill_03_05": true
+  },
+  "leave_one_site_out": {
+    "BM": {
+      "held_out_site": {
+        "sim_speed_median": 7.46443521239854,
+        "sim_speed_p25": 3.824078811045747,
+        "sim_speed_p75": 12.425028282280028,
+        "sim_flow_median": 276.83837890625,
+        "sim_flow_p25": 168.45876693725586,
+        "sim_flow_p75": 439.07450103759766,
+        "sim_density_median": 38.439064893042655,
+        "sim_edge_median_flow_p90": 547.400360107422,
+        "sim_edge_median_flow_max": 672.0,
+        "speed_median_diff": 1.1802066192670608,
+        "flow_median_diff": -2211.6489752517205,
+        "speed_wasserstein": 3.0718164629702973,
+        "score": 2.9199478799476553,
+        "n_sim": 17240
+      },
+      "other_sites": {
+        "sim_speed_median": 7.46443521239854,
+        "sim_speed_p25": 3.824078811045747,
+        "sim_speed_p75": 12.425028282280028,
+        "sim_flow_median": 276.83837890625,
+        "sim_flow_p25": 168.45876693725586,
+        "sim_flow_p75": 439.07450103759766,
+        "sim_density_median": 38.439064893042655,
+        "sim_edge_median_flow_p90": 547.400360107422,
+        "sim_edge_median_flow_max": 672.0,
+        "speed_median_diff": 1.7423266520640386,
+        "flow_median_diff": -1367.16162109375,
+        "speed_wasserstein": 2.725015150873886,
+        "score": 3.6875077558411924,
+        "n_sim": 17240
+      }
+    },
+    "BS": {
+      "held_out_site": {
+        "sim_speed_median": 7.46443521239854,
+        "sim_speed_p25": 3.824078811045747,
+        "sim_speed_p75": 12.425028282280028,
+        "sim_flow_median": 276.83837890625,
+        "sim_flow_p25": 168.45876693725586,
+        "sim_flow_p75": 439.07450103759766,
+        "sim_density_median": 38.439064893042655,
+        "sim_edge_median_flow_p90": 547.400360107422,
+        "sim_edge_median_flow_max": 672.0,
+        "speed_median_diff": 2.2595152172600645,
+        "flow_median_diff": -1499.16162109375,
+        "speed_wasserstein": 4.352461878021888,
+        "score": 5.821391065714025,
+        "n_sim": 17240
+      },
+      "other_sites": {
+        "sim_speed_median": 7.46443521239854,
+        "sim_speed_p25": 3.824078811045747,
+        "sim_speed_p75": 12.425028282280028,
+        "sim_flow_median": 276.83837890625,
+        "sim_flow_p25": 168.45876693725586,
+        "sim_flow_p75": 439.07450103759766,
+        "sim_density_median": 38.439064893042655,
+        "sim_edge_median_flow_p90": 547.400360107422,
+        "sim_edge_median_flow_max": 672.0,
+        "speed_median_diff": 0.9354250106659245,
+        "flow_median_diff": -1499.16162109375,
+        "speed_wasserstein": 2.0050435727170863,
+        "score": 1.9632945453393056,
+        "n_sim": 17240
+      }
+    },
+    "INT": {
+      "held_out_site": {
+        "sim_speed_median": 7.46443521239854,
+        "sim_speed_p25": 3.824078811045747,
+        "sim_speed_p75": 12.425028282280028,
+        "sim_flow_median": 276.83837890625,
+        "sim_flow_p25": 168.45876693725586,
+        "sim_flow_p75": 439.07450103759766,
+        "sim_density_median": 38.439064893042655,
+        "sim_edge_median_flow_p90": 547.400360107422,
+        "sim_edge_median_flow_max": 672.0,
+        "speed_median_diff": 0.5585672431295858,
+        "flow_median_diff": -1235.16162109375,
+        "speed_wasserstein": 1.1734640881844811,
+        "score": 2.4514242716136723,
+        "n_sim": 17240
+      },
+      "other_sites": {
+        "sim_speed_median": 7.46443521239854,
+        "sim_speed_p25": 3.824078811045747,
+        "sim_speed_p75": 12.425028282280028,
+        "sim_flow_median": 276.83837890625,
+        "sim_flow_p25": 168.45876693725586,
+        "sim_flow_p75": 439.07450103759766,
+        "sim_density_median": 38.439064893042655,
+        "sim_edge_median_flow_p90": 547.400360107422,
+        "sim_edge_median_flow_max": 672.0,
+        "speed_median_diff": 1.9007240484508099,
+        "flow_median_diff": -1691.16162109375,
+        "speed_wasserstein": 3.7691560157003274,
+        "score": 3.920957266323353,
+        "n_sim": 17240
+      }
+    }
+  },
+  "dhatrax_reference": {
+    "speed_median": 5.954038103416274,
+    "speed_p25": 4.584282663428464,
+    "speed_p75": 8.020014780608149,
+    "flow_median": 1776.0,
+    "flow_p25": 1407.0,
+    "flow_p75": 2205.0,
+    "n": 386
+  },
+  "caveat": "DhaTraX covers three camera approaches on three single days; it is a contextual calibration reference, not ground truth for the 517 simulated roads. No independent holdout data exist; the leave-one-site-out scores reuse the same small sample.",
+  "junctions": {
+    "connector_max_length_m": 25,
+    "cycle_s": 240.0,
+    "lost_time_per_phase_s": 4,
+    "max_phases": 4,
+    "green_split": "equal",
+    "min_green_s": 10,
+    "offset_seed": 7,
+    "green_scale": 1.0,
+    "controlled_min_major_approaches": 3,
+    "major_approach_classes": [
+      "motorway",
+      "trunk",
+      "primary",
+      "secondary",
+      "tertiary"
+    ]
+  },
+  "capacity_v2": {
+    "saturation_flow_vphpl": {
+      "motorway": 2000.0,
+      "trunk": 1900.0,
+      "primary": 1800.0,
+      "secondary": 1700.0,
+      "tertiary": 1500.0,
+      "default": 1500.0
+    },
+    "midblock_factor": 0.85,
+    "unsignalized_approach_factor": 0.75,
+    "uncertainty_fraction": 0.25
+  }
+}
