@@ -1,0 +1,56 @@
+{
+  "traffic_version": "v2.1",
+  "train_end": "2026-09-21 23:25:00+06:00",
+  "road_adjacency_rows": 1544,
+  "road_dependencies": {
+    "downstream_structural": 3355,
+    "upstream_structural": 3355,
+    "historical_correlation": 770
+  },
+  "historical_correlation_adjacent_median": 0.3309,
+  "alternative_paths": {
+    "rows": 1931,
+    "ods": 650,
+    "routes_per_od": {
+      "1": 69,
+      "2": 163,
+      "3": 193,
+      "4": 168,
+      "5": 57
+    },
+    "from_existing_candidates": 1680,
+    "penalty_method_added": 251,
+    "illegal_under_mapped_restrictions": 6,
+    "not_contiguous": 0,
+    "parameters": {
+      "max_detour": 1.5,
+      "max_jaccard": 0.8,
+      "penalty": 1.6
+    }
+  },
+  "route_overlap_rows": 2320,
+  "od_connectivity": {
+    "rows": 3569,
+    "by_type": {
+      "fire_station->hospital": 450,
+      "fire_station->zone": 130,
+      "zone->hospital": 2339,
+      "zone->zone": 650
+    },
+    "unreachable": 0,
+    "disconnected_by_a_single_closure": 3146
+  },
+  "road_criticality": {
+    "rows": 517,
+    "edges_whose_closure_disconnects_some_pair": 130
+  },
+  "bottlenecks": {
+    "rows": 1506,
+    "by_period_entity": {
+      "full_period:junction_cluster": 236,
+      "full_period:road": 517,
+      "train_only:junction_cluster": 236,
+      "train_only:road": 517
+    }
+  }
+}

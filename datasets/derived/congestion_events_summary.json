@@ -1,0 +1,40 @@
+{
+  "version": "v2.1",
+  "rows": 2911680,
+  "roads": 337,
+  "events": 2909,
+  "thresholds": {
+    "watch": 0.5,
+    "warning": 0.3,
+    "critical": 0.15,
+    "exit": 0.35,
+    "enter_intervals": 2,
+    "exit_intervals": 2
+  },
+  "level_distribution_true": {
+    "Normal": 0.689,
+    "Watch": 0.1295,
+    "Warning": 0.0944,
+    "Critical": 0.087,
+    "Closed": 0.0,
+    "Unknown": 0.0
+  },
+  "raw_level_switches": 220984,
+  "event_state_switches": 5818,
+  "switch_reduction_by_hysteresis": 0.9737,
+  "events_by_severity": {
+    "Warning": 2021,
+    "Critical": 887,
+    "Closed": 1
+  },
+  "incident_associated_share": 0.005500171880371262,
+  "median_duration_min": 50.0,
+  "label_positive_rate": {
+    "congestion_within_5min": 0.20225304953761888,
+    "congestion_within_15min": 0.20422968053048973,
+    "congestion_within_30min": 0.20610188551369268,
+    "heavy_onset_within_15min": 0.016894741380761604,
+    "recovery_within_15min": 0.012858601249169797
+  },
+  "future_alert_schema": "datasets/scenarios/result_schemas.json#congestion_alert_results (empty until predictions exist)"
+}
