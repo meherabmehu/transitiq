@@ -38,6 +38,9 @@ def make_settings(tmp_path: Path) -> Callable[..., Settings]:
             "dataset_registry_path": Path("datasets/dataset_registry.json"),
             "auth_tokens": token_configs(),
             "ws_heartbeat_interval_s": 60.0,
+            # Hermetic: a local frontend build would add the SPA catch-all route, which answers
+            # routes that tests register after create_app. test_frontend_mount.py covers it.
+            "serve_frontend": False,
         }
         values.update(overrides)
         return Settings(**values)
