@@ -63,3 +63,30 @@ Unit consistency: capacity veh/h -> per substep = capacity x dt / 3600; per 5-mi
 * With the selected demand, **97.8 %** of observed edge-intervals are free-flowing (congestion level 0) and **1.85 %** severe. Weekday 08-11 observed speeds have median 33.7 km/h (p5 23.2). Congestion concentrates in queues at junction bottlenecks: 33 % of daytime vehicle-time is spent queued in the calibration run.
 * DhaTraX busy-approach speeds (median 11.4 km/h) are **lower** than simulated long-link speeds. Higher demand levels push the model into gridlock before link speeds fall that low, so the synthetic data under-represents Dhaka's widespread slow-moving traffic.
 * Recommended P1 follow-up: calibrate class free-flow speeds and per-lane capacities jointly against DhaTraX (and any additional observations), and re-run the sensitivity grid above.
+
+## 7. Phase 1.5: corrections and V2 assumptions
+
+Sections 1–6 describe V1 and stay valid for `--version v1`. The Phase 1.5 audit corrected two V1 statements:
+
+- The V1 travel time does **not** reflect the time vehicles spend in the network. Its running-time term ignores the
+  one-edge-per-substep holding. The V1 controlled network speed is 8.6 km/h, against a reported 34 km/h
+  (`docs/audits/gridlock_root_cause.md`).
+- The 11.4 km/h DhaTraX figure in §6 is a median **spot** speed. The comparable space-mean speed is 5.95 km/h
+  (`docs/audits/dhatrax_verification.md`).
+
+V2 parameters (`config/data_pipeline_v2.yaml`; values not listed are inherited from V1). Classes: observed, research-derived,
+estimated, experimental assumption, calibrated.
+
+| Parameter | V2 value | Class | Basis / test |
+|---|---|---|---|
+| substep | 10 s | experimental assumption | timestep test: 5 s vs 10 s within 1–6 % |
+| storage | physical (length × lanes ÷ 7 m); floor one substep of discharge; multiplier 1.0 | estimated / numerical minimum | the V1 2× multiplier and 60 s floor removed; a 2-substep floor rejected (timestep-dependent) |
+| junction connector | edge < 25 m: zero storage, crossed in the same substep | experimental assumption | OSM dual-carriageway geometry (180 edges) |
+| signal locations | 22 approaches with an OSM `traffic_signals` tag; 51 inferred (≥ 3 major approaches) | observed (OSM tag) / inferred | inferred approaches labelled `potentially_signalized` |
+| signal cycle | 240 s, single approach per phase (≤ 4 phases), 4 s lost time per phase, equal split, fixed random offsets | research-derived range (DHUTS ~190–285 s), value calibrated | 120 / 180 / 240 s tested |
+| saturation flow | trunk 1,900, primary 1,800, secondary 1,700, default 1,500 veh/h/lane | estimated (HCM-type; ~1 PCU per average vehicle) | ±10 % tested; ±25 % uncertainty band |
+| unsignalized approach / midblock factor | 0.75 / 0.85 of saturation flow | experimental assumption | — |
+| vehicle deletion | none; stuck forcing after 3 min, ≤ 30 % of discharge | experimental assumption (MATSim-type stuck time) | conservation residual 0 |
+| demand level | 65,000 trips/day (0.5 × V1) | calibrated | DhaTraX approach speeds; feasibility ≤ 1 % unfinished |
+| congestion classes | 0.75 / 0.50 / 0.30 / 0.15 of free-flow speed, plus closed and unknown | experimental assumption | not calibrated to a Dhaka definition |
+| mixed traffic | average vehicle ≈ 1 PCU (DhaTraX mix with RHD PCU values ≈ 0.9–1.0) | estimated | full multi-class model deferred |

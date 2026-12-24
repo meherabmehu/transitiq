@@ -98,3 +98,39 @@ Targets are null when the future observation is missing, the road is closed, or 
 ## 5. Scenario files (`simulation/scenarios/SXX_*.yaml`)
 
 scenario_id, name, description, scenario_level (`generator` or `strategy_evaluation`), seed, start_date, days, interval_minutes, initial_conditions, status, demand {demand_multiplier, zone_events}, incident {type, start, end, road_ids, road_names, capacity_multiplier}, generator_overrides, expected_behavior, evaluation_metrics, strategy_parameters (S09-S12), selection_basis.
+
+## 6. Dataset V2 (`datasets/synthetic/v2/`, Phase 1.5)
+
+V2 keeps every V1 column name and meaning, so V1 code reads V2 tables. The differences are listed below. The
+machine-readable dictionary is `datasets/synthetic/v2/data_dictionary.json`. V1 files are unchanged.
+
+| Change | Column(s) | Description |
+|---|---|---|
+| meaning changed | `capacity_vph` | V2 average capacity: saturation flow × lanes × green ratio (signals), × 0.75 (unsignalized approach) or × 0.85 (midblock) |
+| meaning changed | `avg_speed_kph`, `travel_time_sec` | based on the Little's-law experienced travel time, which includes signal and queue delay (V1: density-scaled running time plus queue ÷ outflow) |
+| meaning changed | `data_source` | `synthetic_queue_model_v2` |
+| new, observable | `observation_age_intervals` (int16) | intervals since the last valid observation (0 = observed now); carried across days |
+| new, observable | `congestion_class` (string) | free ≥ 0.75 > light ≥ 0.50 > moderate ≥ 0.30 > heavy ≥ 0.15 > severe (speed / free-flow speed; standstill → severe); `closed`; `unknown` (missing) |
+| new, ground truth | `true_speed_kph`, `true_travel_time_sec`, `true_travel_time_index` | noise-free simulator values |
+| new, ground truth | `running_time_sec`, `signal_delay_sec`, `queue_delay_sec` | decomposition; their sum equals `true_travel_time_sec` (signal delay = Webster d1, capped) |
+| new, ground truth | `true_standstill`, `true_congestion_class` | standstill: edge ≥ 90 % full and discharging < 10 % of capacity |
+| new, static | `is_junction_connector`, `control_type` | edge < 25 m inside a junction; signalized / potentially_signalized (inferred) / unsignalized / midblock / junction_connector |
+
+`congestion_level` (V1 four-level definition) is kept in V2 for comparability.
+
+**V2 companion files**
+
+| File | Description |
+|---|---|
+| `road_attributes_v2.parquet` (517) | road_id, sim_edge_index, cluster_id, is_junction_connector, control_type, control_source (`osm_traffic_signals_tag`, `inferred_from_topology`, `geometry`), n_major_approaches, phases, phase_index, green_ratio, cycle_s, green_s, green_start_s, saturation_flow_vph, discharge_rate_vph, capacity_v2_vph, capacity_v1_vph, capacity_uncertainty_low/high_vph, capacity_method, storage_v2_veh, storage_v1_veh, configuration_version |
+| `generation_config.json` | full resolved V2 configuration and its SHA-256 |
+| `data_dictionary.json`, `dataset_manifest.json` | machine-readable dictionary; checksums and provenance |
+| other tables | same schema as V1 (`od_demand`, `incidents`, `weather`, `network_state`, `demand_zones`, `demand_events`, `candidate_paths`) |
+
+**V2 ML tables**
+
+- Features: the V1 features (with `capacity_vph` = V2 capacity), plus `observation_age_intervals`, `control_type_code`
+  (0 connector, 1 midblock, 2 unsignalized, 3 potentially signalized, 4 signalized) and `is_junction_connector`.
+- Targets: the V1 targets, plus `target_congestion_class_15min` (0–4, null for closed or unknown) and
+  `target_true_speed_15min` (noise-free; evaluation only).
+- `split_manifest.json` lists the derived targets and the columns excluded from features.

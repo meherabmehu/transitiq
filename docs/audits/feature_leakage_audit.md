@@ -75,3 +75,36 @@ be judged on whether it restores a time-varying signal; see `docs/dataset_v1_vs_
 | test | 97.7 % | 0.11 % | 0.21 % | 1.93 % |
 
 No resampling is applied in V1 or V2. The test split keeps its original distribution.
+
+## 7. V2 results (`datasets/validation/v2/leakage_audit.json`)
+
+- Temporal leakage: none. All 24 V2 feature, target and split checks pass (`datasets/validation/v2/quality_report.md`).
+  Ground-truth columns (`true_*`, delay components, `true_standstill`) are excluded from the features, and a test checks it.
+- Derived targets are unchanged: the travel-time target max relative difference is 0.3 %, and congestion agreement is 99.999 %.
+- The privileged queue remains: the observed queue minus the true queue is at most 0.005 vehicles.
+
+| feature | Spearman with `target_speed_15min` (V2, days 11–12) |
+|---|---|
+| `speed_lag_5min` | 0.976 |
+| `speed_roll_mean_60min` | 0.973 |
+| `speed_hist_same_slot` | 0.952 |
+| `capacity_vph` (static) | 0.553 |
+| `control_type_code` (static) | −0.523 |
+| `free_flow_speed_kph` (static) | 0.363 |
+| `hour_sin`, `hour_cos`, `is_peak_hour` | ≤ 0.004 in absolute value |
+
+| reference predictor, 15 min ahead (MAE, km/h) | train | validation | test |
+|---|---|---|---|
+| persistence (speed at t) | 1.64 | 1.64 | 1.64 |
+| same-slot history | 1.54 | 1.50 | 1.45 |
+| constant free-flow speed of the road | 7.99 | 7.96 | 7.95 |
+| target standard deviation | 11.12 | 11.07 | 11.13 |
+
+Reading:
+
+- Unlike V1, the free-flow speed of a road no longer predicts its speed: the constant predictor has an MAE of 7.95 vs 1.55 in V1.
+- The variation now comes from signal control and queues. It is still mostly between roads rather than over the day:
+  hour features have almost no rank correlation with the target, and persistence is hard to beat.
+- See `docs/dataset_v1_vs_v2.md` §4 for the cause (fixed-time signal delay at all hours).
+- V2 class shares of the 15-min class target are stable across splits: free 68.7–68.9 %, light 9.8 %, moderate 7.9 %,
+  heavy 6.6 %, severe 6.8–7.0 %. No resampling is applied.

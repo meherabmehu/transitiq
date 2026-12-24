@@ -45,3 +45,15 @@ Access date: 2026-12-24. Classification legend: **Directly usable**, **Usable af
 | Synthetic | historical traffic, OD demand, incidents, weather, network state, features and targets, scenario smoke runs |
 
 No synthetic value is presented anywhere as an observed Dhaka measurement.
+
+## 5. Phase 1.5 additions
+
+| Source | Use | In Git | Classification |
+|---|---|---|---|
+| DhaTraX v1.0 aggregates (same record as §1) | Re-analysed as space-mean speed q/k, flow and density at comparable approaches; site, hourly and period statistics | derived aggregates only: `datasets/calibration/dhatrax_*.{json,csv}` (CC BY 4.0, attribution kept) | Calibration (real observed, 3 approaches) |
+| DHUTS Final Report ch. 23 (JICA 2010), [PDF](https://openjicareport.jica.go.jp/pdf/11996774_11.pdf) | Signal cycle range (~190 s and ~285 s), single-phase operation | No (linked) | Research-derived parameter |
+| RHD Geometric Design Standards PCU table (secondary copy) | Average PCU of the DhaTraX mix | No | Research-derived (secondary) |
+| OSM `highway=traffic_signals` node tags (same OSM extract) | Signalized approaches | via `road_nodes.parquet` | Real geographic |
+
+Full source assessment: `docs/research/traffic_calibration_sources.md`. No new raw dataset was downloaded in Phase 1.5. No
+commercial traffic layer was used.

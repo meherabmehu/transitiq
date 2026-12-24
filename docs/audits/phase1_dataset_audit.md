@@ -62,7 +62,7 @@ See `docs/audits/feature_leakage_audit.md`. In short:
 
 ## 4. Missing-data audit
 
-- Missing values come from two mechanisms: random missingness (1.5 %) and one-day sensor outages.
+- Missing values come from two mechanisms: random missingness (1.5 % of readings) and sensor outages of 30 min-2 h on 1 % of road-days.
 - Closed roads have null speed but a known count.
 - The pattern is MCAR by construction. It is independent of congestion, so it understates the congestion-dependent
   missingness typical of real camera and probe data. This is documented as a limitation, not changed.
