@@ -7,7 +7,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Download, ExternalLink, TriangleAlert } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { API_BASE, api } from "@/api/client";
@@ -91,6 +91,18 @@ const SECTIONS = [
 /* ------------------------------------------------------------------ page */
 
 export default function Research() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // Scroll only this page's content area. A plain #anchor jump also scrolls the outer
+  // layout when the target is near the end (e.g. Downloads), leaving an empty band below.
+  const goToSection = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const box = scrollRef.current;
+    const target = document.getElementById(id);
+    if (!box || !target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 16;
+    box.scrollTo({ top, behavior: "smooth" });
+    target.focus({ preventScroll: true });
+  };
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader
@@ -121,13 +133,13 @@ export default function Research() {
           ),
         }}
       />
-      <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
+      <div ref={scrollRef} className="scroll-thin min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto grid max-w-[1180px] gap-6 px-4 py-5 lg:grid-cols-[180px_1fr] lg:px-6">
           <nav aria-label="Sections" className="hidden lg:block">
             <ol className="sticky top-4 grid gap-0.5 border-l border-line text-[12.5px]">
               {SECTIONS.map(([id, label], i) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-3 hover:border-accent hover:text-ink">
+                  <a href={`#${id}`} onClick={(e) => goToSection(e, id)} className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-3 hover:border-accent hover:text-ink">
                     <span className="num mr-1.5 text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     {label}
                   </a>
@@ -154,7 +166,7 @@ export default function Research() {
 
 function Section({ id, n, title, lead, children, tag }: { id: string; n: number; title: string; lead?: ReactNode; children: ReactNode; tag?: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-4">
+    <section id={id} aria-labelledby={`${id}-h`} tabIndex={-1} className="scroll-mt-4 outline-none">
       <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-2">
         <span className="num text-[12px] text-ink-3">{String(n).padStart(2, "0")}</span>
         <h2 id={`${id}-h`} className="text-[17px] font-semibold text-ink">
