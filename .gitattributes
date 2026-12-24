@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.parquet binary
+*.zip binary
+*.png binary
+*.graphml text eol=lf
+*.geojson text eol=lf
