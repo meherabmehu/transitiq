@@ -1,0 +1,53 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/emergency/facilities?lat=23.759055&lon=90.374913",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "origin_node": 6234996944,
+  "snap_distance_m": 73.4,
+  "facilities": [
+   {
+    "hospital_id": "H034",
+    "name": null,
+    "access_node": 1786611813,
+    "straight_line_m": 627.0,
+    "reachable": true,
+    "eta_s": 101.4,
+    "network_cost_s": 101.4,
+    "emergency_service_status": "unknown",
+    "selection_method": "network"
+   },
+   {
+    "hospital_id": "H048",
+    "name": "Deen Mohd Eye Hospital & Research Centre",
+    "access_node": 1786611813,
+    "straight_line_m": 347.0,
+    "reachable": true,
+    "eta_s": 101.4,
+    "network_cost_s": 101.4,
+    "emergency_service_status": "unknown",
+    "selection_method": "network"
+   },
+   {
+    "hospital_id": "H137",
+    "name": "Bangladesh ENT Hospital",
+    "access_node": 1786611813,
+    "straight_line_m": 339.0,
+    "reachable": true,
+    "eta_s": 101.4,
+    "network_cost_s": 101.4,
+    "emergency_service_status": "unknown",
+    "selection_method": "network"
+   },
+   "... 2 more items"
+  ],
+  "accessible_hospitals": 90,
+  "osm_hospitals": 250,
+  "selection_method": "exact one-to-many network search over all accessible hospitals",
+  "note": "network-accessible OSM hospitals only; capacity and readiness unknown"
+ }
+}

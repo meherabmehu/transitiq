@@ -1,0 +1,59 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/network/metadata",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "dataset_version": "v2.1",
+  "data_source": "synthetic_queue_model_v2_1",
+  "synthetic": true,
+  "validation_summary": "47/47 checks passed (datasets/validation/v2_1); leakage checks 11/12 passed, 1 handled by exclusion, 0 failed",
+  "known_limitations": [
+   "All traffic is simulated; calibration uses 3 DhaTraX approaches on 3 days (no independent holdout; leave-one-site-out sensitivity only).",
+   "Approach flow on comparable edges is ~15 % of the DhaTraX whole-approach flow (11-18 % per site). The cause is demand, not capacity: the approaches have 2-6 lanes (median 3) and the synthetic OD demand routes ~10 % of network inflow through them (docs/audits/traffic_flow_audit.md).",
+   "Night time-of-day signal plans and all signal timings are assumptions; 51 of 73 controlled approaches are inferred signals.",
+   "... 7 more items"
+  ],
+  "history_start": "2026-09-01T00:00:00+06:00",
+  "history_end": "2026-09-30T23:55:00+06:00",
+  "interval_minutes": 5,
+  "n_edges": 517,
+  "traffic_tables": {
+   "historical_traffic": true,
+   "traffic_features": true,
+   "traffic_targets": true
+  },
+  "graph": {
+   "edges": 517,
+   "nodes": 367,
+   "movements_allowed": 771,
+   "movements_prohibited_osm": 1,
+   "u_turn_movements": 101,
+   "access_restricted_edges": 0,
+   "access_audit": {
+    "osm_access_rules": 80,
+    "osm_access_rules_on_sim_edges": 0,
+    "osm_access_rules_mapping_status": {
+     "mapped_full_network_only": 80
+    },
+    "sim_edges_with_non_through_access_tag": 0,
+    "sim_edges_not_routable": 0,
+    "non_through_access_values": [
+     "agricultural",
+     "customers",
+     "delivery",
+     "... 5 more items"
+    ]
+   },
+   "turn_relations_mapped_to_sim": 1,
+   "turn_relations_unresolved": 16,
+   "u_turn_policy": "allowed with a 120 s choice penalty and flagged (no OSM U-turn data)",
+   "legal_coverage_note": "only OSM-mapped restrictions are enforced; not a complete record of Dhaka rules"
+  },
+  "crs": "EPSG:4326 (storage/API), EPSG:32646 (metric work)",
+  "timezone": "Asia/Dhaka"
+ }
+}

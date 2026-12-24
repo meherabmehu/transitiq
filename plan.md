@@ -687,7 +687,8 @@ Start from [docs/phase_2_handoff.md](docs/phase_2_handoff.md): recommended versi
 | Phase 1: research, OSM network, V1 dataset | Complete |
 | Phase 1.5: audit, corrected engine, V2 dataset, calibration | Complete |
 | Phase 1.6: supplementary real data, derived network, V2.1, scenarios S01-S20, pilots, ML readiness, registry, reproducibility, handoff | Complete with documented limitations ([docs/phase_1_6_completion_report.md](docs/phase_1_6_completion_report.md)) |
-| Phase 2A: backend foundation (FastAPI infrastructure, configuration, security, database, WebSocket, provisional contracts; 137 tests) | Built on the separate branch `phase-2a-backend-foundation`, **not merged** into `main` |
-| Phase 2B: prediction, routing strategies A-F, E1-E3, optimisation, alerts, frontend, experiments | **Not started**; requires authorisation |
+| Phase 2A: backend foundation (FastAPI infrastructure, configuration, security, database, WebSocket, provisional contracts; 137 tests) | Complete; merged into `main` |
+| Phase 2B: prediction, routing strategies A-F, E1-E3, optimisation, alerts, incidents, digital twin, analytics, experiments | Backend complete with documented limitations ([completion report](docs/phase_2b_completion_report.md), [hardening report](docs/phase_2b_hardening_completion_report.md)) |
+| Frontend (8 pages) | **Not started**; on hold until authorised |
 
 Recommendation: **GO FOR PHASE 2 WITH DOCUMENTED LIMITATIONS** ([docs/phase_2_readiness.md](docs/phase_2_readiness.md)). Remaining data risks: synthetic traffic, flow about 15 % of observed, no independent holdout, assumed signal timing, weak daytime peak, signal-cycle aliasing (§22).

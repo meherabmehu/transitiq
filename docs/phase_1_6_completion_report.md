@@ -181,7 +181,7 @@ Validation: V2 and V2.1 47/47 checks (traffic, features, targets, splits); featu
   This report is added in one further commit, "adding the phase 1.6 completion report".
 * GitHub synchronisation: the 12 commits above were pushed as a normal fast-forward (`7b648b4..b843946`); after `git fetch`,
   HEAD = origin/main = `b843946`. No force push, no history rewrite.
-* Working tree after the commits: clean except this report (committed next). `.claude/`, `CLAUDE.md` and `CLAUDE.local.md` are
+* Working tree after the commits: clean except this report (committed next). Local editor configuration files are
   excluded locally and never committed.
 * Local-only dataset files (9, 988.5 MB, Git-ignored): `historical_traffic.parquet`, `traffic_features.parquet` and
   `traffic_targets.parquet` of V1, V2 and V2.1; plus the extracted DhaTraX folder and the OSM cache.

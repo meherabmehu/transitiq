@@ -1,0 +1,102 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/health/ready",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "status": "ready",
+  "version": "0.2.0",
+  "environment": "test",
+  "timestamp": "2026-12-24T23:26:34.146277+06:00",
+  "checks": {
+   "database": {
+    "status": "ok",
+    "backend": "sqlite",
+    "latency_ms": 0.56,
+    "required": true
+   },
+   "migrations": {
+    "status": "up_to_date",
+    "current": [
+     "0002"
+    ],
+    "head": [
+     "0002"
+    ],
+    "required": true
+   },
+   "spatial": {
+    "status": "not_applicable",
+    "backend": "sqlite",
+    "reason": "spatial extension checks apply only to PostgreSQL/PostGIS",
+    "required": false
+   },
+   "dataset_registry": {
+    "status": "present",
+    "required": false,
+    "path": "datasets/dataset_registry.json",
+    "loaded": false,
+    "note": "existence check only; datasets are not loaded in Phase 2A"
+   },
+   "websocket": {
+    "status": "enabled",
+    "required": false,
+    "active_connections": 0
+   },
+   "authentication": {
+    "status": "configured",
+    "required": false,
+    "note": null
+   }
+  },
+  "services": [
+   {
+    "name": "road_network",
+    "title": "Road network",
+    "status": "available",
+    "implementation": "registry-dataset-network",
+    "dependency": null,
+    "features": [
+     "F01"
+    ],
+    "challenges": [
+     "C5"
+    ]
+   },
+   {
+    "name": "traffic_conditions",
+    "title": "Traffic conditions",
+    "status": "available",
+    "implementation": "v2.1-synthetic-replay",
+    "dependency": null,
+    "features": [
+     "F02",
+     "F16",
+     "F21"
+    ],
+    "challenges": [
+     "C7"
+    ]
+   },
+   {
+    "name": "congestion_predictions",
+    "title": "Congestion predictions",
+    "status": "available",
+    "implementation": "ml-artifact:pred-v2.1-2026.12.24",
+    "dependency": null,
+    "features": [
+     "F03",
+     "F11",
+     "F18"
+    ],
+    "challenges": [
+     "C1"
+    ]
+   },
+   "... 12 more items"
+  ]
+ }
+}

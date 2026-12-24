@@ -1,0 +1,51 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/network/roads/10105860140_10105860141_0",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "road_id": "10105860140_10105860141_0",
+  "road_name": "Begum Rokeya Sharani",
+  "highway_class": "primary",
+  "lanes": 3.0,
+  "free_flow_speed_kph": 35.0,
+  "capacity_vph": 4590.0,
+  "length_m": 12.199,
+  "oneway": true,
+  "in_sim_subnetwork": true,
+  "sim_edge_index": 40,
+  "control_type": "junction_connector",
+  "is_junction_connector": true,
+  "source_node": 10105860140,
+  "target_node": 10105860141,
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     90.379221,
+     23.781862
+    ],
+    [
+     90.379252,
+     23.781756
+    ]
+   ]
+  },
+  "criticality": {
+   "sim_edge_index": 40,
+   "edge_betweenness": 0.005435,
+   "weighted_betweenness_tff": 0.005435,
+   "od_pairs_using": 0,
+   "mean_detour_sec": 0.0,
+   "disconnected_pairs": 0,
+   "hospital_shortest_paths_using": 0,
+   "demand_weighted_usage_train_share": 0.000617,
+   "bottleneck_frequency_train": 0.0,
+   "parallel_edge_note": null,
+   "method": "exact betweenness on the 517-edge directed simulation graph; closure = remove one edge, free-flow shortest times, zone/hospital/fire OD set"
+  }
+ }
+}

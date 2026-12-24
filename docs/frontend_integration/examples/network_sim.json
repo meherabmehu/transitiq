@@ -1,0 +1,125 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/network?scope=sim",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "id": "10013687604_364972329_0",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       90.399647,
+       23.761654
+      ],
+      [
+       90.399652,
+       23.761755
+      ],
+      [
+       90.399766,
+       23.762418
+      ]
+     ]
+    },
+    "properties": {
+     "road_id": "10013687604_364972329_0",
+     "sim_edge_index": 0,
+     "road_name": "\u09b6\u09b9\u09c0\u09a6 \u09a4\u09be\u099c\u0989\u09a6\u09cd\u09a6\u09c0\u09a8 \u0986\u09b9\u09ae\u09a6 \u09b8\u09b0\u09a3\u09c0",
+     "highway_class": "primary",
+     "lanes": 2,
+     "length_m": 85.924,
+     "free_flow_speed_kph": 35.0,
+     "capacity_vph": 2700.0,
+     "oneway": true,
+     "control_type": "unsignalized",
+     "is_junction_connector": false,
+     "source_node": 10013687604,
+     "target_node": 364972329
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "10013687611_10013687604_0",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       90.399782,
+       23.761332
+      ],
+      [
+       90.399727,
+       23.761316
+      ],
+      [
+       90.399701,
+       23.761313
+      ],
+      [
+       90.399683,
+       23.761317
+      ],
+      "... 4 more points"
+     ]
+    },
+    "properties": {
+     "road_id": "10013687611_10013687604_0",
+     "sim_edge_index": 1,
+     "road_name": null,
+     "highway_class": "primary_link",
+     "lanes": 3,
+     "length_m": 71.264,
+     "free_flow_speed_kph": 28.0,
+     "capacity_vph": 3240.0,
+     "oneway": true,
+     "control_type": "unsignalized",
+     "is_junction_connector": false,
+     "source_node": 10013687611,
+     "target_node": 10013687604
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "10013687611_386845646_0",
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       90.399782,
+       23.761332
+      ],
+      [
+       90.399711,
+       23.761055
+      ]
+     ]
+    },
+    "properties": {
+     "road_id": "10013687611_386845646_0",
+     "sim_edge_index": 2,
+     "road_name": "\u09b6\u09b9\u09c0\u09a6 \u09a4\u09be\u099c\u0989\u09a6\u09cd\u09a6\u09c0\u09a8 \u0986\u09b9\u09ae\u09a6 \u09b8\u09b0\u09a3\u09c0",
+     "highway_class": "primary",
+     "lanes": 2,
+     "length_m": 31.591,
+     "free_flow_speed_kph": 35.0,
+     "capacity_vph": 1140.0,
+     "oneway": true,
+     "control_type": "potentially_signalized",
+     "is_junction_connector": false,
+     "source_node": 10013687611,
+     "target_node": 386845646
+    }
+   },
+   "... 514 more items"
+  ],
+  "scope": "sim"
+ }
+}

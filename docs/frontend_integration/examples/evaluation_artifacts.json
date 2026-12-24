@@ -1,0 +1,23 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/evaluation/artifacts",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "experiments/phase2b/results": [
+   "all_runs.csv",
+   "emergency.log",
+   "emergency_results.csv",
+   "... 10 more items"
+  ],
+  "ml/evaluation/results": [
+   "ablation_results.json",
+   "alert_results.json",
+   "audit_importance.json",
+   "... 7 more items"
+  ]
+ }
+}

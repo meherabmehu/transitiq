@@ -1,0 +1,55 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/system/services",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": [
+  {
+   "name": "road_network",
+   "title": "Road network",
+   "status": "available",
+   "implementation": "registry-dataset-network",
+   "dependency": null,
+   "features": [
+    "F01"
+   ],
+   "challenges": [
+    "C5"
+   ]
+  },
+  {
+   "name": "traffic_conditions",
+   "title": "Traffic conditions",
+   "status": "available",
+   "implementation": "v2.1-synthetic-replay",
+   "dependency": null,
+   "features": [
+    "F02",
+    "F16",
+    "F21"
+   ],
+   "challenges": [
+    "C7"
+   ]
+  },
+  {
+   "name": "congestion_predictions",
+   "title": "Congestion predictions",
+   "status": "available",
+   "implementation": "ml-artifact:pred-v2.1-2026.12.24",
+   "dependency": null,
+   "features": [
+    "F03",
+    "F11",
+    "F18"
+   ],
+   "challenges": [
+    "C1"
+   ]
+  },
+  "... 12 more items"
+ ]
+}

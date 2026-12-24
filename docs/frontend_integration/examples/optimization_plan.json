@@ -1,0 +1,147 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/v1/optimization/plans",
+  "body": {
+   "window_min": 15,
+   "max_od_pairs": 5
+  },
+  "role": "traffic_operator"
+ },
+ "status": 200,
+ "response": {
+  "plan_id": "24275dfdefe6",
+  "as_of": "2026-09-28T08:00:00+06:00",
+  "objective": {
+   "independent_vehicle_hours_est": 9.363,
+   "coordinated_vehicle_hours_est": 9.363,
+   "independent_edges_over_capacity": 0.0,
+   "coordinated_edges_over_capacity": 0.0,
+   "independent_max_utilization": 0.861,
+   "coordinated_max_utilization": 0.861,
+   "fairness_epsilon": 0.2
+  },
+  "assignments": [
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z12",
+    "vehicles": 10.37,
+    "status": "assigned",
+    "routes": [
+     {
+      "road_ids": [
+       "6984988105_6984988109_0",
+       "6984988109_379957867_0",
+       "379957867_6457607713_0",
+       "... 30 more items"
+      ],
+      "vehicles": 10.37,
+      "eta_s_current": 1057.8,
+      "detour_pct": 0.0
+     }
+    ]
+   },
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z09",
+    "vehicles": 10.22,
+    "status": "assigned",
+    "routes": [
+     {
+      "road_ids": [
+       "6984988105_6984988109_0",
+       "6984988109_379957867_0",
+       "379957867_6457607713_0",
+       "... 33 more items"
+      ],
+      "vehicles": 10.22,
+      "eta_s_current": 1318.4,
+      "detour_pct": 0.0
+     }
+    ]
+   },
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z06",
+    "vehicles": 9.33,
+    "status": "assigned",
+    "routes": [
+     {
+      "road_ids": [
+       "6984988105_6984988109_0",
+       "6984988109_379957867_0",
+       "379957867_6457607713_0",
+       "... 22 more items"
+      ],
+      "vehicles": 9.33,
+      "eta_s_current": 458.8,
+      "detour_pct": 0.0
+     }
+    ]
+   },
+   "... 2 more items"
+  ],
+  "independent_assignments": [
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z12",
+    "vehicles": 10.37,
+    "status": "assigned",
+    "routes": [
+     {
+      "road_ids": [
+       "6984988105_6984988109_0",
+       "6984988109_379957867_0",
+       "379957867_6457607713_0",
+       "... 30 more items"
+      ],
+      "vehicles": 10.37,
+      "eta_s_current": 1057.8,
+      "detour_pct": 0.0
+     }
+    ]
+   },
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z09",
+    "vehicles": 10.22,
+    "status": "assigned",
+    "routes": [
+     {
+      "road_ids": [
+       "6984988105_6984988109_0",
+       "6984988109_379957867_0",
+       "379957867_6457607713_0",
+       "... 33 more items"
+      ],
+      "vehicles": 10.22,
+      "eta_s_current": 1318.4,
+      "detour_pct": 0.0
+     }
+    ]
+   },
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z06",
+    "vehicles": 9.33,
+    "status": "assigned",
+    "routes": [
+     {
+      "road_ids": [
+       "6984988105_6984988109_0",
+       "6984988109_379957867_0",
+       "379957867_6457607713_0",
+       "... 22 more items"
+      ],
+      "vehicles": 9.33,
+      "eta_s_current": 458.8,
+      "detour_pct": 0.0
+     }
+    ]
+   },
+   "... 2 more items"
+  ],
+  "method": "volume-delay estimate on replayed observed state; app.intelligence.costs.EdgeCostModel",
+  "synthetic": true
+ }
+}

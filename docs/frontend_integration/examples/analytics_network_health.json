@@ -1,0 +1,68 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/analytics/network-health",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "as_of": "2026-09-28T08:00:00+06:00",
+  "time_basis": "replay",
+  "current": {
+   "edges": 517,
+   "observed": 510,
+   "missing": 7,
+   "stale": 0,
+   "closed": 0,
+   "congested_edges": 112,
+   "mean_observed_speed_kph": 26.6643333504013,
+   "routing_weight_sources": {
+    "history": 7,
+    "observed": 510
+   }
+  },
+  "trend_last_hour": [
+   {
+    "timestamp": "2026-09-28T07:05:00+06:00",
+    "congested_edges": 108,
+    "observed": 511,
+    "mean_speed_kph": 26.7307
+   },
+   {
+    "timestamp": "2026-09-28T07:10:00+06:00",
+    "congested_edges": 114,
+    "observed": 505,
+    "mean_speed_kph": 26.6102
+   },
+   {
+    "timestamp": "2026-09-28T07:15:00+06:00",
+    "congested_edges": 110,
+    "observed": 510,
+    "mean_speed_kph": 26.5739
+   },
+   "... 9 more items"
+  ],
+  "services": {
+   "road_network": "registry-dataset-network",
+   "traffic_conditions": "v2.1-synthetic-replay",
+   "routes": "turn-aware-edge-graph strategies A-F",
+   "alternative_routes": "yen-k-shortest on the turn-aware edge graph",
+   "network_optimization": "incremental marginal-cost assignment with fairness cap",
+   "incidents": "sqlite-incident-store",
+   "congestion_predictions": "ml-artifact:pred-v2.1-2026.12.24",
+   "alerts": "phase2b-hysteresis+forecast",
+   "scenarios_simulation": "queue-model-v2-digital-twin",
+   "emergency_requests": "E1/E2 routing + E3 upper-bound estimate (active-engine E3 in experiments)",
+   "network_impact": "asynchronous paired simulation jobs (experiments/phase2b/impact.py)",
+   "twin_comparison": "lockstep-paired-queue-model-v2",
+   "demand_analysis": "synthetic OD demand tables (V2.1)",
+   "analytics": "stored dataset tables and simulation runs",
+   "evaluation_results": "result files (experiments/phase2b/results, ml/evaluation/results)",
+   "_broadcaster": "ReplayBroadcaster"
+  },
+  "optional_service_errors": {},
+  "live_incidents_error": null,
+  "dataset_verification": "pass"
+ }
+}

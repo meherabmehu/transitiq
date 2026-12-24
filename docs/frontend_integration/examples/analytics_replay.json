@@ -1,0 +1,103 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/analytics?run_id=replay&window=hour",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "run_id": "replay",
+  "metrics": {
+   "trips_generated_interval": {
+    "mean": 346.5833,
+    "max": 378.0
+   },
+   "cum_generated": {
+    "mean": 1633287.6667,
+    "max": 1635224.0
+   },
+   "cum_entered": {
+    "mean": 1632549.6667,
+    "max": 1634486.0
+   },
+   "cum_completed": {
+    "mean": 1631612.327,
+    "max": 1633475.1448
+   },
+   "cum_diverted_closure": {
+    "mean": 138.739,
+    "max": 138.739
+   },
+   "cum_diverted_gridlock": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "cum_unserved": {
+    "mean": 738.0,
+    "max": 738.0
+   },
+   "cum_waiting_at_origin": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "cum_in_network": {
+    "mean": 798.6006,
+    "max": 872.1162
+   },
+   "rain_intensity": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "active_incidents": {
+    "mean": 0.0,
+    "max": 0
+   }
+  },
+  "series": [
+   {
+    "timestamp": "2026-09-28T07:05:00+06:00",
+    "trips_generated_interval": 338.0,
+    "cum_generated": 1631403.0,
+    "cum_entered": 1630665.0,
+    "cum_completed": 1629840.2989,
+    "cum_diverted_closure": 138.739,
+    "cum_diverted_gridlock": 0.0,
+    "cum_unserved": 738.0,
+    "cum_waiting_at_origin": 0.0,
+    "cum_in_network": 685.9621,
+    "rain_intensity": 0.0,
+    "active_incidents": 0
+   },
+   {
+    "timestamp": "2026-09-28T07:10:00+06:00",
+    "trips_generated_interval": 348.0,
+    "cum_generated": 1631751.0,
+    "cum_entered": 1631013.0,
+    "cum_completed": 1630107.2869,
+    "cum_diverted_closure": 138.739,
+    "cum_diverted_gridlock": 0.0,
+    "cum_unserved": 738.0,
+    "cum_waiting_at_origin": 0.0,
+    "cum_in_network": 766.9741,
+    "rain_intensity": 0.0,
+    "active_incidents": 0
+   },
+   {
+    "timestamp": "2026-09-28T07:15:00+06:00",
+    "trips_generated_interval": 352.0,
+    "cum_generated": 1632103.0,
+    "cum_entered": 1631365.0,
+    "cum_completed": 1630423.818,
+    "cum_diverted_closure": 138.739,
+    "cum_diverted_gridlock": 0.0,
+    "cum_unserved": 738.0,
+    "cum_waiting_at_origin": 0.0,
+    "cum_in_network": 802.443,
+    "rain_intensity": 0.0,
+    "active_incidents": 0
+   },
+   "... 9 more items"
+  ]
+ }
+}

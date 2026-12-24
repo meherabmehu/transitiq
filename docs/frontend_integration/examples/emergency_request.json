@@ -1,0 +1,193 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/v1/emergency/requests",
+  "body": {
+   "origin": {
+    "lat": 23.759055,
+    "lon": 90.374913
+   },
+   "strategies": [
+    "E1",
+    "E2",
+    "E3"
+   ]
+  },
+  "role": "emergency_operator"
+ },
+ "status": 201,
+ "response": {
+  "request_id": "EMR-221533aeb1",
+  "hospital_id": "H034",
+  "results": [
+   {
+    "strategy": "E1",
+    "status": "served",
+    "road_ids": [
+     "6234996944_4963776931_0",
+     "4963776931_4963776932_0",
+     "4963776932_10026801453_0",
+     "... 3 more items"
+    ],
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       90.374996,
+       23.758397
+      ],
+      [
+       90.377651,
+       23.758502
+      ],
+      [
+       90.377786,
+       23.758508
+      ],
+      [
+       90.377786,
+       23.758508
+      ],
+      "... 21 more points"
+     ]
+    },
+    "distance_m": 1007.6,
+    "eta_s": 101.4,
+    "eta_low_s": 88.9,
+    "eta_high_s": 107.9,
+    "eta_free_flow_s": 91.2,
+    "reliability": "high",
+    "u_turn_nodes": [],
+    "context": {
+     "origin_node": 6234996944,
+     "snap_distance_m": 73.4,
+     "hospital_name": null,
+     "selection": "fastest reachable network-accessible hospital by time-dependent ETA (exact one-to-many network search, current times)",
+     "vehicle_class": "ambulance",
+     "requested_by": "export-emergency_operator",
+     "replay_time": "2026-09-28T08:00:00+06:00",
+     "time_basis": "replay",
+     "profile_note": "all motor-vehicle edges of the simulation network; closed edges excluded (simulation assumption)",
+     "hospital_note": "hospital capacity, bed availability and readiness are not known"
+    }
+   },
+   {
+    "strategy": "E2",
+    "status": "served",
+    "road_ids": [
+     "6234996944_4963776931_0",
+     "4963776931_4963776932_0",
+     "4963776932_10026801453_0",
+     "... 3 more items"
+    ],
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       90.374996,
+       23.758397
+      ],
+      [
+       90.377651,
+       23.758502
+      ],
+      [
+       90.377786,
+       23.758508
+      ],
+      [
+       90.377786,
+       23.758508
+      ],
+      "... 21 more points"
+     ]
+    },
+    "distance_m": 1007.6,
+    "eta_s": 101.4,
+    "eta_low_s": 88.9,
+    "eta_high_s": 107.9,
+    "eta_free_flow_s": 91.2,
+    "reliability": "high",
+    "u_turn_nodes": [],
+    "alternatives": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_4963776934_0",
+       "... 6 more items"
+      ],
+      "eta_s": 153.3
+     }
+    ],
+    "context": {
+     "origin_node": 6234996944,
+     "snap_distance_m": 73.4,
+     "hospital_name": null,
+     "selection": "fastest reachable network-accessible hospital by time-dependent ETA (exact one-to-many network search, current times)",
+     "vehicle_class": "ambulance",
+     "requested_by": "export-emergency_operator",
+     "replay_time": "2026-09-28T08:00:00+06:00",
+     "time_basis": "replay",
+     "profile_note": "all motor-vehicle edges of the simulation network; closed edges excluded (simulation assumption)",
+     "hospital_note": "hospital capacity, bed availability and readiness are not known"
+    }
+   },
+   {
+    "strategy": "E3",
+    "status": "estimate",
+    "road_ids": [
+     "6234996944_4963776931_0",
+     "4963776931_4963776932_0",
+     "4963776932_10026801453_0",
+     "... 3 more items"
+    ],
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       90.374996,
+       23.758397
+      ],
+      [
+       90.377651,
+       23.758502
+      ],
+      [
+       90.377786,
+       23.758508
+      ],
+      [
+       90.377786,
+       23.758508
+      ],
+      "... 21 more points"
+     ]
+    },
+    "distance_m": 1007.6,
+    "eta_s": 92.8,
+    "eta_low_s": 88.9,
+    "eta_high_s": 107.9,
+    "eta_free_flow_s": 91.2,
+    "reliability": "high",
+    "u_turn_nodes": [],
+    "estimate_type": "upper_bound_signal_priority",
+    "signal_approaches_on_route": 1,
+    "estimated_saving_s": 8.6,
+    "note": "upper bound: free-flow time on signal-controlled approaches; the delay imposed on cross traffic is measured only in active-engine experiments; no real signal is controlled",
+    "context": {
+     "origin_node": 6234996944,
+     "snap_distance_m": 73.4,
+     "hospital_name": null,
+     "selection": "fastest reachable network-accessible hospital by time-dependent ETA (exact one-to-many network search, current times)",
+     "vehicle_class": "ambulance",
+     "requested_by": "export-emergency_operator",
+     "replay_time": "2026-09-28T08:00:00+06:00",
+     "time_basis": "replay",
+     "profile_note": "all motor-vehicle edges of the simulation network; closed edges excluded (simulation assumption)",
+     "hospital_note": "hospital capacity, bed availability and readiness are not known"
+    }
+   }
+  ]
+ }
+}

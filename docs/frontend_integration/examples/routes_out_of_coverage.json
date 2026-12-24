@@ -1,0 +1,36 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/v1/routes",
+  "body": {
+   "origin": {
+    "lat": 23.95,
+    "lon": 90.2
+   },
+   "destination": {
+    "lat": 23.756202,
+    "lon": 90.399726
+   }
+  },
+  "role": null
+ },
+ "status": 422,
+ "response": {
+  "error": {
+   "code": "OUT_OF_COVERAGE",
+   "message": "origin is outside the modelled study area",
+   "details": {
+    "role": "origin",
+    "lat": 23.95,
+    "lon": 90.2,
+    "bbox": [
+     90.33,
+     23.7,
+     90.46,
+     "... 1 more items"
+    ]
+   },
+   "request_id": "30b33a32daf749619f0973833e8e2257"
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/traffic/summary",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "as_of": "2026-09-28T08:00:00+06:00",
+  "interval": 7872,
+  "time_basis": "replay",
+  "dataset_version": "v2.1",
+  "data_source": "synthetic_queue_model_v2_1",
+  "synthetic": true,
+  "edges": {
+   "edges": 517,
+   "observed": 510,
+   "missing": 7,
+   "stale": 0,
+   "closed": 0,
+   "congested_edges": 112,
+   "mean_observed_speed_kph": 26.6643333504013,
+   "routing_weight_sources": {
+    "history": 7,
+    "observed": 510
+   }
+  },
+  "congestion_level_counts": {
+   "unknown": 7,
+   "free": 345,
+   "light": 53,
+   "moderate": 48,
+   "heavy/severe": 64,
+   "standstill": 0
+  },
+  "network_state": {
+   "timestamp": "2026-09-28 08:00:00+06:00",
+   "trips_generated_interval": 378.0,
+   "cum_generated": 1635224.0,
+   "cum_entered": 1634486.0,
+   "cum_completed": 1633475.145,
+   "cum_diverted_closure": 138.739,
+   "cum_diverted_gridlock": 0.0,
+   "cum_unserved": 738.0,
+   "cum_waiting_at_origin": 0.0,
+   "cum_in_network": 872.116,
+   "rain_intensity": 0.0,
+   "active_incidents": 0.0
+  },
+  "congestion_legend": {
+   "-1": {
+    "label": "unknown",
+    "color": "#9e9e9e"
+   },
+   "0": {
+    "label": "free",
+    "color": "#2e7d32"
+   },
+   "1": {
+    "label": "light",
+    "color": "#9ccc65"
+   },
+   "2": {
+    "label": "moderate",
+    "color": "#fbc02d"
+   },
+   "3": {
+    "label": "heavy/severe",
+    "color": "#d32f2f"
+   },
+   "4": {
+    "label": "standstill",
+    "color": "#6a1b9a"
+   }
+  }
+ }
+}

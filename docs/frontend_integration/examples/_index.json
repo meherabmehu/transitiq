@@ -1,0 +1,254 @@
+[
+ {
+  "name": "health_ready",
+  "method": "GET",
+  "path": "/api/v1/health/ready",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "system_services",
+  "method": "GET",
+  "path": "/api/v1/system/services",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "network_sim",
+  "method": "GET",
+  "path": "/api/v1/network?scope=sim",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "network_metadata",
+  "method": "GET",
+  "path": "/api/v1/network/metadata",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "network_road",
+  "method": "GET",
+  "path": "/api/v1/network/roads/10105860140_10105860141_0",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "network_zones",
+  "method": "GET",
+  "path": "/api/v1/network/zones",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "network_signals",
+  "method": "GET",
+  "path": "/api/v1/network/signals",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "network_facilities",
+  "method": "GET",
+  "path": "/api/v1/network/facilities?accessible_only=true",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "traffic",
+  "method": "GET",
+  "path": "/api/v1/traffic",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "traffic_summary",
+  "method": "GET",
+  "path": "/api/v1/traffic/summary",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "traffic_history",
+  "method": "GET",
+  "path": "/api/v1/traffic/roads/10105860140_10105860141_0/history?hours=1",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "traffic_replay",
+  "method": "GET",
+  "path": "/api/v1/traffic/replay",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "predictions_15",
+  "method": "GET",
+  "path": "/api/v1/predictions?horizon_min=15",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "alerts",
+  "method": "GET",
+  "path": "/api/v1/alerts",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "routes_cooperative",
+  "method": "POST",
+  "path": "/api/v1/routes",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "routes_compare",
+  "method": "POST",
+  "path": "/api/v1/routes/compare",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "routes_alternatives",
+  "method": "POST",
+  "path": "/api/v1/routes/alternatives",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "routes_out_of_coverage",
+  "method": "POST",
+  "path": "/api/v1/routes",
+  "role": null,
+  "status": 422
+ },
+ {
+  "name": "routes_assignments",
+  "method": "GET",
+  "path": "/api/v1/routes/assignments",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "optimization_plan",
+  "method": "POST",
+  "path": "/api/v1/optimization/plans",
+  "role": "traffic_operator",
+  "status": 200
+ },
+ {
+  "name": "impact_diversion",
+  "method": "POST",
+  "path": "/api/v1/impact/diversions",
+  "role": "traffic_operator",
+  "status": 202
+ },
+ {
+  "name": "incidents_list",
+  "method": "GET",
+  "path": "/api/v1/incidents",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "incident_create",
+  "method": "POST",
+  "path": "/api/v1/incidents",
+  "role": "traffic_operator",
+  "status": 201
+ },
+ {
+  "name": "emergency_facilities",
+  "method": "GET",
+  "path": "/api/v1/emergency/facilities?lat=23.759055&lon=90.374913",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "emergency_request",
+  "method": "POST",
+  "path": "/api/v1/emergency/requests",
+  "role": "emergency_operator",
+  "status": 201
+ },
+ {
+  "name": "scenarios",
+  "method": "GET",
+  "path": "/api/v1/scenarios",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "simulation_status",
+  "method": "GET",
+  "path": "/api/v1/simulation/status",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "demand_hour",
+  "method": "GET",
+  "path": "/api/v1/demand?window=hour",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "demand_profile",
+  "method": "GET",
+  "path": "/api/v1/demand/profile",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "demand_od_matrix",
+  "method": "GET",
+  "path": "/api/v1/demand/od-matrix?window=hour",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "analytics_congestion",
+  "method": "GET",
+  "path": "/api/v1/analytics/congestion",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "analytics_bottlenecks",
+  "method": "GET",
+  "path": "/api/v1/analytics/bottlenecks",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "analytics_network_health",
+  "method": "GET",
+  "path": "/api/v1/analytics/network-health",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "analytics_replay",
+  "method": "GET",
+  "path": "/api/v1/analytics?run_id=replay&window=hour",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "evaluation_results",
+  "method": "GET",
+  "path": "/api/v1/evaluation/results",
+  "role": null,
+  "status": 200
+ },
+ {
+  "name": "evaluation_artifacts",
+  "method": "GET",
+  "path": "/api/v1/evaluation/artifacts",
+  "role": null,
+  "status": 200
+ }
+]

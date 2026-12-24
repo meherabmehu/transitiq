@@ -1,0 +1,48 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/evaluation/results",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": [
+  {
+   "scenario_id": "S02",
+   "strategy": "A@adoption=1.0",
+   "metric": "tstt_veh_h",
+   "mean": 5186.853059509949,
+   "sd": 345.11559745901775,
+   "n_seeds": 3,
+   "ci95": [
+    4792.98503059329,
+    5436.2823828774945
+   ]
+  },
+  {
+   "scenario_id": "S02",
+   "strategy": "A@adoption=1.0",
+   "metric": "mean_tt_min",
+   "mean": 15.978343663116627,
+   "sd": 1.0407947576453205,
+   "n_seeds": 3,
+   "ci95": [
+    14.788493532103507,
+    16.719714031852853
+   ]
+  },
+  {
+   "scenario_id": "S02",
+   "strategy": "A@adoption=1.0",
+   "metric": "p95_tt_min",
+   "mean": 42.4650459246503,
+   "sd": 10.31515292776928,
+   "n_seeds": 3,
+   "ci95": [
+    30.586356120308242,
+    49.16262978812059
+   ]
+  },
+  "... 1103 more items"
+ ]
+}

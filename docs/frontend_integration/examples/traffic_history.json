@@ -1,0 +1,43 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/traffic/roads/10105860140_10105860141_0/history?hours=1",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "road_id": "10105860140_10105860141_0",
+  "points": [
+   {
+    "timestamp": "2026-09-28T07:05:00+06:00",
+    "speed_kph": 36.471,
+    "flow_vph": 84.0,
+    "travel_time_s": 1.204,
+    "congestion_level": 0,
+    "quality": "ok"
+   },
+   {
+    "timestamp": "2026-09-28T07:10:00+06:00",
+    "speed_kph": 34.578,
+    "flow_vph": 108.0,
+    "travel_time_s": 1.27,
+    "congestion_level": 0,
+    "quality": "ok"
+   },
+   {
+    "timestamp": "2026-09-28T07:15:00+06:00",
+    "speed_kph": 36.027,
+    "flow_vph": 120.0,
+    "travel_time_s": 1.219,
+    "congestion_level": 0,
+    "quality": "ok"
+   },
+   "... 9 more items"
+  ],
+  "time_basis": "replay",
+  "dataset_version": "v2.1",
+  "data_source": "synthetic_queue_model_v2_1",
+  "synthetic": true
+ }
+}

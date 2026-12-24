@@ -1,0 +1,51 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/demand/profile",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "zone_id": null,
+  "profiles": {
+   "weekday": [
+    {
+     "hour": 0,
+     "mean_trips_per_day": 655.8636
+    },
+    {
+     "hour": 1,
+     "mean_trips_per_day": 444.4091
+    },
+    {
+     "hour": 2,
+     "mean_trips_per_day": 357.4545
+    },
+    "... 21 more items"
+   ],
+   "weekend": [
+    {
+     "hour": 0,
+     "mean_trips_per_day": 637.125
+    },
+    {
+     "hour": 1,
+     "mean_trips_per_day": 438.125
+    },
+    {
+     "hour": 2,
+     "mean_trips_per_day": 341.875
+    },
+    "... 21 more items"
+   ]
+  },
+  "weekday_peak_hour": {
+   "hour": 8,
+   "mean_trips_per_day": 4418.2273
+  },
+  "days": 30,
+  "weekend_days_definition": "Friday and Saturday",
+  "synthetic": true
+ }
+}

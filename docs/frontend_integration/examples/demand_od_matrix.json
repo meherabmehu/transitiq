@@ -1,0 +1,48 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/demand/od-matrix?window=hour",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "window": "hour",
+  "start": "2026-09-28T08:00:00+06:00",
+  "end": "2026-09-28T09:00:00+06:00",
+  "zones": [
+   "G00",
+   "G01",
+   "G02",
+   "... 23 more items"
+  ],
+  "destinations": [
+   "G00",
+   "G01",
+   "G02",
+   "... 23 more items"
+  ],
+  "matrix": [
+   [
+    0.0,
+    17.0,
+    14.0,
+    "... 23 more items"
+   ],
+   [
+    25.0,
+    0.0,
+    22.0,
+    "... 23 more items"
+   ],
+   [
+    18.0,
+    21.0,
+    0.0,
+    "... 23 more items"
+   ],
+   "... 23 more items"
+  ],
+  "synthetic": true
+ }
+}

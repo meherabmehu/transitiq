@@ -1,0 +1,62 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/analytics/bottlenecks",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "bottlenecks": [
+   {
+    "road_id": "1574357016_10013710133_0",
+    "cluster_id": 1574357018,
+    "entity_type": "road",
+    "period": "train_only",
+    "bottleneck_score": 0.9947,
+    "mean_utilization": 0.5991,
+    "p95_utilization": 1.5271,
+    "persistent_queue_share": 0.1946,
+    "mean_delay_sec": 187.7431,
+    "standstill_share": 0.1571,
+    "control_type": "potentially_signalized",
+    "note": "training period only (days 1-21): may be used as an ML input"
+   },
+   {
+    "road_id": "6905372554_1554731343_0",
+    "cluster_id": 10027077018,
+    "entity_type": "road",
+    "period": "train_only",
+    "bottleneck_score": 0.9666,
+    "mean_utilization": 0.5245,
+    "p95_utilization": 1.2456,
+    "persistent_queue_share": 0.2062,
+    "mean_delay_sec": 43.4641,
+    "standstill_share": 0.592,
+    "control_type": "signalized",
+    "note": "training period only (days 1-21): may be used as an ML input"
+   },
+   {
+    "road_id": "4926544730_1552436542_0",
+    "cluster_id": 10027077018,
+    "entity_type": "road",
+    "period": "train_only",
+    "bottleneck_score": 0.9652,
+    "mean_utilization": 0.302,
+    "p95_utilization": 0.6991,
+    "persistent_queue_share": 0.0362,
+    "mean_delay_sec": 63.4603,
+    "standstill_share": 0.0339,
+    "control_type": "signalized",
+    "note": "training period only (days 1-21): may be used as an ML input"
+   },
+   "... 17 more items"
+  ],
+  "periods": [
+   "full_period",
+   "train_only"
+  ],
+  "note": "computed on training days from simulator state (analysis only, not an ML input)",
+  "synthetic": true
+ }
+}

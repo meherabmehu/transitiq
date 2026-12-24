@@ -1,0 +1,149 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/network/facilities?accessible_only=true",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      90.36737,
+      23.751745
+     ]
+    },
+    "properties": {
+     "hospital_id": "H001",
+     "osm_type": "node",
+     "osm_id": 364419618,
+     "facility_type": "hospital",
+     "name": "Bangladesh Eye Hospital",
+     "name_bn": null,
+     "name_en": null,
+     "latitude": 23.751745,
+     "longitude": 90.36737,
+     "operator_type": null,
+     "healthcare_speciality": null,
+     "emergency_tag": null,
+     "emergency_service_status": "unknown",
+     "last_verified": null,
+     "osm_base_timestamp": "2026-12-24T06:17:21Z",
+     "nearest_road_node": 1787163699,
+     "snap_distance_m": 17.1,
+     "nearest_sim_node": 7106359790,
+     "sim_node_distance_m": 198.3,
+     "nearest_directed_edge": "10028801184_7106359790_0",
+     "sim_edge_distance_m": 198.4,
+     "network_distance_m": 195.2,
+     "access_sim_node": 10028801184,
+     "egress_distance_m": 183.2,
+     "egress_sim_node": 7106359790,
+     "entrance_latitude": null,
+     "entrance_longitude": null,
+     "entrance_access": "entrance_not_mapped_in_osm_query",
+     "network_accessible": true,
+     "source": "OpenStreetMap via Overpass API",
+     "verification_status": "osm_mapped_unverified",
+     "license": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   },
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      90.369748,
+      23.750195
+     ]
+    },
+    "properties": {
+     "hospital_id": "H005",
+     "osm_type": "node",
+     "osm_id": 1787174815,
+     "facility_type": "hospital",
+     "name": "Bangladesh Medical College Hospital",
+     "name_bn": null,
+     "name_en": null,
+     "latitude": 23.750195,
+     "longitude": 90.369748,
+     "operator_type": null,
+     "healthcare_speciality": null,
+     "emergency_tag": "yes",
+     "emergency_service_status": "osm_tagged_yes",
+     "last_verified": null,
+     "osm_base_timestamp": "2026-12-24T06:17:21Z",
+     "nearest_road_node": 266483754,
+     "snap_distance_m": 92.2,
+     "nearest_sim_node": 10028801184,
+     "sim_node_distance_m": 273.5,
+     "nearest_directed_edge": "10015643022_10028801184_0",
+     "sim_edge_distance_m": 272.7,
+     "network_distance_m": 400.5,
+     "access_sim_node": 10028801184,
+     "egress_distance_m": 476.6,
+     "egress_sim_node": 10015643022,
+     "entrance_latitude": null,
+     "entrance_longitude": null,
+     "entrance_access": "entrance_not_mapped_in_osm_query",
+     "network_accessible": true,
+     "source": "OpenStreetMap via Overpass API",
+     "verification_status": "osm_mapped_unverified",
+     "license": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   },
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      90.368919,
+      23.751595
+     ]
+    },
+    "properties": {
+     "hospital_id": "H006",
+     "osm_type": "node",
+     "osm_id": 1787175313,
+     "facility_type": "hospital",
+     "name": "\u0987\u09ac\u09a8\u09c7 \u09b8\u09bf\u09a8\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+     "name_bn": null,
+     "name_en": "Ibn Sina Hospital",
+     "latitude": 23.751595,
+     "longitude": 90.368919,
+     "operator_type": null,
+     "healthcare_speciality": null,
+     "emergency_tag": "yes",
+     "emergency_service_status": "osm_tagged_yes",
+     "last_verified": null,
+     "osm_base_timestamp": "2026-12-24T06:17:21Z",
+     "nearest_road_node": 642646023,
+     "snap_distance_m": 104.8,
+     "nearest_sim_node": 10028801184,
+     "sim_node_distance_m": 111.2,
+     "nearest_directed_edge": "10015643022_10028801184_0",
+     "sim_edge_distance_m": 110.9,
+     "network_distance_m": 285.5,
+     "access_sim_node": 10028801184,
+     "egress_distance_m": 357.6,
+     "egress_sim_node": 10015643022,
+     "entrance_latitude": null,
+     "entrance_longitude": null,
+     "entrance_access": "entrance_not_mapped_in_osm_query",
+     "network_accessible": true,
+     "source": "OpenStreetMap via Overpass API",
+     "verification_status": "osm_mapped_unverified",
+     "license": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   },
+   "... 87 more items"
+  ],
+  "source": "OpenStreetMap (ODbL)",
+  "note": "locations from OSM; bed capacity, emergency readiness and opening hours are NOT known"
+ }
+}

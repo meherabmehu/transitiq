@@ -1,0 +1,66 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/traffic",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "as_of": "2026-09-28T08:00:00+06:00",
+  "data_age_s": 0,
+  "stale": false,
+  "time_basis": "replay",
+  "dataset_version": "v2.1",
+  "data_source": "synthetic_queue_model_v2_1",
+  "synthetic": true,
+  "edges": [
+   {
+    "road_id": "10013687604_364972329_0",
+    "speed_kph": 26.944,
+    "flow_vph": 576.0,
+    "queue_veh": null,
+    "congestion_level": 0,
+    "travel_time_s": 11.48,
+    "incident": null,
+    "closed": false,
+    "quality": "ok",
+    "estimate_kph": null,
+    "estimate_source": null,
+    "observation_age_intervals": 0,
+    "capacity_multiplier": null
+   },
+   {
+    "road_id": "10013687611_10013687604_0",
+    "speed_kph": 25.28,
+    "flow_vph": 60.0,
+    "queue_veh": null,
+    "congestion_level": 0,
+    "travel_time_s": 10.148,
+    "incident": null,
+    "closed": false,
+    "quality": "ok",
+    "estimate_kph": null,
+    "estimate_source": null,
+    "observation_age_intervals": 0,
+    "capacity_multiplier": null
+   },
+   {
+    "road_id": "10013687611_386845646_0",
+    "speed_kph": 2.79,
+    "flow_vph": 312.0,
+    "queue_veh": null,
+    "congestion_level": 3,
+    "travel_time_s": 40.766,
+    "incident": null,
+    "closed": false,
+    "quality": "ok",
+    "estimate_kph": null,
+    "estimate_source": null,
+    "observation_age_intervals": 0,
+    "capacity_multiplier": null
+   },
+   "... 514 more items"
+  ]
+ }
+}

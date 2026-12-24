@@ -1,0 +1,45 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/analytics/congestion",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "events": 2909,
+  "incident_associated": 16,
+  "by_period": [
+   {
+    "peak_period": false,
+    "events": 1837,
+    "mean_duration_min": 1559.7251
+   },
+   {
+    "peak_period": true,
+    "events": 1072,
+    "mean_duration_min": 73.834
+   }
+  ],
+  "top_roads": [
+   {
+    "road_id": "10013687611_386845646_0",
+    "events": 1,
+    "total_min": 43200
+   },
+   {
+    "road_id": "10013687612_386845646_0",
+    "events": 1,
+    "total_min": 43200
+   },
+   {
+    "road_id": "10013710126_10013710140_0",
+    "events": 1,
+    "total_min": 43200
+   },
+   "... 12 more items"
+  ],
+  "definition": "two-interval enter/exit rule on the observed congestion class (datasets/derived)",
+  "synthetic": true
+ }
+}

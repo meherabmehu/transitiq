@@ -1,0 +1,61 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/predictions?horizon_min=15",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "as_of": "2026-09-28T08:00:00+06:00",
+  "data_age_s": 0,
+  "stale": false,
+  "time_basis": null,
+  "dataset_version": null,
+  "data_source": null,
+  "synthetic": true,
+  "horizon_min": 15,
+  "predictions": [
+   {
+    "road_id": "10013687604_364972329_0",
+    "horizon_min": 15,
+    "predicted_speed_kph": 30.949,
+    "lower_kph": 28.917,
+    "upper_kph": 32.98,
+    "predicted_congestion_level": 0,
+    "model": "xgboost@pred-v2.1-2026.12.24",
+    "reliability": "high",
+    "degraded": false,
+    "uncertainty_reliable": true,
+    "ood": false
+   },
+   {
+    "road_id": "10013687611_10013687604_0",
+    "horizon_min": 15,
+    "predicted_speed_kph": 25.529,
+    "lower_kph": 23.498,
+    "upper_kph": 27.561,
+    "predicted_congestion_level": 0,
+    "model": "xgboost@pred-v2.1-2026.12.24",
+    "reliability": "high",
+    "degraded": false,
+    "uncertainty_reliable": true,
+    "ood": false
+   },
+   {
+    "road_id": "10013687611_386845646_0",
+    "horizon_min": 15,
+    "predicted_speed_kph": 3.687,
+    "lower_kph": 2.814,
+    "upper_kph": 4.56,
+    "predicted_congestion_level": 3,
+    "model": "xgboost@pred-v2.1-2026.12.24",
+    "reliability": "high",
+    "degraded": false,
+    "uncertainty_reliable": true,
+    "ood": false
+   },
+   "... 514 more items"
+  ]
+ }
+}

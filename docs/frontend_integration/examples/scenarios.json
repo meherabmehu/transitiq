@@ -1,0 +1,90 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/scenarios",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": [
+  {
+   "scenario_id": "S01",
+   "title": "Normal traffic",
+   "purpose": "reference weekday behaviour",
+   "strategies": [
+    "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+    "C-F (Phase 2+)"
+   ],
+   "description": "Normal traffic (historical V2.1 days)",
+   "demand_profile": "P03",
+   "start_time": "08:00",
+   "duration_minutes": 120,
+   "recovery_duration_minutes": 180,
+   "random_seed": 42,
+   "affected_roads": [],
+   "incident_configuration": null,
+   "evaluation_metrics": [
+    "network speed",
+    "TSTT incl. origin waiting",
+    "queue",
+    "... 1 more items"
+   ],
+   "implementation_status": "executable",
+   "twin_support": "full",
+   "twin_notes": "demand profile only (no incident in the scenario)"
+  },
+  {
+   "scenario_id": "S02",
+   "title": "Morning rush hour",
+   "purpose": "peak congestion and prediction",
+   "strategies": [
+    "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+    "C-F (Phase 2+)"
+   ],
+   "description": "Morning rush hour (weekday 08-11)",
+   "demand_profile": "P02",
+   "start_time": "08:00",
+   "duration_minutes": 180,
+   "recovery_duration_minutes": 180,
+   "random_seed": 42,
+   "affected_roads": [],
+   "incident_configuration": null,
+   "evaluation_metrics": [
+    "network speed",
+    "TSTT incl. origin waiting",
+    "queue",
+    "... 1 more items"
+   ],
+   "implementation_status": "executable",
+   "twin_support": "full",
+   "twin_notes": "demand profile only (no incident in the scenario)"
+  },
+  {
+   "scenario_id": "S03",
+   "title": "Evening rush hour",
+   "purpose": "peak congestion and prediction",
+   "strategies": [
+    "A (shortest distance) or B (current fastest travel time); current fixed-time signals",
+    "C-F (Phase 2+)"
+   ],
+   "description": "Evening rush hour (weekday 16-20)",
+   "demand_profile": "P05",
+   "start_time": "17:00",
+   "duration_minutes": 180,
+   "recovery_duration_minutes": 180,
+   "random_seed": 42,
+   "affected_roads": [],
+   "incident_configuration": null,
+   "evaluation_metrics": [
+    "network speed",
+    "TSTT incl. origin waiting",
+    "queue",
+    "... 1 more items"
+   ],
+   "implementation_status": "executable",
+   "twin_support": "full",
+   "twin_notes": "demand profile only (no incident in the scenario)"
+  },
+  "... 17 more items"
+ ]
+}

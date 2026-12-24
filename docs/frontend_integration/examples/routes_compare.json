@@ -1,0 +1,473 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/v1/routes/compare",
+  "body": {
+   "origin": {
+    "lat": 23.759055,
+    "lon": 90.374913
+   },
+   "destination": {
+    "lat": 23.756202,
+    "lon": 90.399726
+   }
+  },
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "strategies": {
+   "A": {
+    "as_of": "2026-09-28T08:00:00+06:00",
+    "stale": false,
+    "recommended_index": 0,
+    "fairness_fallback": false,
+    "routes": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_5612405821_0",
+       "... 39 more items"
+      ],
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         90.374996,
+         23.758397
+        ],
+        [
+         90.377651,
+         23.758502
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        "... 144 more points"
+       ]
+      },
+      "distance_m": 4080.5,
+      "eta_s": 726.7,
+      "eta_free_flow_s": 392.4,
+      "predicted_detour_pct": 0.0,
+      "marginal_network_cost_s": 955.0,
+      "max_predicted_congestion": 3,
+      "explanation": "shortest legal distance; ETA 12.1 min (+0.0 min vs fastest); network cost +0% vs fastest route; 9 heavily congested segment(s); ETA reliability medium",
+      "eta_low_s": 599.0,
+      "eta_high_s": 845.6,
+      "reliability": "medium",
+      "legal": true,
+      "u_turn_nodes": [],
+      "eta_sources": [
+       "+15min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "+5min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "current"
+      ]
+     }
+    ],
+    "reason": null,
+    "strategy": "A",
+    "assignment_id": null,
+    "snapping": {
+     "origin_node": 6234996944,
+     "origin_snap_m": 73.4,
+     "destination_node": 11612554252,
+     "destination_snap_m": 63.7
+    },
+    "cost_basis": "length_m",
+    "prediction_model": null,
+    "time_basis": "replay",
+    "dataset_version": "v2.1",
+    "synthetic": true,
+    "limitations": [
+     "ETA band includes the measured travel-time formula bias (+14 % / -6 %)",
+     "legal coverage limited to OSM-mapped restrictions",
+     "traffic is replayed synthetic V2.1 history, not live Dhaka traffic"
+    ]
+   },
+   "B": {
+    "as_of": "2026-09-28T08:00:00+06:00",
+    "stale": false,
+    "recommended_index": 0,
+    "fairness_fallback": false,
+    "routes": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_5612405821_0",
+       "... 39 more items"
+      ],
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         90.374996,
+         23.758397
+        ],
+        [
+         90.377651,
+         23.758502
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        "... 144 more points"
+       ]
+      },
+      "distance_m": 4080.5,
+      "eta_s": 726.7,
+      "eta_free_flow_s": 392.4,
+      "predicted_detour_pct": 0.0,
+      "marginal_network_cost_s": 955.0,
+      "max_predicted_congestion": 3,
+      "explanation": "fastest on current observed travel times; ETA 12.1 min (+0.0 min vs fastest); network cost +0% vs fastest route; 9 heavily congested segment(s); ETA reliability medium",
+      "eta_low_s": 599.0,
+      "eta_high_s": 845.6,
+      "reliability": "medium",
+      "legal": true,
+      "u_turn_nodes": [],
+      "eta_sources": [
+       "+15min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "+5min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "current"
+      ]
+     }
+    ],
+    "reason": null,
+    "strategy": "B",
+    "assignment_id": null,
+    "snapping": {
+     "origin_node": 6234996944,
+     "origin_snap_m": 73.4,
+     "destination_node": 11612554252,
+     "destination_snap_m": 63.7
+    },
+    "cost_basis": "observed travel time (s)",
+    "prediction_model": null,
+    "time_basis": "replay",
+    "dataset_version": "v2.1",
+    "synthetic": true,
+    "limitations": [
+     "ETA band includes the measured travel-time formula bias (+14 % / -6 %)",
+     "legal coverage limited to OSM-mapped restrictions",
+     "traffic is replayed synthetic V2.1 history, not live Dhaka traffic"
+    ]
+   },
+   "C": {
+    "as_of": "2026-09-28T08:00:00+06:00",
+    "stale": false,
+    "recommended_index": 0,
+    "fairness_fallback": false,
+    "routes": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_5612405821_0",
+       "... 39 more items"
+      ],
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         90.374996,
+         23.758397
+        ],
+        [
+         90.377651,
+         23.758502
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        "... 144 more points"
+       ]
+      },
+      "distance_m": 4080.5,
+      "eta_s": 726.7,
+      "eta_free_flow_s": 392.4,
+      "predicted_detour_pct": 0.0,
+      "marginal_network_cost_s": 955.0,
+      "max_predicted_congestion": 3,
+      "explanation": "fastest on predicted travel times; ETA 12.1 min (+0.0 min vs fastest); network cost +0% vs fastest route; 9 heavily congested segment(s); ETA reliability medium",
+      "eta_low_s": 599.0,
+      "eta_high_s": 845.6,
+      "reliability": "medium",
+      "legal": true,
+      "u_turn_nodes": [],
+      "eta_sources": [
+       "+15min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "+5min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "current"
+      ]
+     }
+    ],
+    "reason": null,
+    "strategy": "C",
+    "assignment_id": null,
+    "snapping": {
+     "origin_node": 6234996944,
+     "origin_snap_m": 73.4,
+     "destination_node": 11612554252,
+     "destination_snap_m": 63.7
+    },
+    "cost_basis": "predicted travel time (s)",
+    "prediction_model": "xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+    "time_basis": "replay",
+    "dataset_version": "v2.1",
+    "synthetic": true,
+    "limitations": [
+     "ETA band includes the measured travel-time formula bias (+14 % / -6 %)",
+     "legal coverage limited to OSM-mapped restrictions",
+     "traffic is replayed synthetic V2.1 history, not live Dhaka traffic"
+    ]
+   },
+   "D": {
+    "as_of": "2026-09-28T08:00:00+06:00",
+    "stale": false,
+    "recommended_index": 0,
+    "fairness_fallback": false,
+    "routes": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_5612405821_0",
+       "... 39 more items"
+      ],
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         90.374996,
+         23.758397
+        ],
+        [
+         90.377651,
+         23.758502
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        "... 144 more points"
+       ]
+      },
+      "distance_m": 4080.5,
+      "eta_s": 726.7,
+      "eta_free_flow_s": 392.4,
+      "predicted_detour_pct": 0.0,
+      "marginal_network_cost_s": 955.0,
+      "max_predicted_congestion": 3,
+      "explanation": "lowest marginal network cost given anticipated load (no prediction); ETA 12.1 min (+0.0 min vs fastest); network cost +0% vs fastest route; 9 heavily congested segment(s); ETA reliability medium",
+      "eta_low_s": 599.0,
+      "eta_high_s": 845.6,
+      "reliability": "medium",
+      "legal": true,
+      "u_turn_nodes": [],
+      "eta_sources": [
+       "+15min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "+5min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "current"
+      ]
+     }
+    ],
+    "reason": null,
+    "strategy": "D",
+    "assignment_id": null,
+    "snapping": {
+     "origin_node": 6234996944,
+     "origin_snap_m": 73.4,
+     "destination_node": 11612554252,
+     "destination_snap_m": 63.7
+    },
+    "cost_basis": "marginal travel time with anticipated load (s)",
+    "prediction_model": null,
+    "time_basis": "replay",
+    "dataset_version": "v2.1",
+    "synthetic": true,
+    "limitations": [
+     "ETA band includes the measured travel-time formula bias (+14 % / -6 %)",
+     "legal coverage limited to OSM-mapped restrictions",
+     "traffic is replayed synthetic V2.1 history, not live Dhaka traffic"
+    ]
+   },
+   "E": {
+    "as_of": "2026-09-28T08:00:00+06:00",
+    "stale": false,
+    "recommended_index": 0,
+    "fairness_fallback": false,
+    "routes": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_5612405821_0",
+       "... 39 more items"
+      ],
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         90.374996,
+         23.758397
+        ],
+        [
+         90.377651,
+         23.758502
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        "... 144 more points"
+       ]
+      },
+      "distance_m": 4080.5,
+      "eta_s": 726.7,
+      "eta_free_flow_s": 392.4,
+      "predicted_detour_pct": 0.0,
+      "marginal_network_cost_s": 955.0,
+      "max_predicted_congestion": 3,
+      "explanation": "lowest predicted marginal network cost given anticipated load; ETA 12.1 min (+0.0 min vs fastest); network cost +0% vs fastest route; 9 heavily congested segment(s); ETA reliability medium",
+      "eta_low_s": 599.0,
+      "eta_high_s": 845.6,
+      "reliability": "medium",
+      "legal": true,
+      "u_turn_nodes": [],
+      "eta_sources": [
+       "+15min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "+5min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "current"
+      ]
+     }
+    ],
+    "reason": null,
+    "strategy": "E",
+    "assignment_id": null,
+    "snapping": {
+     "origin_node": 6234996944,
+     "origin_snap_m": 73.4,
+     "destination_node": 11612554252,
+     "destination_snap_m": 63.7
+    },
+    "cost_basis": "marginal travel time with anticipated load (s)",
+    "prediction_model": "xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+    "time_basis": "replay",
+    "dataset_version": "v2.1",
+    "synthetic": true,
+    "limitations": [
+     "ETA band includes the measured travel-time formula bias (+14 % / -6 %)",
+     "legal coverage limited to OSM-mapped restrictions",
+     "traffic is replayed synthetic V2.1 history, not live Dhaka traffic"
+    ]
+   },
+   "F": {
+    "as_of": "2026-09-28T08:00:00+06:00",
+    "stale": false,
+    "recommended_index": 0,
+    "fairness_fallback": false,
+    "routes": [
+     {
+      "road_ids": [
+       "6234996944_4963776931_0",
+       "4963776931_4963776933_0",
+       "4963776933_5612405821_0",
+       "... 39 more items"
+      ],
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         90.374996,
+         23.758397
+        ],
+        [
+         90.377651,
+         23.758502
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        [
+         90.377786,
+         23.758508
+        ],
+        "... 144 more points"
+       ]
+      },
+      "distance_m": 4080.5,
+      "eta_s": 726.7,
+      "eta_free_flow_s": 392.4,
+      "predicted_detour_pct": 0.0,
+      "marginal_network_cost_s": 955.0,
+      "max_predicted_congestion": 3,
+      "explanation": "lowest predicted marginal network cost within +15% of the fastest ETA; ETA 12.1 min (+0.0 min vs fastest); network cost +0% vs fastest route; 9 heavily congested segment(s); ETA reliability medium",
+      "eta_low_s": 599.0,
+      "eta_high_s": 845.6,
+      "reliability": "medium",
+      "legal": true,
+      "u_turn_nodes": [],
+      "eta_sources": [
+       "+15min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "+5min:xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+       "current"
+      ]
+     }
+    ],
+    "reason": null,
+    "strategy": "F",
+    "assignment_id": null,
+    "snapping": {
+     "origin_node": 6234996944,
+     "origin_snap_m": 73.4,
+     "destination_node": 11612554252,
+     "destination_snap_m": 63.7
+    },
+    "cost_basis": "marginal travel time with anticipated load (s)",
+    "prediction_model": "xgboost@pred-v2.1-2026.12.24+fallback(180 roads)",
+    "time_basis": "replay",
+    "dataset_version": "v2.1",
+    "synthetic": true,
+    "limitations": [
+     "ETA band includes the measured travel-time formula bias (+14 % / -6 %)",
+     "legal coverage limited to OSM-mapped restrictions",
+     "traffic is replayed synthetic V2.1 history, not live Dhaka traffic"
+    ]
+   }
+  },
+  "snapping": {
+   "origin_node": 6234996944,
+   "origin_snap_m": 73.4,
+   "destination_node": 11612554252,
+   "destination_snap_m": 63.7
+  },
+  "note": "no ledger entries are recorded for comparisons"
+ }
+}

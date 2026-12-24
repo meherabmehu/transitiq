@@ -2,7 +2,7 @@
 
 **Predictive Urban Mobility Intelligence and Dynamic Traffic Optimization System.** Our entry to YSSE Innovation 1.0 (Inter-Wing Hackathon 2026), Problem 05 Smart Mobility, with Dhaka, Bangladesh as the study area.
 
-> **Current status: the data foundation is complete** (Phase 1 research and V1 data, Phase 1.5 audit and V2, Phase 1.6 final dataset engineering with V2.1, supplementary real data, derived network data, scenarios and the Phase 2 handoff). The API, routing coordinator, prediction models, frontend and experiments are designed but **not implemented yet**. All traffic data in this repository is **synthetic**. Road network, facilities, restrictions and signal tags are real OpenStreetMap data; DhaTraX is the only real traffic measurement, used for calibration.
+> **Current status: the data foundation (Phases 1–1.6) and the backend (Phases 2A and 2B) are implemented.** The backend includes the FastAPI service, turn-aware routing, strategies A–F, emergency routing E1–E3, congestion prediction, alerts, incidents, the digital twin, network-impact analysis, analytics and paired experiments. The **frontend is not started** and is on hold. Phase 2B status and limits: [docs/phase_2b_completion_report.md](docs/phase_2b_completion_report.md) and [docs/phase_2b_hardening_completion_report.md](docs/phase_2b_hardening_completion_report.md). All traffic data in this repository is **synthetic**. Road network, facilities, restrictions and signal tags are real OpenStreetMap data; DhaTraX is the only real traffic measurement, used for calibration.
 
 ## Problem
 
@@ -33,7 +33,10 @@ Details: [plan.md](plan.md) (master plan), [docs/algorithms.md](docs/algorithms.
 | Scenario data: catalog S01-S20, 150-incident library, 2,000 emergency requests, diversion, adoption, signal-plan, sensor-failure, weather and event profiles; two data pilots | Implemented (data only) |
 | Operational and simulator feature manifests, leakage report, frozen baselines | Implemented |
 | Dataset registry and complete manifest with checksums | Implemented |
-| Backend, routing coordinator, ML models, frontend, experiments | Planned (Phase 2 onwards) |
+| Backend API (`backend/`): network, traffic replay, prediction, alerts, routing A–F, emergency E1–E3, incidents, digital twin and paired comparisons, network impact, analytics, WebSocket | Implemented (Phases 2A/2B); see [backend/README.md](backend/README.md) |
+| Congestion prediction models (`ml/`, `models/`): XGBoost 5/15/30 min, onset classifier, conformal intervals, leakage and integrity guards | Implemented; synthetic evaluation only |
+| Paired experiments (`experiments/phase2b/`): strategies A–F, adoption, prediction error, fairness, 70 diversion pairs, emergency E1–E3 | Implemented; results in `experiments/phase2b/results/` |
+| Frontend (8 pages) | Not started (on hold); integration guide in [docs/frontend_integration/](docs/frontend_integration/README.md) |
 
 ## Architecture overview
 
@@ -94,7 +97,8 @@ Large tables (`historical_traffic`, `traffic_features`, `traffic_targets` per ve
 ## Testing
 
 ```bash
-python -m pytest -q                                   # 69 tests, all pass on 24 Dec 2026 (results: datasets/validation/v2_1/test_results.txt)
+python -m pytest -q tests                             # repository data and integrity tests
+cd backend && ../.venv/Scripts/python.exe -m pytest -q   # backend suite (API, routing, prediction, twin, experiments core)
 python scripts/validate_datasets.py --version v2.1    # V2.1: 47 checks -> datasets/validation/v2_1/quality_report.md
 python scripts/validate_datasets.py --version v2      # V2: 47 checks
 python scripts/validate_datasets.py --version v1      # V1: 49 checks
@@ -125,7 +129,7 @@ See [docs/dataset_sources.md](docs/dataset_sources.md) and [docs/data_dictionary
 * **Time of day.** V2.1 night signal plans make controlled approaches twice as fast at night as at the peak, but the plans are assumptions, and daytime peaks remain weak.
 * **Estimated attributes.** Lanes (22 % of simulation edges), free-flow speeds, capacities, 51 of 73 controlled approaches and all signal timings are estimated.
 * **Mixed traffic.** It is represented by an average vehicle. OSM turn restrictions are sparse.
-* **Scope of results.** Forecasting and routing results, once produced, will be valid for the simulated environment only.
+* **Scope of results.** Forecasting, routing, optimisation and emergency results are valid for the simulated environment only. See the Phase 2B reports for model-specific limits (signal-jitter robustness, ETA bias, scenario coverage).
 
 Full list: [docs/dataset_limitations.md](docs/dataset_limitations.md), [docs/dataset_v1_v2_v2_1_comparison.md](docs/dataset_v1_v2_v2_1_comparison.md) and [plan.md §22](plan.md).
 
@@ -134,5 +138,7 @@ Full list: [docs/dataset_limitations.md](docs/dataset_limitations.md), [docs/dat
 [plan.md](plan.md) · [research](docs/research.md) · [architecture](docs/architecture.md) · [algorithms](docs/algorithms.md) · [evaluation design](docs/evaluation.md) · [API specification](docs/api_specification.md) · [requirements traceability](docs/requirements_traceability.md) · [dataset sources](docs/dataset_sources.md) · [data dictionary](docs/data_dictionary.md) · [assumptions](docs/assumptions.md) · [competition compliance](docs/competition_compliance.md) · [development roadmap](docs/development_roadmap.md) · [quality report V1](datasets/validation/quality_report.md) · [quality report V2](datasets/validation/v2/quality_report.md)
 
 Phase 1.5: [plan](docs/phase_1_5_plan.md) · [completion report](docs/phase_1_5_completion_report.md) · [V1 vs V2](docs/dataset_v1_vs_v2.md) · [calibration](docs/calibration_report.md) · [methodology](docs/dataset_methodology.md) · [limitations](docs/dataset_limitations.md) · [reproducibility](docs/reproducibility.md) · audits: [V1 dataset](docs/audits/phase1_dataset_audit.md), [road network](docs/audits/road_network_audit.md), [DhaTraX](docs/audits/dhatrax_verification.md), [gridlock](docs/audits/gridlock_root_cause.md), [feature leakage](docs/audits/feature_leakage_audit.md) · [calibration sources](docs/research/traffic_calibration_sources.md)
+
+Phase 2B: [completion report](docs/phase_2b_completion_report.md) · [hardening report](docs/phase_2b_hardening_completion_report.md) · [research questions Q1–Q5](docs/research/research_questions_q1_q5.md) · [scientific evaluation](docs/research/phase2b_scientific_evaluation.md) · [network optimisation](docs/network_optimization_report.md) · [routing engine](docs/routing_engine_report.md) · [emergency intelligence](docs/emergency_intelligence_report.md) · [scenario capability matrix](docs/scenario_capability_matrix.md) · [performance](docs/phase2b_performance_report.md) · [frontend integration](docs/frontend_integration/README.md) · [real-time data availability](docs/research/real_time_traffic_data_availability.md) · [backend](backend/README.md)
 
 Phase 1.6: [plan](docs/phase_1_6_plan.md) · [completion report](docs/phase_1_6_completion_report.md) · [Phase 2 readiness](docs/phase_2_readiness.md) · [Phase 2 handoff](docs/phase_2_handoff.md) · [V1/V2/V2.1 comparison](docs/dataset_v1_v2_v2_1_comparison.md) · [final calibration](docs/final_calibration_report.md) · [dataset inventory](docs/final_dataset_inventory.md) · [scenario catalog](docs/scenario_catalog.md) · [feature matrix](docs/feature_dataset_matrix.md) · [frontend plan](docs/frontend_product_plan.md) · [research review](docs/research/final_research_review.md) · [DhaTraX provenance](docs/research/dhatrax_provenance.md) · audits: [trip accounting](docs/audits/trip_accounting_reconciliation.md), [measurement](docs/audits/traffic_measurement_verification.md), [flow](docs/audits/traffic_flow_audit.md), [temporal variation](docs/audits/temporal_variation_audit.md), [final data quality](docs/audits/final_data_quality_audit.md) · ML: [feature inventory](docs/ml/feature_inventory.md), [readiness](docs/ml/ml_dataset_readiness.md)

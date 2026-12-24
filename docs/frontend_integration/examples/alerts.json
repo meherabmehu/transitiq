@@ -1,0 +1,54 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/alerts",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": [
+  {
+   "alert_id": "10013687611_386845646_0:event:7860",
+   "road_id": "10013687611_386845646_0",
+   "level": "critical",
+   "horizon_min": 0,
+   "confidence": 1.0,
+   "issued_at": "2026-09-28T08:00:00+06:00",
+   "kind": "current",
+   "expires_at": "2026-09-28T08:05:00+06:00",
+   "data_age_s": 0,
+   "stale": false,
+   "acknowledged": false,
+   "source": "observed_speed_ratio"
+  },
+  {
+   "alert_id": "10013687612_386845646_0:event:7860",
+   "road_id": "10013687612_386845646_0",
+   "level": "critical",
+   "horizon_min": 0,
+   "confidence": 1.0,
+   "issued_at": "2026-09-28T08:00:00+06:00",
+   "kind": "current",
+   "expires_at": "2026-09-28T08:05:00+06:00",
+   "data_age_s": 0,
+   "stale": false,
+   "acknowledged": false,
+   "source": "observed_speed_ratio"
+  },
+  {
+   "alert_id": "10013710126_10013710140_0:event:7860",
+   "road_id": "10013710126_10013710140_0",
+   "level": "critical",
+   "horizon_min": 0,
+   "confidence": 1.0,
+   "issued_at": "2026-09-28T08:00:00+06:00",
+   "kind": "current",
+   "expires_at": "2026-09-28T08:05:00+06:00",
+   "data_age_s": 0,
+   "stale": false,
+   "acknowledged": false,
+   "source": "observed_speed_ratio"
+  },
+  "... 79 more items"
+ ]
+}

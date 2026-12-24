@@ -1,0 +1,42 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/routes/assignments",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "assignments": {
+   "recommended": 1
+  },
+  "edges_with_load": 42,
+  "total_anticipated_vph": 84.0,
+  "window_s": 900.0,
+  "scope": "process-local (single worker)",
+  "adoption_probability": 0.5,
+  "load_weights": {
+   "recommended": 0.5,
+   "accepted": 1.0,
+   "released": 0.0,
+   "expired": 0.0
+  },
+  "live": 1,
+  "stored": 1,
+  "max_items": 20000,
+  "recommended_vehicles": 1.0,
+  "accepted_vehicles": 0,
+  "effective_vehicles": 0.5,
+  "counters": {
+   "added": 1,
+   "superseded": 0,
+   "released": 0,
+   "accepted": 0,
+   "expired": 0,
+   "evicted": 0,
+   "purged": 0,
+   "rejected_transitions": 0
+  },
+  "passed_edge_slack_s": 300.0
+ }
+}

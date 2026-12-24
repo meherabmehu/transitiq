@@ -1,0 +1,61 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/demand?window=hour",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "window": "hour: 2026-09-28T08:00:00+06:00 to 2026-09-28T09:00:00+06:00 (replay time)",
+  "zones": [
+   {
+    "zone_id": "Z00",
+    "zone_type": "internal",
+    "lat": 23.7748,
+    "lon": 90.391,
+    "trips_produced": 87.0,
+    "trips_attracted": 115.0
+   },
+   {
+    "zone_id": "Z01",
+    "zone_type": "internal",
+    "lat": 23.7591,
+    "lon": 90.3749,
+    "trips_produced": 77.0,
+    "trips_attracted": 112.0
+   },
+   {
+    "zone_id": "Z02",
+    "zone_type": "internal",
+    "lat": 23.7644,
+    "lon": 90.4009,
+    "trips_produced": 85.0,
+    "trips_attracted": 117.0
+   },
+   "... 23 more items"
+  ],
+  "top_od_pairs": [
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z12",
+    "expected_trips": 41.464,
+    "realized_trips": 44
+   },
+   {
+    "origin_zone": "Z10",
+    "destination_zone": "Z09",
+    "expected_trips": 40.8721,
+    "realized_trips": 43
+   },
+   {
+    "origin_zone": "Z11",
+    "destination_zone": "Z10",
+    "expected_trips": 29.3539,
+    "realized_trips": 39
+   },
+   "... 17 more items"
+  ],
+  "synthetic": true
+ }
+}

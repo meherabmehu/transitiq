@@ -1,0 +1,36 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/v1/impact/diversions",
+  "body": {
+   "source_road_id": "10105860140_10105860141_0",
+   "diversion_pct": 30,
+   "duration_min": 60
+  },
+  "role": "traffic_operator"
+ },
+ "status": 202,
+ "response": {
+  "job_id": "imp_3afbf7c14e3b",
+  "status": "running",
+  "request": {
+   "source_road_id": "10105860140_10105860141_0",
+   "diversion_pct": 30.0,
+   "start_interval": 96,
+   "duration_intervals": 12,
+   "seed": 42
+  },
+  "requested_by": "export-traffic_operator",
+  "submitted_at": 1798133195.0753193,
+  "started_at": 1798133195.0753193,
+  "finished_at": null,
+  "result": null,
+  "error": null,
+  "synthetic": true,
+  "result_type": "simulation",
+  "limitations": [
+   "Simulation result on the synthetic V2.1 network (fluid queue model); signal timings are assumed, demand above 0.6 of capacity degrades and 0.7 or more gridlocks; not a Dhaka measurement."
+  ],
+  "poll": "/api/v1/impact/diversions/imp_3afbf7c14e3b"
+ }
+}

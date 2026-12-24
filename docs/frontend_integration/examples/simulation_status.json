@@ -1,0 +1,28 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/simulation/status",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "run_id": null,
+  "sim_time": null,
+  "state": "idle",
+  "simulated": true,
+  "scenario_id": null,
+  "seed": null,
+  "strategy": null,
+  "demand_multiplier": null,
+  "speed": null,
+  "interval": null,
+  "total_intervals": null,
+  "progress": null,
+  "step_time_ms": null,
+  "kpis": null,
+  "live_incidents_applied": null,
+  "result_path": null,
+  "error": null
+ }
+}

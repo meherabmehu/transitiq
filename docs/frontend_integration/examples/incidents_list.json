@@ -1,0 +1,18 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/incidents",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "items": [],
+  "pagination": {
+   "limit": 20,
+   "offset": 0,
+   "total": 0,
+   "next_offset": null
+  }
+ }
+}

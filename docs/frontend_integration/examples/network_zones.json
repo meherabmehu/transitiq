@@ -1,0 +1,68 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/network/zones",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "id": "Z00",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      90.390997,
+      23.774833
+     ]
+    },
+    "properties": {
+     "zone_id": "Z00",
+     "zone_type": "internal",
+     "node_id": 1552436734,
+     "loading_capacity_vph": 10800.0
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "Z01",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      90.374913,
+      23.759055
+     ]
+    },
+    "properties": {
+     "zone_id": "Z01",
+     "zone_type": "internal",
+     "node_id": 123044750,
+     "loading_capacity_vph": 20520.0
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "Z02",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      90.400894,
+      23.764402
+     ]
+    },
+    "properties": {
+     "zone_id": "Z02",
+     "zone_type": "internal",
+     "node_id": 10013710136,
+     "loading_capacity_vph": 9100.0
+    }
+   },
+   "... 23 more items"
+  ],
+  "synthetic": true,
+  "note": "synthetic demand zones (18 internal, 8 gateways) of the simulation, not census zones"
+ }
+}

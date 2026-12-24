@@ -1,0 +1,18 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/v1/traffic/replay",
+  "body": null,
+  "role": null
+ },
+ "status": 200,
+ "response": {
+  "interval": 7872,
+  "replay_time": "2026-09-28T08:00:00+06:00",
+  "speed": 0.0,
+  "history_start": "2026-09-01T00:00:00+06:00",
+  "history_end": "2026-09-30T23:55:00+06:00",
+  "time_basis": "replay",
+  "note": "replayed SYNTHETIC history; not live Dhaka traffic"
+ }
+}

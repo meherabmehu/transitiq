@@ -1,37 +1,87 @@
-# Requirements Traceability Matrix
+# Competition requirements and feature traceability
 
-Priority: P0 essential demo, P1 competitive, P2 advanced, P3 future. Status as of Phase 1 end (2026-12-24).
+Status reflects the backend implementation and evidence committed on `main` on 25 December 2026. The final test run passed 440 tests (359 backend, 81 repository; commands in `docs/phase_2b_hardening_completion_report.md` section P). All traffic predictions and operational traffic results use synthetic V2.1 data unless a row explicitly says otherwise. Frontend work remains on hold.
 
-| Req. (source) | Proposed feature | Technical approach | Dataset | Module | Testing | Metric | Demo | Prio | Status |
-|---|---|---|---|---|---|---|---|---|---|
-| C1 Traffic prediction | 5/15/30-min speed and congestion forecasts | XGBoost vs historical average, persistence, LR, RF; leakage-safe features | traffic_features/targets, split_manifest | `ml/` | Chronological test, ablations, leakage checks | MAE, RMSE, F1, congested-subset MAE | Forecast page time slider | P0 | **Data ready**; model not trained |
-| C2 Dynamic routing | Re-evaluate routes as conditions change | Time-dependent Dijkstra/A*, 5-min re-evaluation, stability rule | road_edges, live state | `backend/routing` | Unit tests; S04/S05 runs | Reroute count, regret | Route planner during an accident | P0 | Designed; path prototype implemented |
-| C3 Network-level optimisation | Avoid shifting congestion to one alternative | Marginal-cost incremental assignment with anticipated load | candidate_paths, predictions | `backend/routing/coordinator` | Q3 experiment (S04/S05, adoption) | TSTT, overloaded road duration | Side-by-side digital twin | P0 | Designed |
-| C4 Demand analysis | Temporal/spatial demand patterns | OD aggregation by hour/zone, heat maps | od_demand, demand_zones | `backend/analytics` | Profile checks | Peak ratios, top OD pairs | Analytics page | P1 | Data ready (synthetic) |
-| C5 Road restrictions | Closures, accidents, restricted roads, capacity reductions | Capacity multipliers, closure exclusion, routable flag; one-way via directed graph | incidents, road_edges | simulation + routing | Closed-road inflow = 0 (validated); router unit test | Assignments through closed edges = 0 | Incident page | P0 | **Generator implemented and validated**; turn restrictions not supported |
-| C6 Multi-objective optimisation | Time, distance, congestion, capacity, fairness | Hard constraints + normalised weighted score, Pareto plot | predictions | coordinator | Weight sensitivity | Pareto front, detour P95 | Mode switch (fastest/balanced/cooperative) | P1 | Designed |
-| C7 Data quality | Missing/delayed/unreliable data | Missingness flags, fallback chain, staleness flags | historical_traffic (1.56 % missing), S08/S09 | features, API | S08/S09 experiments | MAE vs missing rate | Missing-data toggle | P0 | **Observation layer and features implemented** |
-| C8 Scalability | Concurrent requests | Batching, precomputed candidates, Locust load test | - | backend | Locust | P95 latency, throughput | Load-test chart | P1 | Designed |
-| T Road network representation | Directed multigraph with stable ids | OSMnx -> processed parquet/geojson | OSM | `scripts/preprocessing` | 49 validation checks | Connectivity, coverage | Map | P0 | **Done** |
-| T Traffic information management | State store + API | numpy state arrays, SQLite | historical_traffic | backend/services | API tests | Freshness | Command center | P0 | Designed |
-| T Congestion prediction | = C1 | | | | | | | P0 | Data ready |
-| T Dynamic route optimisation | = C2 + C3 | | | | | | | P0 | Designed |
-| T Alternative route comparison | K diverse routes with ETA/detour/explanation | Yen + overlap ≤ 0.8 | candidate_paths | routing | Corridor validation (3 alternatives each) | Diversity | Route planner | P0 | Prototype implemented |
-| T Geospatial visualisation | MapLibre map, congestion colours | GeoJSON | sim_edges.geojson | frontend | Visual / e2e test | - | All pages | P0 | GeoJSON ready |
-| T Analytics dashboard | KPIs, charts, CSV export | Recharts | experiment results | frontend + analytics | Snapshot tests | - | Analytics page | P0 | Designed |
-| T Scenario performance evaluation | 12 scenarios x strategies x seeds | Paired experiments, independent loader | scenarios | experiments | Reproducibility | See evaluation.md | Results table | P0 | **Scenarios created and smoke-tested** |
-| F1 Problem understanding | Root-cause analysis | Literature + Dhaka data | - | plan.md | Review | - | Slide 1-2 | P0 | Done |
-| F2 Research | Verified sources | Crossref/DataCite-verified bibliography | - | docs/research.md | Link and DOI check | 26 source rows | Slide | P0 | Done |
-| F3 Architecture | Diagrams + decisions | Mermaid | - | docs/architecture.md | Review | - | Slide | P0 | Done |
-| F4 Working implementation | Prototype | Phases 2-7 | all | all | Tests | - | Live demo | P0 | Pending |
-| F5 Intelligent component | Coordinated marginal-cost routing + ML forecasts | Algorithmic | - | routing, ml | Experiments | TSTT, MAE | Side-by-side | P0 | Pending |
-| F6 Data validation | Sources, assumptions, limits | Manifest, quality report | all | datasets/validation | 49 checks | Pass rate | Slide | P0 | **Done** |
-| F7 Testing | Normal, edge, failure cases | pytest + validation + scenarios | - | tests | 41 tests passing (Phase 1.5) | - | Slide | P0 | Phase 1 done; app tests pending |
-| F8 Evaluation | Measured evidence | Paired experiments | - | experiments | - | evaluation.md | Results | P0 | Designed (no results yet) |
-| F9 Security and reliability | Auth, validation, failure handling | Token auth, rate limits, fallbacks | - | backend | Failure-mode tests | - | Slide | P1 | Designed (plan.md §55-56) |
-| F10 Future scalability | Production path | PostGIS, Redis, streaming | - | docs | - | - | Slide | P1 | Documented |
-| Q1 Shortest worse for network? | Braess/UE-vs-SO demonstration | Strategy A/B vs D on corridors | scenarios | experiments | - | ΔTSTT | Slide + twin | P0 | Designed |
-| Q2 Adapt to unusual patterns | Incident/out-of-distribution evaluation, residual-based reliability | Incident features, fallback | S04-S07 | ml | OOD test | MAE under incidents | Forecast page | P1 | Designed |
-| Q3 Many users on same alternative | Anticipated-load coordination | §6 algorithms | S04/S05/S11 | coordinator | - | Overload duration | Twin | P0 | Designed |
-| Q4 Multi-objective distribution | Pareto analysis | §9 algorithms | - | coordinator | - | Pareto front | Analytics | P1 | Designed |
-| Q5 Prediction error vs route quality | Error injection sweep | S10 | - | experiments | - | Break-even error | Chart | P1 | Scenario created |
+## Core challenges C1–C8
+
+| ID | Requirement | Status and implementation | Evidence and remaining limitation |
+|---|---|---|---|
+| C1 | Traffic prediction | Implemented with limitations. `ml/`, `backend/app/services/prediction.py` | Chronological evaluation, ablation, jitter, onset, uncertainty artifacts in `ml/evaluation/results/`. Synthetic-only truth; jitter and incident calibration remain limited. |
+| C2 | Dynamic routing | Implemented and tested. `backend/app/routing/graph.py`, `backend/app/services/routing.py` | Routing audit and route hardening tests. No independent real-time traffic validation. |
+| C3 | Network-level optimization | Implemented with simulation evidence. `backend/app/intelligence/`, `backend/app/services/impact.py` | `experiments/phase2b/results/`, `docs/network_optimization_report.md`. Aggregate fluid engine, synthetic demand. |
+| C4 | Demand analysis | Implemented. `backend/app/services/analytics.py` | Analytics API tests and synthetic OD data. |
+| C5 | Road restrictions | Implemented and tested. `backend/app/services/routing.py`, incident and simulation domains | Closure and restriction routing tests. Coverage is bounded by mapped network restrictions and synthetic incidents. |
+| C6 | Multi-objective optimization | Implemented experimentally and in backend intelligence. `backend/app/intelligence/` | Pareto artifacts and `docs/network_optimization_report.md`. Equity attributes are unavailable. |
+| C7 | Data quality | Implemented with limitations. `backend/app/data/context.py`, prediction service and `ml/guard.py` | Missing, stale, delayed, and OOD handling tests. Input patterns are synthetic. |
+| C8 | Scalability | Partially verified. `backend/scripts/load_test.py`, routing audit | Local routing timings exist. No production-scale claim or broad capacity benchmark. |
+
+## Technical expectations
+
+| Requirement | Status | Evidence and limitation |
+|---|---|---|
+| Road network representation | Implemented and tested | Turn-aware directed graph, GeoJSON and routing audit. OSM-derived subnetwork scope. |
+| Traffic information management | Implemented | Dataset context, replay state and API tests. Traffic values are synthetic. |
+| Congestion prediction | Implemented with limitations | Prediction model service, leakage guard, evaluation artifacts. Not validated against independent Dhaka sensor holdout. |
+| Dynamic route optimization | Implemented and tested | Time-dependent routing and reroute behavior. |
+| Alternative route comparison | Implemented and tested | Candidate and alternative route service plus routing tests. Some OD pairs have one feasible route. |
+| Geospatial visualization | Frontend pending | Backend GeoJSON is available. No frontend work authorized. |
+| Analytics dashboard | Frontend pending | Analytics API exists. Dashboard not implemented. |
+| Scenario evaluation | Implemented experimentally | Paired runs in `experiments/phase2b/` and paired twin comparisons (`/twin/comparisons`). Per-scenario coverage of S01–S20 is in `docs/scenario_capability_matrix.md`. |
+
+## Judging requirements F1–F10
+
+| ID | Requirement | Status | Evidence and limitation |
+|---|---|---|---|
+| F1 | Problem understanding | Complete | `plan.md`, research and Dhaka data limitations. |
+| F2 | Research | Complete with synthetic-data caveats | `docs/research.md`, `docs/research/final_research_review.md`. |
+| F3 | Architecture | Complete | `docs/architecture.md`, backend implementation. |
+| F4 | Working implementation | Backend implemented and test verified | 440 tests passed. Frontend remains pending. |
+| F5 | Intelligent component | Implemented with limitations | Prediction, coordinated routing and emergency services. Synthetic evaluation only. |
+| F6 | Data validation | Complete for committed dataset evidence | Dataset manifests, audits and integrity tests. |
+| F7 | Testing | Complete for current automated suite | Full backend and repository pytest suites; counts in `docs/phase_2b_hardening_completion_report.md` section P. Docker image build and data-backed container smoke check passed on 24 Dec 2026 (section O). |
+| F8 | Evaluation | Implemented with limitations | Phase 2B paired experiments and scientific report. Several scenarios omitted and seed counts are small. |
+| F9 | Security and reliability | Implemented and tested | Auth, roles, rate limits, WebSocket controls, lifecycle and failure-mode tests. |
+| F10 | Future scalability | Documented | Single-process limits and future architecture documented. Production scale not measured. |
+
+## Research questions Q1–Q5
+
+| ID | Question | Status | Evidence and limitation |
+|---|---|---|---|
+| Q1 | Can individually shortest routes worsen network performance? | Answered in simulation: yes | Shortest-length routing (A) is +5.9 % TSTT vs base on S02 (CI [227, 312] veh·h, 0 / 5 seeds better) and +21.4 % vs B at full adoption. Fastest-time routing (B) improves by 4.3 %. `docs/research/research_questions_q1_q5.md`. Synthetic aggregate engine. |
+| Q2 | How does the system respond to unusual traffic patterns? | Partially answered | Accident, closure, 1.1–1.2× demand, stale information, forecast-error profiles, jitter and missing data are quantified in `docs/research/research_questions_q1_q5.md`. Rain, waterlogging, surge, evening peak, weekend and multiple incidents have one-seed twin comparisons (F better than canonical in all 10; F worse than B on S03), `experiments/phase2b/hardening/results/scenario_coverage.csv`. |
+| Q3 | What happens when multiple users choose the same alternative? | Answered in simulation | Gains flatten above 75 % adoption. Fixed diversions hurt in the typical case: median ΔTSTT goes from +9.6 veh·h at 10 % to +328.7 veh·h at 100 %, and 22 / 70 pairs improve. `docs/research/research_questions_q1_q5.md`, `docs/network_optimization_report.md`. Limited seeds; fluid cohorts. |
+| Q4 | Can multi-objective optimization improve distribution while maintaining fairness? | Answered in simulation: flat trade-off | The externality weight and fairness cap move TSTT by ≤ 3.6 veh·h. The predicted detour cap holds; about 1.8 % realised violations. Coordination without prediction (D vs B) is not significant. `q4_pareto.csv`. No equity attributes in the data. |
+| Q5 | How do prediction errors affect routing quality? | Answered in simulation | The value of prediction is +55 veh·h at σ = 0 and turns negative at σ = 0.3 (−38.7 veh·h for C). Jitter-type residuals cost +3.3 % TSTT; a conservative fallback recovers it. `q5_prediction_error.csv`, `docs/research/research_questions_q1_q5.md`. Online same-slot predictor, not the served model. |
+
+## Feature traceability F01–F24
+
+| Feature | Status | Source and evidence | Limitation or frontend dependency |
+|---|---|---|---|
+| F01 Road network | Implemented | `backend/app/routing/graph.py`, routing audit | Backend GeoJSON exists; map UI pending. |
+| F02 Traffic simulation | Implemented with limitations | `backend/app/services/simulation.py`, V2.1 engine | Aggregate fluid model, synthetic traffic. |
+| F03 Congestion prediction | Implemented with limitations | `backend/app/services/prediction.py`, `ml/` | No independent real Dhaka holdout. |
+| F04 Route planning | Implemented | `backend/app/services/routing.py` | Synthetic replay conditions. |
+| F05 Alternative comparison | Implemented | Routing API and tests | Single-route OD pairs are reported. |
+| F06 Network impact | Implemented and evaluated | `backend/app/services/impact.py`, `experiments/phase2b/impact.py` | Synthetic experiment model. |
+| F07 Coordinated distribution | Implemented and evaluated | `backend/app/intelligence/`, phase2b strategy studies | Simulation evidence, limited seeds. |
+| F08 Incident simulation | Implemented | Incident service and simulation tests | Incident distribution is assumed/synthetic. |
+| F09 Emergency priority | Implemented with simulated evidence | `backend/app/services/emergency.py`, `docs/emergency_intelligence_report.md` | Signal priority is simulated; no live dispatch integration. |
+| F10 Peak scenarios | Implemented and evaluated | Scenario catalog, experiment runner, twin comparisons; `docs/scenario_capability_matrix.md` | All 20 scenarios have evidence; 10 of them from one-seed twin comparisons only. |
+| F11 Predictive alerts | Implemented with limitations | Alert evaluation and API | Synthetic labels and thresholds. |
+| F12 Digital twin | Implemented and tested | `backend/app/services/twin_compare.py`, twin tests | Synthetic paired engine, not calibrated live twin. |
+| F13 Fair routing | Implemented with limitations | Intelligence assignment and fairness tests | No socioeconomic or mode equity dataset. |
+| F14 What-if analysis | Implemented with limitations | Scenario and simulation services, `/twin/comparisons`, `/impact/diversions` | S11, S14 and S16–S18 are partial in the twin (gaps listed in the capability matrix). |
+| F15 Demand analytics | Implemented | Analytics service and tests | Synthetic OD demand. |
+| F16 Sensor failure handling | Implemented and tested | Observation context and prediction flags | Synthetic failure and delay patterns. |
+| F17 Explainable recommendations | Implemented with limitations | Routing explanations in service | Explanations derive from model inputs, not causal evidence. |
+| F18 Prediction confidence | Implemented with limitations | `ml/evaluation/uncertainty.py`, prediction API | Calibration under unseen real conditions unresolved. |
+| F19 Emergency signal priority | Implemented in simulation | Emergency service and priority experiment | Simulated signal control only. |
+| F20 Research analytics | Backend implemented | Analytics API and experiment artifacts | Dashboard frontend pending. |
+| F21 Simulation replay | Implemented and tested | Replay and simulation services | Five-minute aggregate states, not vehicle trajectories. |
+| F22 Mixed vehicle simulation | Deferred | DhaTraX class mix used as context | Engine remains aggregate single-class. |
+| F23 Environmental impact | Deferred | No implementation evidence | Dhaka fleet emission factors unavailable. |
+| F24 Public transport intelligence | Deferred | No implementation evidence | Open Dhaka GTFS/route inputs unavailable. |
+
+## Demonstration readiness
+
+Backend APIs and synthetic-data workflows are suitable for a controlled demonstration. The Docker image build and data-backed smoke verification passed on 24 Dec 2026, before the final commits; they were not re-run on the final commit. Frontend pages, live sensor integration, real-world prediction validation, and production-scale throughput remain outside verified readiness. Reproduction commands and experiment limitations are recorded in `experiments/phase2b/README.md` and `docs/research/phase2b_scientific_evaluation.md`.
