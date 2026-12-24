@@ -107,15 +107,18 @@ docker run --rm -p 127.0.0.1:8900:8900 \
 
 To compute a token digest: `python -c "import hashlib,sys;print(hashlib.sha256(sys.argv[1].encode()).hexdigest())" <token>`.
 
-**Verification record (25 December 2026, commit `8c39f8a`, image `sha256:568256c409fc`, 2.13 GB, Docker 29.8.0):**
+**Verification record (25 December 2026, final release code, image `sha256:9d53b8d4a5af`, 2.13 GB, Docker 29.8.0):**
 
 * The container became healthy about 15 s after start and runs as the non-root user `transitiq`.
-* `/api/v1/health/ready`: database ok, migrations up to date.
+* `/api/v1/health/ready`: ready; database ok; migrations 0002, up to date.
 * All 15 services were reported `available`.
-* `/` and deep links (`/twin`) returned the web app.
-* `/api/v1/system/session` with the token returned role `admin`; a protected POST without a token returned 401.
+* `/` and deep links (`/twin`, `/emergency`) returned the web app.
+* `/api/v1/system/session` with a throwaway admin token returned role `admin`; a protected POST without a token returned 401.
 * Stored hardening results were served.
-* The desktop end-to-end suite (11 tests) passed against the container.
+* The full end-to-end suite passed against the container: 21 passed, 1 skipped (desktop and Pixel 7; the skip-link check does not apply on phones).
+* The container, its volume and the throwaway token were removed afterwards.
+
+An earlier image (`sha256:568256c409fc`, commit `8c39f8a`) passed the same checks with the desktop suite.
 
 ## 8. Health checks
 
