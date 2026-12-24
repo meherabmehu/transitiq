@@ -1,0 +1,84 @@
+{
+  "v2": {
+    "rows": 82825,
+    "median_abs_rel_diff": 0.015845203399658205,
+    "p90_abs_rel_diff": 0.2570771231228224,
+    "median_rel_diff_signed": 0.0017532435644188463,
+    "vehicle_weighted_mean_reported_s": 34.057994293416826,
+    "vehicle_weighted_mean_fifo_s": 32.48764027856544,
+    "by_regime": {
+      "queue_growing": {
+        "n": 9844,
+        "median_abs_rel_diff": 0.16018404925369784,
+        "median_rel_diff": 0.15076009124771317
+      },
+      "queue_recovering": {
+        "n": 8574,
+        "median_abs_rel_diff": 0.0827512175675795,
+        "median_rel_diff": -0.062129958547348235
+      },
+      "steady": {
+        "n": 64407,
+        "median_abs_rel_diff": 0.010734371399528977,
+        "median_rel_diff": 0.0013586334183697227
+      }
+    },
+    "by_control": {
+      "other": {
+        "n": 65310,
+        "median_abs_rel_diff": 0.009580087661743165,
+        "median_rel_diff": 0.0009945869445800782
+      },
+      "signalized": {
+        "n": 17515,
+        "median_abs_rel_diff": 0.1995271996716852,
+        "median_rel_diff": 0.07423461694570367
+      }
+    },
+    "low_volume_lt3_veh": {
+      "n": 12010,
+      "median_abs_rel_diff": 0.013328959240143459
+    }
+  },
+  "candidate": {
+    "rows": 83001,
+    "median_abs_rel_diff": 0.017037677764892577,
+    "p90_abs_rel_diff": 0.20460014235447815,
+    "median_rel_diff_signed": 0.0022142426979619816,
+    "vehicle_weighted_mean_reported_s": 32.868525317089464,
+    "vehicle_weighted_mean_fifo_s": 31.485626584141233,
+    "by_regime": {
+      "queue_growing": {
+        "n": 8598,
+        "median_abs_rel_diff": 0.14652580422097633,
+        "median_rel_diff": 0.13663225436718962
+      },
+      "queue_recovering": {
+        "n": 7426,
+        "median_abs_rel_diff": 0.0775872750637025,
+        "median_rel_diff": -0.058230209350117114
+      },
+      "steady": {
+        "n": 66977,
+        "median_abs_rel_diff": 0.01243550343429195,
+        "median_rel_diff": 0.0018694717957640744
+      }
+    },
+    "by_control": {
+      "other": {
+        "n": 65367,
+        "median_abs_rel_diff": 0.010644626618321733,
+        "median_rel_diff": 0.0013017585297042124
+      },
+      "signalized": {
+        "n": 17634,
+        "median_abs_rel_diff": 0.15002453319490855,
+        "median_rel_diff": 0.05409739335697883
+      }
+    },
+    "low_volume_lt3_veh": {
+      "n": 11925,
+      "median_abs_rel_diff": 0.01840147385404853
+    }
+  }
+}

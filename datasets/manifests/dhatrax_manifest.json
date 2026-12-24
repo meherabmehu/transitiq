@@ -1,0 +1,76 @@
+{
+  "dataset": "DhaTraX",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.22157752",
+  "concept_doi": "10.5281/zenodo.22157751",
+  "creators": [
+    "Protim Roy, Arnob",
+    "Enam, Annesha"
+  ],
+  "publication_date": "2026-09",
+  "license": "cc-by-4.0",
+  "record_url": "https://zenodo.org/records/22157752",
+  "resource_type": "dataset",
+  "record_files": {
+    "INT_realXY.zip": {
+      "size_bytes": 438255797,
+      "md5": "f9e2eb3ab7c39209212c2334fdb18333"
+    },
+    "BS_realXY.zip": {
+      "size_bytes": 455990539,
+      "md5": "30bd995489bac998a3a9745c3a8037fa"
+    },
+    "BM_realXY.zip": {
+      "size_bytes": 552576468,
+      "md5": "b508d5d8eb0c5aa9e073cb56d4e71230"
+    },
+    "DhaTrxOutput_raw.zip": {
+      "size_bytes": 1099194631,
+      "md5": "1c2893454c652c489d0677127e74fd35"
+    },
+    "Homography.zip": {
+      "size_bytes": 4976332,
+      "md5": "f0a69474cd5a3eddd258dfa00d2f8cac"
+    },
+    "Traffic_Analysis.zip": {
+      "size_bytes": 6765847,
+      "md5": "f4615022d818376794545cfde571fbb3"
+    },
+    "world_transform_summary.csv": {
+      "size_bytes": 26399,
+      "md5": "9cae9ad2eef86f76c0a1db8f993b1274"
+    }
+  },
+  "local_files": {
+    "Traffic_Analysis.zip": {
+      "local_size_bytes": 6765847,
+      "local_md5": "f4615022d818376794545cfde571fbb3",
+      "local_sha256": "0440ebd9a9ae6ef9a97b027cd88c59c9043933f5bd9f66b00377b176c845d0c4",
+      "md5_after_crlf_restore": null,
+      "matches_zenodo": true,
+      "note": "byte-identical"
+    },
+    "world_transform_summary.csv": {
+      "local_size_bytes": 26361,
+      "local_md5": "a36bed5501992f042bb268f36f11f81a",
+      "local_sha256": "bf8f5a5d678d2dbb776948a9f98c3a16c1718dfbf4fd90ea128b83d871600285",
+      "md5_after_crlf_restore": "9cae9ad2eef86f76c0a1db8f993b1274",
+      "matches_zenodo": true,
+      "note": "stored with LF line endings by .gitattributes; identical to the Zenodo file after restoring CRLF"
+    }
+  },
+  "local_transformation_scripts": [
+    "scripts/download/download_external.py",
+    "scripts/diagnostics/dhatrax_analysis.py",
+    "scripts/diagnostics/phase16_data_audits.py"
+  ],
+  "observation_dates": {
+    "BM": "2026-04-20",
+    "BS": "2026-04-06",
+    "INT": "2026-04-19"
+  },
+  "camera_locations": "not published (BM = Bangla Motors; BS and INT not expanded in the record)",
+  "five_minute_aggregation_source": "Traffic_Analysis.zip/combined_traffic_5min.csv, produced by the dataset authors' aggregation pipeline v1.1.0 (aggregation_run_summary.json)",
+  "calibration_validated_flag": false,
+  "redistribution": "CC BY 4.0: redistribution with attribution; the zip and the quality CSV are committed with attribution"
+}

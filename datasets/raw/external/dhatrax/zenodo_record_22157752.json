@@ -1,0 +1,166 @@
+{
+  "created": "2026-09-16T05:36:57.306501+00:00",
+  "modified": "2026-12-03T09:51:33.313549+00:00",
+  "id": 22157752,
+  "conceptrecid": "22157751",
+  "doi": "10.5281/zenodo.22157752",
+  "conceptdoi": "10.5281/zenodo.22157751",
+  "doi_url": "https://doi.org/10.5281/zenodo.22157752",
+  "metadata": {
+    "title": "DhaTraX",
+    "doi": "10.5281/zenodo.22157752",
+    "publication_date": "2026-09",
+    "description": "<p>DhaTraX is a processed vehicle-trajectory dataset derived from fixed-camera traffic recordings collected at three urban road locations in Dhaka, Bangladesh. It contains tracked vehicle observations, vehicle-class predictions, normalized image coordinates, site-specific metric ground-plane coordinates, and detailed frame-timing information. The observations originate from real urban traffic recordings and are not simulated. This deposit contains numerical CSV data only. The original CCTV videos, image frame are not included.</p>\n<h3>&nbsp;</h3>\n<h3>Archive contents<br><br></h3>\n<ul>\n<li><code>*_realxy.zip</code> containts the relevent files of that apporch.\n<ul>\n<li>Ground-plane trajectory files named&nbsp;<code>*_realxy.csv</code></li>\n<li>Frame-timing files named <code>*_frame_timing.csv</code></li>\n</ul>\n</li>\n<li>One quality-control summary named <code>world_transform_summary.csv</code></li>\n</ul>\n<p>The directory structure is:</p>\n<h2>Trajectory-file schema</h2>\n<p>Each row in a <code>*_realxy.csv</code> file represents one retained observation of one tracked vehicle in one video frame.</p>\n<div>\n<div>\n<div>&nbsp;</div>\n</div>\n</div>\n<table>\n<tbody>\n<tr>\n<th>Column</th>\n<th>Description</th>\n</tr>\n</tbody>\n<tbody>\n<tr>\n<td><code>site</code></td>\n<td>Site code: BM, BS, or INT</td>\n</tr>\n<tr>\n<td><code>video_name</code></td>\n<td>Original source-video filename</td>\n</tr>\n<tr>\n<td><code>global_track_id</code></td>\n<td>Dataset-unique site/video/track identifier</td>\n</tr>\n<tr>\n<td><code>frame</code></td>\n<td>Zero-based decoded-frame number</td>\n</tr>\n<tr>\n<td><code>time_sec_frame_fps</code></td>\n<td>Nominal elapsed time calculated using frame number and frame rate</td>\n</tr>\n<tr>\n<td><code>time_sec_pts_raw</code></td>\n<td>Original elapsed presentation-timestamp time in seconds</td>\n</tr>\n<tr>\n<td><code>track_id</code></td>\n<td>ByteTrack identifier within the source recording</td>\n</tr>\n<tr>\n<td><code>class_id</code></td>\n<td>Predicted vehicle-class identifier</td>\n</tr>\n<tr>\n<td><code>confidence</code></td>\n<td>Object-detection confidence</td>\n</tr>\n<tr>\n<td><code>rel_x1</code></td>\n<td>Normalized left bounding-box coordinate</td>\n</tr>\n<tr>\n<td><code>rel_y1</code></td>\n<td>Normalized top bounding-box coordinate</td>\n</tr>\n<tr>\n<td><code>rel_x2</code></td>\n<td>Normalized right bounding-box coordinate</td>\n</tr>\n<tr>\n<td><code>rel_y2</code></td>\n<td>Normalized bottom bounding-box coordinate</td>\n</tr>\n<tr>\n<td><code>contact_u</code></td>\n<td>Normalized horizontal coordinate of the road-contact point</td>\n</tr>\n<tr>\n<td><code>contact_v</code></td>\n<td>Normalized vertical coordinate of the road-contact point</td>\n</tr>\n<tr>\n<td><code>inside_active_area</code></td>\n<td>Representative-road-area inclusion flag; always <code>True</code></td>\n</tr>\n<tr>\n<td><code>world_x_m</code></td>\n<td>Site-specific local ground-plane X coordinate in metres</td>\n</tr>\n<tr>\n<td><code>world_y_m</code></td>\n<td>Site-specific local ground-plane Y coordinate in metres</td>\n</tr>\n<tr>\n<td><code>homography_file</code></td>\n<td>Name of the calibration file used</td>\n</tr>\n<tr>\n<td><code>homography_sha256</code></td>\n<td>SHA-256 hash of the calibration file</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n<p>A vehicle trajectory can be reconstructed by grouping observations by <code>global_track_id</code> and sorting them by <code>frame</code> or the selected time variable.</p>\n<h2>Frame-timing-file schema</h2>\n<p>Each <code>*_frame_timing.csv</code> file contains one timing record per decoded frame.</p>\n<div>\n<div>\n<div>\n<table>\n<tbody>\n<tr>\n<th>Column</th>\n<th>Description</th>\n</tr>\n</tbody>\n<tbody>\n<tr>\n<td><code>site</code></td>\n<td>Site code</td>\n</tr>\n<tr>\n<td><code>video_name</code></td>\n<td>Source-video filename</td>\n</tr>\n<tr>\n<td><code>frame</code></td>\n<td>Zero-based decoded-frame number</td>\n</tr>\n<tr>\n<td><code>time_sec_frame_fps</code></td>\n<td>Nominal elapsed time derived from frame number and frame rate</td>\n</tr>\n<tr>\n<td><code>time_sec_pts_raw</code></td>\n<td>Original elapsed PTS time</td>\n</tr>\n<tr>\n<td><code>pts_was_observed</code></td>\n<td>Whether an original PTS value was available</td>\n</tr>\n<tr>\n<td><code>time_sec_pts_filled</code></td>\n<td>PTS time after permitted filling</td>\n</tr>\n<tr>\n<td><code>time_sec_pts_analysis</code></td>\n<td>PTS time recommended for analysis</td>\n</tr>\n<tr>\n<td><code>recording_time_pts_raw_abs_sec</code></td>\n<td>Absolute recording time derived from raw PTS</td>\n</tr>\n<tr>\n<td><code>recording_time_pts_analysis_abs_sec</code></td>\n<td>Absolute recording time derived from analysis PTS</td>\n</tr>\n<tr>\n<td><code>recording_time_frame_fps_abs_sec</code></td>\n<td>Absolute recording time derived from filename and frame/FPS timing</td>\n</tr>\n<tr>\n<td><code>pts_duplicate_flag</code></td>\n<td>Duplicate-PTS indicator</td>\n</tr>\n<tr>\n<td><code>pts_duplicate_repaired</code></td>\n<td>Indicates that a duplicate timestamp was repaired</td>\n</tr>\n<tr>\n<td><code>pts_duplicate_unrepairable</code></td>\n<td>Indicates an unrepaired duplicate timestamp</td>\n</tr>\n<tr>\n<td><code>pts_backward_flag</code></td>\n<td>Backward-timestamp indicator</td>\n</tr>\n<tr>\n<td><code>pts_large_gap_flag</code></td>\n<td>Large timestamp-gap indicator</td>\n</tr>\n<tr>\n<td><code>pts_segment_id</code></td>\n<td>Identifier for a continuous timing segment</td>\n</tr>\n<tr>\n<td><code>pts_repair_type</code></td>\n<td>Type of repair or timing boundary</td>\n</tr>\n<tr>\n<td><code>pts_correction_sec</code></td>\n<td>Applied timing correction in seconds</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n<ul>\n<li>&nbsp; &nbsp;DhaTrxOutput_raw.zip contains the raw position file, without any spatial coordination</li>\n<li>&nbsp; &nbsp;Homography.zip contains sample image frames, and json files of calibration</li>\n<li>&nbsp; &nbsp;Traffic_Analysis.zip contains the combined traffic analysis results.&nbsp;</li>\n</ul>\n<p>&nbsp;</p>\n<h2>Acknowledgement</h2>\n<p>The original CCTV recordings used to develop DhakaTrax were obtained from the Dhaka Traffic Signal Project. Their support in providing access to the CCTV recordings is gratefully acknowledged.</p>\n</div>\n</div>\n</div>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Protim Roy, Arnob",
+        "affiliation": null
+      },
+      {
+        "name": "Enam, Annesha",
+        "affiliation": null
+      }
+    ],
+    "version": "1.0",
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "22157751"
+          }
+        }
+      ]
+    }
+  },
+  "title": "DhaTraX",
+  "links": {
+    "self": "https://zenodo.org/api/records/22157752",
+    "self_html": "https://zenodo.org/records/22157752",
+    "preview_html": "https://zenodo.org/records/22157752?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.22157752",
+    "self_doi": "https://doi.org/10.5281/zenodo.22157752",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.22157752",
+    "reserve_doi": "https://zenodo.org/api/records/22157752/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/22157751",
+    "parent_html": "https://zenodo.org/records/22157751",
+    "parent_doi": "https://doi.org/10.5281/zenodo.22157751",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.22157751",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:22157752/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:22157752/sequence/default",
+    "files": "https://zenodo.org/api/records/22157752/files",
+    "media_files": "https://zenodo.org/api/records/22157752/media-files",
+    "latest": "https://zenodo.org/api/records/22157752/versions/latest",
+    "latest_html": "https://zenodo.org/records/22157752/latest",
+    "versions": "https://zenodo.org/api/records/22157752/versions",
+    "draft": "https://zenodo.org/api/records/22157752/draft",
+    "access_links": "https://zenodo.org/api/records/22157752/access/links",
+    "access_grants": "https://zenodo.org/api/records/22157752/access/grants",
+    "access_users": "https://zenodo.org/api/records/22157752/access/users",
+    "access_request": "https://zenodo.org/api/records/22157752/access/request",
+    "access": "https://zenodo.org/api/records/22157752/access",
+    "communities": "https://zenodo.org/api/records/22157752/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/22157752/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/22157752/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/22157752/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/22157752/quota-increase",
+    "requests": "https://zenodo.org/api/records/22157752/requests"
+  },
+  "updated": "2026-12-03T09:51:33.313549+00:00",
+  "recid": "22157752",
+  "revision": 10,
+  "files": [
+    {
+      "id": "8fd70941-eb17-4b7a-8af2-1c7dd67750ef",
+      "key": "INT_realXY.zip",
+      "size": 438255797,
+      "checksum": "md5:f9e2eb3ab7c39209212c2334fdb18333",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/INT_realXY.zip/content"
+      }
+    },
+    {
+      "id": "2a838efc-a63e-4a6d-b683-62cd33ab7d2d",
+      "key": "BS_realXY.zip",
+      "size": 455990539,
+      "checksum": "md5:30bd995489bac998a3a9745c3a8037fa",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/BS_realXY.zip/content"
+      }
+    },
+    {
+      "id": "9587d3e9-e5ca-4e45-b28c-c5a1c450e6c1",
+      "key": "BM_realXY.zip",
+      "size": 552576468,
+      "checksum": "md5:b508d5d8eb0c5aa9e073cb56d4e71230",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/BM_realXY.zip/content"
+      }
+    },
+    {
+      "id": "d05abfda-9b24-4839-b4c0-632493d7aae6",
+      "key": "DhaTrxOutput_raw.zip",
+      "size": 1099194631,
+      "checksum": "md5:1c2893454c652c489d0677127e74fd35",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/DhaTrxOutput_raw.zip/content"
+      }
+    },
+    {
+      "id": "58dd6d17-a7f4-4030-9827-81e86a33e036",
+      "key": "Homography.zip",
+      "size": 4976332,
+      "checksum": "md5:f0a69474cd5a3eddd258dfa00d2f8cac",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/Homography.zip/content"
+      }
+    },
+    {
+      "id": "35ceaf71-56c5-42b5-84f0-70d8c6187cd3",
+      "key": "Traffic_Analysis.zip",
+      "size": 6765847,
+      "checksum": "md5:f4615022d818376794545cfde571fbb3",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/Traffic_Analysis.zip/content"
+      }
+    },
+    {
+      "id": "357cd51a-37d7-4bc5-a16f-aa77a5ebfe1a",
+      "key": "world_transform_summary.csv",
+      "size": 26399,
+      "checksum": "md5:9cae9ad2eef86f76c0a1db8f993b1274",
+      "links": {
+        "self": "https://zenodo.org/api/records/22157752/files/world_transform_summary.csv/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "1854940"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 174,
+    "unique_downloads": 126,
+    "views": 139,
+    "unique_views": 119,
+    "version_downloads": 174,
+    "version_unique_downloads": 126,
+    "version_unique_views": 119,
+    "version_views": 139
+  },
+  "state": "done",
+  "submitted": true
+}

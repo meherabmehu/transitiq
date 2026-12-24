@@ -1,0 +1,73 @@
+{
+  "selection": "combined_traffic_5min.csv, is_complete_interval, interval start 07:00-18:55 local, all 3 sites pooled",
+  "n_intervals": 386,
+  "spot_speed_median_of_interval_medians_kmh": 11.401933346330097,
+  "space_mean_speed_median_of_interval_q_over_k_kmh": 5.954038103416274,
+  "space_mean_speed_pooled_sum_q_over_sum_k_kmh": 6.007614005521904,
+  "flow_median_vph": 1776.0,
+  "flow_iqr_vph": [
+    1407.0,
+    2205.0
+  ],
+  "flow_equals_count_x_3600_over_observed_seconds": true,
+  "pcu_flow_median_pcuph": 1914.0,
+  "crossing_events": 69083,
+  "tracks_with_more_than_one_crossing": 0,
+  "crossings_within_0_2s_of_previous_same_site": 13841,
+  "per_site": {
+    "BM": {
+      "intervals": 110,
+      "median_spot_speed_kmh": 7.847754748081257,
+      "median_space_mean_speed_kmh": 6.284228593131479,
+      "median_flow_vph": 2488.4873541579705,
+      "median_pcu_flow_pcuph": 2533.487354157971,
+      "observed_zone_width_m": 10.782093011268001,
+      "lane_equivalents_at_3_to_3_5m": [
+        3.08,
+        3.59
+      ],
+      "median_flow_per_lane_equivalent_vph": [
+        692.0,
+        808.0
+      ]
+    },
+    "BS": {
+      "intervals": 144,
+      "median_spot_speed_kmh": 17.216708767136872,
+      "median_space_mean_speed_kmh": 5.204919995138475,
+      "median_flow_vph": 1776.0,
+      "median_pcu_flow_pcuph": 1875.0,
+      "observed_zone_width_m": 7.9900165002265,
+      "lane_equivalents_at_3_to_3_5m": [
+        2.28,
+        2.66
+      ],
+      "median_flow_per_lane_equivalent_vph": [
+        667.0,
+        778.0
+      ]
+    },
+    "INT": {
+      "intervals": 132,
+      "median_spot_speed_kmh": 10.95094110058806,
+      "median_space_mean_speed_kmh": 6.905867969268954,
+      "median_flow_vph": 1512.0,
+      "median_pcu_flow_pcuph": 1719.6881505477832,
+      "observed_zone_width_m": 10.129526717776256,
+      "lane_equivalents_at_3_to_3_5m": [
+        2.89,
+        3.38
+      ],
+      "median_flow_per_lane_equivalent_vph": [
+        448.0,
+        522.0
+      ]
+    }
+  },
+  "definitions": {
+    "flow": "vehicles of all classes crossing the counting line of one approach (one direction, all lanes) per hour; count x 3600 / observed seconds",
+    "density": "mean number of tracked vehicles inside the measurement zone (moving and stopped) / zone length",
+    "space_mean_speed": "q / k per 5-min interval (Edie-type, generalised definitions over the zone); the median over intervals is 5.95 km/h",
+    "spot_speed": "per-vehicle speed over a 1 s window at the counting line (time-mean; queued vehicles excluded); the median of interval medians is 11.40 km/h"
+  }
+}

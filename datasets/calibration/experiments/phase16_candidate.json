@@ -1,0 +1,10 @@
+{
+  "selected_by": "phase16_screen.csv: equal split at demand 0.5 keeps the V2 daytime calibration score (3.187 vs 3.188) while N90 raises the controlled-approach night speed ratio from 0.17 to 0.36; saturation-proportional splits leave 4.5-28 % of trips unfinished at sat_scale 1.0; demand 0.6 is within the gridlock margin and kept only as a stress shortlist entry",
+  "params": {"demand": 0.5, "tod": "N90", "split": "equal", "sat_scale": 1.0},
+  "shortlist": [
+    {"demand": 0.5, "tod": "N90", "split": "equal", "sat_scale": 1.0},
+    {"demand": 0.5, "tod": "N60", "split": "equal", "sat_scale": 1.0},
+    {"demand": 0.55, "tod": "N90", "split": "equal", "sat_scale": 1.0},
+    {"demand": 0.6, "tod": "N90", "split": "equal", "sat_scale": 1.0}
+  ]
+}
